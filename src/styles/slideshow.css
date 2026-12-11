@@ -1,0 +1,42 @@
+/* Vertical documents are the default. Only a successfully mounted GSAP scene pins. */
+.scene-surface{display:contents}.transition-edge,.slide-heading{display:none}.project-notes>summary{font-size:12px;color:#bcbcbc;padding:14px 0;cursor:pointer}.project-notes .case-details{margin-top:8px}.secondary-project .project-notes{grid-column:1/-1}.project-notes:not([open]) .case-details{display:none}
+.site-header{position:sticky;top:0;z-index:30;background:#101010}
+#top,#work,.experience,.other-work,.contact{scroll-margin-top:125px}
+.slide-deck.is-slideshow{height:calc(100svh - 101px);position:relative;isolation:isolate}
+.is-slideshow .slide-stage{position:relative;height:100%;overflow:hidden}
+.is-slideshow .work{display:contents}
+.is-slideshow .slide-panel{position:absolute;inset:0;min-height:0;margin:0;background:#101010;overflow:visible;padding:0;border:0;will-change:transform}
+.is-slideshow .scene-surface{display:block;height:100%;position:relative;background:#101010;padding:24px 0 20px;overflow:auto;overscroll-behavior:auto;scrollbar-width:thin;transform-origin:50% 35%;will-change:transform}
+.is-slideshow [data-slide="hero"]{z-index:1}
+.is-slideshow [data-slide="sky-sheet-store"]{z-index:2}
+.is-slideshow [data-slide="fb-messenger-e2ee"]{z-index:3}
+.is-slideshow [data-slide="sky-auto-piano"]{z-index:4}
+.is-slideshow .transition-edge{display:block;position:absolute;z-index:5;left:0;right:0;top:-30px;height:48px;background:url('/media/ordered/transition-edge.svg') repeat-x bottom left;background-size:192px 48px;image-rendering:pixelated;pointer-events:none;clip-path:inset(100% 0% 0% 0%)}
+.is-slideshow .hero-panel{padding:0;overflow:hidden}
+.is-slideshow .hero-panel>.scene-surface{padding:0;overflow:hidden;isolation:isolate}
+.is-slideshow .hero{min-height:0;height:calc(100% - 57px);padding:12px 0;box-sizing:border-box}
+.is-slideshow .hero .art{max-height:100%;width:720px;max-width:100%}
+.is-slideshow .hero-foot{height:57px;padding:16px 0}
+.is-slideshow .work-head{padding-bottom:22px}
+.is-slideshow .first-project{padding-top:26px;grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.is-slideshow .review-end{height:16px}
+.is-slideshow .project-preview img{max-height:calc(100svh - 320px);aspect-ratio:2.15;object-fit:cover}
+.is-slideshow .secondary-project{display:block}
+.is-slideshow .secondary-project>.scene-surface{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:auto auto auto;align-content:center;gap:24px 56px}
+.is-slideshow .secondary-project .slide-heading{display:block;grid-column:1/-1;color:#aaa;border-bottom:1px solid #373737;padding-bottom:20px}
+.is-slideshow .secondary-preview{max-width:100%;margin:0}
+/* Reserve stage space for heading, caption, padding, gaps and notes summary. */
+.is-slideshow .secondary-preview img{max-height:calc(100svh - 370px);object-fit:contain}
+.is-slideshow .protocol-art{padding:18px 24px}
+.is-slideshow .protocol-art>.eyebrow{margin-bottom:16px}
+.is-slideshow .protocol-node{padding:12px}
+.is-slideshow .protocol-pair>div{padding:13px}
+.is-slideshow .project-notes{grid-column:1/-1;width:100%;border-top:1px solid #373737}
+.is-slideshow .case-details{padding:16px 0 22px;gap:32px;border-top:0}
+.is-slideshow .project-copy{min-width:0}
+.is-slideshow .project-copy h3{font-size:clamp(28px,3vw,42px)}
+.is-slideshow .project-panel:focus{outline:none}
+.project-link:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .22s}
+.project-link:hover:after,.project-link:focus-visible:after{transform:scaleX(1)}
+@media(min-width:701px) and (max-height:760px){.is-slideshow .hero .art{max-height:calc(100svh - 190px)}.is-slideshow .secondary-project>.scene-surface{gap:12px 35px}.is-slideshow .protocol-art{padding:12px}.is-slideshow .protocol-node{padding:8px;font-size:17px}.is-slideshow .protocol-art>.eyebrow{margin-bottom:10px}.is-slideshow .protocol-art>span{padding:2px}.is-slideshow .secondary-preview{padding:12px}.is-slideshow .secondary-preview img{max-height:calc(100svh - 330px)}.is-slideshow .work-head h2{font-size:36px}.is-slideshow .project-copy h3{margin:12px 0}.is-slideshow .project-copy .stack{margin-top:14px}}
+@media(max-width:700px){.site-header{height:83px}#top,#work,.experience,.other-work,.contact{scroll-margin-top:99px}.project-notes>.case-details{padding-top:12px}.project-notes>summary{padding:12px 0}}

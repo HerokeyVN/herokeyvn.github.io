@@ -1,0 +1,23 @@
+{
+  "profile": {
+    "width": 1920,
+    "height": 927,
+    "reduced": false,
+    "desktop": true,
+    "markers": 4,
+    "pins": 1,
+    "mode": "slide-deck is-slideshow",
+    "time": "0.0000"
+  },
+  "after": {
+    "scroll": 700,
+    "progress": 0.1883241355060168,
+    "time": "1.3183",
+    "top": 101
+  },
+  "fallback": {
+    "reduced": true,
+    "pins": 0,
+    "mode": "slide-deck"
+  }
+}

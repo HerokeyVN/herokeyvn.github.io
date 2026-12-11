@@ -1,0 +1,110 @@
+{
+  "rows": [
+    {
+      "width": 1920,
+      "height": 927,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 1
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 1
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 1
+    },
+    {
+      "width": 1180,
+      "height": 760,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 1
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 1
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 1
+    },
+    {
+      "width": 701,
+      "height": 800,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 1
+    },
+    {
+      "width": 700,
+      "height": 800,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 0
+    },
+    {
+      "width": 601,
+      "height": 800,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 0
+    },
+    {
+      "width": 600,
+      "height": 800,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 0
+    },
+    {
+      "width": 576,
+      "height": 800,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 0
+    },
+    {
+      "width": 430,
+      "height": 820,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 0
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 0
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "overflow": false,
+      "overlap": false,
+      "canvases": 0
+    }
+  ],
+  "errors": []
+}

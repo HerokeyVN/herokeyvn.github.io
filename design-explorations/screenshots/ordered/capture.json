@@ -1,0 +1,26 @@
+[
+  {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "initial": "ready",
+    "afterReduced": 0,
+    "errors": []
+  },
+  {
+    "name": "wide",
+    "width": 1920,
+    "height": 927,
+    "initial": "ready",
+    "afterReduced": 0,
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "initial": null,
+    "afterReduced": 0,
+    "errors": []
+  }
+]

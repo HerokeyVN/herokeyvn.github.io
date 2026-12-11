@@ -1,0 +1,50 @@
+[
+  {
+    "file": "a-magazine.html",
+    "width": 320,
+    "overflow": false,
+    "images": true
+  },
+  {
+    "file": "a-magazine.html",
+    "width": 700,
+    "overflow": false,
+    "images": true
+  },
+  {
+    "file": "a-magazine.html",
+    "width": 768,
+    "overflow": false,
+    "images": true
+  },
+  {
+    "file": "a-magazine.html",
+    "width": 1024,
+    "overflow": false,
+    "images": true
+  },
+  {
+    "file": "b-dossier.html",
+    "width": 320,
+    "overflow": false,
+    "images": true
+  },
+  {
+    "file": "b-dossier.html",
+    "width": 700,
+    "overflow": false,
+    "images": true
+  },
+  {
+    "file": "b-dossier.html",
+    "width": 768,
+    "overflow": false,
+    "images": true
+  },
+  {
+    "file": "b-dossier.html",
+    "width": 1024,
+    "overflow": false,
+    "images": true
+  }
+]

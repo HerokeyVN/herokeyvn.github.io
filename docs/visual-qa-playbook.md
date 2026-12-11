@@ -1,5 +1,25 @@
 # Visual QA playbook
 
+## Current runtime — Nuxt case transitions, 2026-12-11
+
+Keep the whole-scene cover checks below. Additionally open every project into its real `/work/:slug` route: the same media must visibly move/resize while the old page unmounts and new page mounts. Test Back and return links restore the correct reading scene and CTA focus, with one pin on desktop home and zero pins/GPU on detail. Resize and rapid next-case navigation must remove stale bridges; reduced motion navigates immediately. Direct deep links/no-JS need all case content and media. Verify technical connector progress changes with scroll (SVG paths with zero geometric height are tested by their SVG frame and dash offset, not a Playwright path bounding-box visibility assertion). Capture normal motion at1920×927 and390×844 using `scripts/capture-nuxt-motion.mjs`. Evidence: `design-explorations/screenshots/nuxt-motion/README.md`.
+
+## Current motion acceptance — 2026-12-11 slideshow
+
+The Hero–Work cluster now uses one desktop pinned clock (four scenes, exactly three vertical transitions). Verify actual panel geometry at times 1.35, 3.4 and 5.45: outgoing outer top = stageTop, incoming top ≈stageTop+stageHeight/2, and outgoing inner surface shifted upward and scaled. At transition fractions .35 and .65, incoming top is stageTop + stageHeight × (1−fraction); outgoing surface reaches scale .94 at .65. Verify explicit increasing z-index, opaque backgrounds, the travelling square-cell edge and its retraction at the reading rest. Both panels must have opacity 1 and reverse to the same positions at identical scroll coordinates. Record hero, first midpoint, full Sky Sheet Store, decoded E2EE and FIDT after pin release. Verify the polygon clip reverses too, title scramble is E2EE-only and returns real text on fast skips, Work navigation targets its label, and Tab cannot enter hidden panels. Real wheel deltas must propagate through closed project panels without trapping the page. No snap is currently enabled.
+
+At ≤700px, reduced motion and no-JS verify zero pin spacers, no inert scene panels, full images and restored notes. Check resize during transitions and component unmount/remount. Preserve the approved shader's binary 3px raster and original viewport matrix. Latest evidence: `design-explorations/screenshots/scene-cover/README.md`; use `node scripts/capture-scene-cover.mjs` on the production build for artifacts. Physical trackpad/hardware touch performance remains distinct from automated wheel/emulated-mobile checks.
+
+## Active design — 2026-12-10 ordered dithering
+
+Use `docs/ordered-redesign.md` and the approved desktop/mobile frames in `design-explorations/2026-12-10-ordered-dither/renders/`. Compare 1440×900 and 390×844 static composition first; then inspect normal-motion slow/fast forward/reverse, anchor loads, Tab/focus, live resize, WebGL loss and reduced-motion changes. Retain the viewport matrix below. Glyph topology checks apply only to the archived designs because there is no current thread.
+
+New rendering acceptance: fixed 3 CSS-pixel square cells anchored in screen space; two RGB values 0 / 226; same silhouette and camera as approved poster; no art/text intersection; CTA visible/clickable immediately. GPU pixel readback at several forward/reverse positions must verify palette and cell uniformity. Mobile and reduced motion must have no active canvas and show the approved poster. View section screenshots and forward/reverse recordings at 1920×927 and 390×844. Evidence: `design-explorations/screenshots/ordered/README.md`.
+
+## Active design (2026-12-05)
+
+The user-authorized editorial rebuild replaces the old glyph composition. Use `docs/editorial-redesign.md` and `design-explorations/screenshots/editorial/README.md` for the active storyboard and evidence. Retain the viewport matrix, content-clearance, single-prefix, forward/reverse, anchors, resize, reduced-motion and no-JS checks below. Old glyph-specific capture names, counts and aperture requirements apply only to historical rounds. Active normal-motion states are captured at each tangle/note/key/terminal milestone using the controller's measured scroll stops, not guessed section offsets.
+
 ## Required environments
 
 Primary art-direction captures:

@@ -1,0 +1,44 @@
+[
+  {
+    "width": 320,
+    "overflow": false,
+    "images": true,
+    "ctaVisible": true,
+    "poster": "mobile-dither.png"
+  },
+  {
+    "width": 390,
+    "overflow": false,
+    "images": true,
+    "ctaVisible": true,
+    "poster": "mobile-dither.png"
+  },
+  {
+    "width": 700,
+    "overflow": false,
+    "images": true,
+    "ctaVisible": true,
+    "poster": "mobile-dither.png"
+  },
+  {
+    "width": 768,
+    "overflow": false,
+    "images": true,
+    "ctaVisible": true,
+    "poster": "desktop-dither.png"
+  },
+  {
+    "width": 1024,
+    "overflow": false,
+    "images": true,
+    "ctaVisible": true,
+    "poster": "desktop-dither.png"
+  },
+  {
+    "width": 1440,
+    "overflow": false,
+    "images": true,
+    "ctaVisible": true,
+    "poster": "desktop-dither.png"
+  }
+]

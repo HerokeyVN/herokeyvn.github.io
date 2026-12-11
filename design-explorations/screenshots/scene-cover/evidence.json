@@ -1,0 +1,1260 @@
+{
+  "viewport": {
+    "width": 1920,
+    "height": 927
+  },
+  "bounds": {
+    "start": -0.001,
+    "end": 3717
+  },
+  "states": [
+    {
+      "name": "hero-0",
+      "scroll": 0,
+      "time": "0.0000",
+      "active": "hero",
+      "panels": [
+        {
+          "id": "hero",
+          "top": 101,
+          "surface": {
+            "x": 224,
+            "y": 101,
+            "width": 1472,
+            "height": 826,
+            "top": 101,
+            "right": 1696,
+            "bottom": 927,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edgeClip": null
+        },
+        {
+          "id": "sky-sheet-store",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "fb-messenger-e2ee",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "sky-auto-piano",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "none",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        }
+      ]
+    },
+    {
+      "name": "hero-sky-35",
+      "scroll": 638,
+      "time": "1.2015",
+      "active": "hero",
+      "panels": [
+        {
+          "id": "hero",
+          "top": 101,
+          "surface": {
+            "x": 247.846435546875,
+            "y": 88.03265380859375,
+            "width": 1424.30712890625,
+            "height": 799.2376098632812,
+            "top": 88.03265380859375,
+            "right": 1672.153564453125,
+            "bottom": 887.270263671875,
+            "left": 247.846435546875
+          },
+          "transform": "matrix(0.9676, 0, 0, 0.9676, 0, -22.3342)",
+          "edgeClip": null
+        },
+        {
+          "id": "sky-sheet-store",
+          "top": 637.0000610351562,
+          "surface": {
+            "x": 224,
+            "y": 637.0000610351562,
+            "width": 1472,
+            "height": 825.9999389648438,
+            "top": 637.0000610351562,
+            "right": 1696,
+            "bottom": 1463,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 607.0000610351562,
+            "width": 1472,
+            "height": 48,
+            "top": 607.0000610351562,
+            "right": 1696,
+            "bottom": 655.0000610351562,
+            "left": 224
+          },
+          "edgeClip": "inset(0%)"
+        },
+        {
+          "id": "fb-messenger-e2ee",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "sky-auto-piano",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "none",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        }
+      ]
+    },
+    {
+      "name": "hero-sky-65",
+      "scroll": 797,
+      "time": "1.5009",
+      "active": "sky-sheet-store",
+      "panels": [
+        {
+          "id": "hero",
+          "top": 101,
+          "surface": {
+            "x": 268.15997314453125,
+            "y": 77.04600524902344,
+            "width": 1383.68017578125,
+            "height": 776.4400024414062,
+            "top": 77.04600524902344,
+            "right": 1651.8401489257812,
+            "bottom": 853.4860076904297,
+            "left": 268.15997314453125
+          },
+          "transform": "matrix(0.94, 0, 0, 0.94, 0, -41.3)",
+          "edgeClip": null
+        },
+        {
+          "id": "sky-sheet-store",
+          "top": 389,
+          "surface": {
+            "x": 224,
+            "y": 389,
+            "width": 1472,
+            "height": 826,
+            "top": 389,
+            "right": 1696,
+            "bottom": 1215,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 359,
+            "width": 1472,
+            "height": 48,
+            "top": 359,
+            "right": 1696,
+            "bottom": 407,
+            "left": 224
+          },
+          "edgeClip": "inset(0%)"
+        },
+        {
+          "id": "fb-messenger-e2ee",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "sky-auto-piano",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "none",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        }
+      ]
+    },
+    {
+      "name": "hero-reversed",
+      "scroll": 0,
+      "time": "0.0000",
+      "active": "hero",
+      "panels": [
+        {
+          "id": "hero",
+          "top": 101,
+          "surface": {
+            "x": 224,
+            "y": 101,
+            "width": 1472,
+            "height": 826,
+            "top": 101,
+            "right": 1696,
+            "bottom": 927,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edgeClip": null
+        },
+        {
+          "id": "sky-sheet-store",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "fb-messenger-e2ee",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "sky-auto-piano",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "none",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        }
+      ]
+    },
+    {
+      "name": "transition-1-50",
+      "scroll": 717,
+      "time": "1.3503",
+      "active": "sky-sheet-store",
+      "panels": [
+        {
+          "id": "hero",
+          "top": 101,
+          "surface": {
+            "x": 258.003173828125,
+            "y": 82.5694580078125,
+            "width": 1403.99365234375,
+            "height": 787.8388061523438,
+            "top": 82.5694580078125,
+            "right": 1661.996826171875,
+            "bottom": 870.4082641601562,
+            "left": 258.003173828125
+          },
+          "transform": "matrix(0.9538, 0, 0, 0.9538, 0, -31.787)",
+          "edgeClip": null
+        },
+        {
+          "id": "sky-sheet-store",
+          "top": 514,
+          "surface": {
+            "x": 224,
+            "y": 514,
+            "width": 1472,
+            "height": 826,
+            "top": 514,
+            "right": 1696,
+            "bottom": 1340,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 484,
+            "width": 1472,
+            "height": 48,
+            "top": 484,
+            "right": 1696,
+            "bottom": 532,
+            "left": 224
+          },
+          "edgeClip": "inset(0%)"
+        },
+        {
+          "id": "fb-messenger-e2ee",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "sky-auto-piano",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "none",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        }
+      ]
+    },
+    {
+      "name": "sky-rest",
+      "scroll": 1062,
+      "time": "2.0000",
+      "active": "sky-sheet-store",
+      "panels": [
+        {
+          "id": "hero",
+          "top": 101,
+          "surface": {
+            "x": 268.15997314453125,
+            "y": 77.04600524902344,
+            "width": 1383.68017578125,
+            "height": 776.4400024414062,
+            "top": 77.04600524902344,
+            "right": 1651.8401489257812,
+            "bottom": 853.4860076904297,
+            "left": 268.15997314453125
+          },
+          "transform": "matrix(0.94, 0, 0, 0.94, 0, -41.3)",
+          "edgeClip": null
+        },
+        {
+          "id": "sky-sheet-store",
+          "top": 101,
+          "surface": {
+            "x": 224,
+            "y": 101,
+            "width": 1472,
+            "height": 826,
+            "top": 101,
+            "right": 1696,
+            "bottom": 927,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 71,
+            "width": 1472,
+            "height": 48,
+            "top": 71,
+            "right": 1696,
+            "bottom": 119,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "fb-messenger-e2ee",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "sky-auto-piano",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "none",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        }
+      ]
+    },
+    {
+      "name": "transition-2-50",
+      "scroll": 1806,
+      "time": "3.4011",
+      "active": "fb-messenger-e2ee",
+      "panels": [
+        {
+          "id": "hero",
+          "top": 101,
+          "surface": {
+            "x": 268.15997314453125,
+            "y": 77.04600524902344,
+            "width": 1383.68017578125,
+            "height": 776.4400024414062,
+            "top": 77.04600524902344,
+            "right": 1651.8401489257812,
+            "bottom": 853.4860076904297,
+            "left": 268.15997314453125
+          },
+          "transform": "matrix(0.94, 0, 0, 0.94, 0, -41.3)",
+          "edgeClip": null
+        },
+        {
+          "id": "sky-sheet-store",
+          "top": 101,
+          "surface": {
+            "x": 258.0767822265625,
+            "y": 82.54385375976562,
+            "width": 1403.846435546875,
+            "height": 787.7562255859375,
+            "top": 82.54385375976562,
+            "right": 1661.9232177734375,
+            "bottom": 870.3000793457031,
+            "left": 258.0767822265625
+          },
+          "transform": "matrix(0.9537, 0, 0, 0.9537, 0, -31.8415)",
+          "edge": {
+            "x": 224,
+            "y": 71,
+            "width": 1472,
+            "height": 48,
+            "top": 71,
+            "right": 1696,
+            "bottom": 119,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "fb-messenger-e2ee",
+          "top": 513,
+          "surface": {
+            "x": 224,
+            "y": 513,
+            "width": 1472,
+            "height": 826,
+            "top": 513,
+            "right": 1696,
+            "bottom": 1339,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 483,
+            "width": 1472,
+            "height": 48,
+            "top": 483,
+            "right": 1696,
+            "bottom": 531,
+            "left": 224
+          },
+          "edgeClip": "inset(0%)"
+        },
+        {
+          "id": "sky-auto-piano",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "none",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        }
+      ]
+    },
+    {
+      "name": "e2ee-decoded",
+      "scroll": 2151,
+      "time": "4.0508",
+      "active": "fb-messenger-e2ee",
+      "panels": [
+        {
+          "id": "hero",
+          "top": 101,
+          "surface": {
+            "x": 268.15997314453125,
+            "y": 77.04600524902344,
+            "width": 1383.68017578125,
+            "height": 776.4400024414062,
+            "top": 77.04600524902344,
+            "right": 1651.8401489257812,
+            "bottom": 853.4860076904297,
+            "left": 268.15997314453125
+          },
+          "transform": "matrix(0.94, 0, 0, 0.94, 0, -41.3)",
+          "edgeClip": null
+        },
+        {
+          "id": "sky-sheet-store",
+          "top": 101,
+          "surface": {
+            "x": 268.15997314453125,
+            "y": 77.04600524902344,
+            "width": 1383.68017578125,
+            "height": 776.4400024414062,
+            "top": 77.04600524902344,
+            "right": 1651.8401489257812,
+            "bottom": 853.4860076904297,
+            "left": 268.15997314453125
+          },
+          "transform": "matrix(0.94, 0, 0, 0.94, 0, -41.3)",
+          "edge": {
+            "x": 224,
+            "y": 71,
+            "width": 1472,
+            "height": 48,
+            "top": 71,
+            "right": 1696,
+            "bottom": 119,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "fb-messenger-e2ee",
+          "top": 101,
+          "surface": {
+            "x": 224,
+            "y": 101,
+            "width": 1472,
+            "height": 826,
+            "top": 101,
+            "right": 1696,
+            "bottom": 927,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 71,
+            "width": 1472,
+            "height": 48,
+            "top": 71,
+            "right": 1696,
+            "bottom": 119,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "sky-auto-piano",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "none",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        }
+      ]
+    },
+    {
+      "name": "transition-3-50",
+      "scroll": 2894,
+      "time": "5.4501",
+      "active": "sky-auto-piano",
+      "panels": [
+        {
+          "id": "hero",
+          "top": 101,
+          "surface": {
+            "x": 268.15997314453125,
+            "y": 77.04600524902344,
+            "width": 1383.68017578125,
+            "height": 776.4400024414062,
+            "top": 77.04600524902344,
+            "right": 1651.8401489257812,
+            "bottom": 853.4860076904297,
+            "left": 268.15997314453125
+          },
+          "transform": "matrix(0.94, 0, 0, 0.94, 0, -41.3)",
+          "edgeClip": null
+        },
+        {
+          "id": "sky-sheet-store",
+          "top": 101,
+          "surface": {
+            "x": 268.15997314453125,
+            "y": 77.04600524902344,
+            "width": 1383.68017578125,
+            "height": 776.4400024414062,
+            "top": 77.04600524902344,
+            "right": 1651.8401489257812,
+            "bottom": 853.4860076904297,
+            "left": 268.15997314453125
+          },
+          "transform": "matrix(0.94, 0, 0, 0.94, 0, -41.3)",
+          "edge": {
+            "x": 224,
+            "y": 71,
+            "width": 1472,
+            "height": 48,
+            "top": 71,
+            "right": 1696,
+            "bottom": 119,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "fb-messenger-e2ee",
+          "top": 101,
+          "surface": {
+            "x": 258.003173828125,
+            "y": 82.58102416992188,
+            "width": 1403.99365234375,
+            "height": 787.8387451171875,
+            "top": 82.58102416992188,
+            "right": 1661.996826171875,
+            "bottom": 870.4197692871094,
+            "left": 258.003173828125
+          },
+          "transform": "matrix(0.9538, 0, 0, 0.9538, 0, -31.7754)",
+          "edge": {
+            "x": 224,
+            "y": 71,
+            "width": 1472,
+            "height": 48,
+            "top": 71,
+            "right": 1696,
+            "bottom": 119,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "sky-auto-piano",
+          "top": 514,
+          "surface": {
+            "x": 224,
+            "y": 514,
+            "width": 1472,
+            "height": 826,
+            "top": 514,
+            "right": 1696,
+            "bottom": 1340,
+            "left": 224
+          },
+          "transform": "none",
+          "edge": {
+            "x": 224,
+            "y": 484,
+            "width": 1472,
+            "height": 48,
+            "top": 484,
+            "right": 1696,
+            "bottom": 532,
+            "left": 224
+          },
+          "edgeClip": "inset(0%)"
+        }
+      ]
+    },
+    {
+      "name": "piano-rest",
+      "scroll": 3240,
+      "time": "6.1017",
+      "active": "sky-auto-piano",
+      "panels": [
+        {
+          "id": "hero",
+          "top": 101,
+          "surface": {
+            "x": 268.15997314453125,
+            "y": 77.04600524902344,
+            "width": 1383.68017578125,
+            "height": 776.4400024414062,
+            "top": 77.04600524902344,
+            "right": 1651.8401489257812,
+            "bottom": 853.4860076904297,
+            "left": 268.15997314453125
+          },
+          "transform": "matrix(0.94, 0, 0, 0.94, 0, -41.3)",
+          "edgeClip": null
+        },
+        {
+          "id": "sky-sheet-store",
+          "top": 101,
+          "surface": {
+            "x": 268.15997314453125,
+            "y": 77.04600524902344,
+            "width": 1383.68017578125,
+            "height": 776.4400024414062,
+            "top": 77.04600524902344,
+            "right": 1651.8401489257812,
+            "bottom": 853.4860076904297,
+            "left": 268.15997314453125
+          },
+          "transform": "matrix(0.94, 0, 0, 0.94, 0, -41.3)",
+          "edge": {
+            "x": 224,
+            "y": 71,
+            "width": 1472,
+            "height": 48,
+            "top": 71,
+            "right": 1696,
+            "bottom": 119,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "fb-messenger-e2ee",
+          "top": 101,
+          "surface": {
+            "x": 268.15997314453125,
+            "y": 77.04600524902344,
+            "width": 1383.68017578125,
+            "height": 776.4400024414062,
+            "top": 77.04600524902344,
+            "right": 1651.8401489257812,
+            "bottom": 853.4860076904297,
+            "left": 268.15997314453125
+          },
+          "transform": "matrix(0.94, 0, 0, 0.94, 0, -41.3)",
+          "edge": {
+            "x": 224,
+            "y": 71,
+            "width": 1472,
+            "height": 48,
+            "top": 71,
+            "right": 1696,
+            "bottom": 119,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "sky-auto-piano",
+          "top": 101,
+          "surface": {
+            "x": 224,
+            "y": 101,
+            "width": 1472,
+            "height": 826,
+            "top": 101,
+            "right": 1696,
+            "bottom": 927,
+            "left": 224
+          },
+          "transform": "none",
+          "edge": {
+            "x": 224,
+            "y": 71,
+            "width": 1472,
+            "height": 48,
+            "top": 71,
+            "right": 1696,
+            "bottom": 119,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        }
+      ]
+    },
+    {
+      "name": "fidt-after-three-covers",
+      "scroll": 4564,
+      "time": "7.0000",
+      "active": "sky-auto-piano",
+      "panels": [
+        {
+          "id": "hero",
+          "top": -745.9990234375,
+          "surface": {
+            "x": 268.15997314453125,
+            "y": -769.953125,
+            "width": 1383.68017578125,
+            "height": 776.43994140625,
+            "top": -769.953125,
+            "right": 1651.8401489257812,
+            "bottom": 6.48681640625,
+            "left": 268.15997314453125
+          },
+          "transform": "matrix(0.94, 0, 0, 0.94, 0, -41.3)",
+          "edgeClip": null
+        },
+        {
+          "id": "sky-sheet-store",
+          "top": -745.9990234375,
+          "surface": {
+            "x": 268.15997314453125,
+            "y": -769.953125,
+            "width": 1383.68017578125,
+            "height": 776.43994140625,
+            "top": -769.953125,
+            "right": 1651.8401489257812,
+            "bottom": 6.48681640625,
+            "left": 268.15997314453125
+          },
+          "transform": "matrix(0.94, 0, 0, 0.94, 0, -41.3)",
+          "edge": {
+            "x": 224,
+            "y": -775.9990234375,
+            "width": 1472,
+            "height": 48,
+            "top": -775.9990234375,
+            "right": 1696,
+            "bottom": -727.9990234375,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "fb-messenger-e2ee",
+          "top": -745.9990234375,
+          "surface": {
+            "x": 268.15997314453125,
+            "y": -769.953125,
+            "width": 1383.68017578125,
+            "height": 776.43994140625,
+            "top": -769.953125,
+            "right": 1651.8401489257812,
+            "bottom": 6.48681640625,
+            "left": 268.15997314453125
+          },
+          "transform": "matrix(0.94, 0, 0, 0.94, 0, -41.3)",
+          "edge": {
+            "x": 224,
+            "y": -775.9990234375,
+            "width": 1472,
+            "height": 48,
+            "top": -775.9990234375,
+            "right": 1696,
+            "bottom": -727.9990234375,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "sky-auto-piano",
+          "top": -745.9990234375,
+          "surface": {
+            "x": 224,
+            "y": -745.9990234375,
+            "width": 1472,
+            "height": 826,
+            "top": -745.9990234375,
+            "right": 1696,
+            "bottom": 80.0009765625,
+            "left": 224
+          },
+          "transform": "none",
+          "edge": {
+            "x": 224,
+            "y": -775.9990234375,
+            "width": 1472,
+            "height": 48,
+            "top": -775.9990234375,
+            "right": 1696,
+            "bottom": -727.9990234375,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        }
+      ]
+    },
+    {
+      "name": "work-nav",
+      "scroll": 983,
+      "time": "1.8512",
+      "active": "sky-sheet-store",
+      "panels": [
+        {
+          "id": "hero",
+          "top": 101,
+          "surface": {
+            "x": 268.15997314453125,
+            "y": 77.04600524902344,
+            "width": 1383.68017578125,
+            "height": 776.4400024414062,
+            "top": 77.04600524902344,
+            "right": 1651.8401489257812,
+            "bottom": 853.4860076904297,
+            "left": 268.15997314453125
+          },
+          "transform": "matrix(0.94, 0, 0, 0.94, 0, -41.3)",
+          "edgeClip": null
+        },
+        {
+          "id": "sky-sheet-store",
+          "top": 101,
+          "surface": {
+            "x": 224,
+            "y": 101,
+            "width": 1472,
+            "height": 826,
+            "top": 101,
+            "right": 1696,
+            "bottom": 927,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 71,
+            "width": 1472,
+            "height": 48,
+            "top": 71,
+            "right": 1696,
+            "bottom": 119,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "fb-messenger-e2ee",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        },
+        {
+          "id": "sky-auto-piano",
+          "top": 927,
+          "surface": {
+            "x": 224,
+            "y": 927,
+            "width": 1472,
+            "height": 826,
+            "top": 927,
+            "right": 1696,
+            "bottom": 1753,
+            "left": 224
+          },
+          "transform": "none",
+          "edge": {
+            "x": 224,
+            "y": 897,
+            "width": 1472,
+            "height": 48,
+            "top": 897,
+            "right": 1696,
+            "bottom": 945,
+            "left": 224
+          },
+          "edgeClip": "inset(100% 0% 0%)"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "fallbacks": [
+    {
+      "name": "mobile",
+      "pins": 0,
+      "inert": 0,
+      "bands": 0,
+      "canvas": 0
+    },
+    {
+      "name": "reduced",
+      "pins": 0,
+      "inert": 0,
+      "bands": 0,
+      "canvas": 0
+    },
+    {
+      "name": "no-js",
+      "pins": 0,
+      "inert": 0,
+      "bands": 0,
+      "canvas": 0
+    }
+  ]
+}
