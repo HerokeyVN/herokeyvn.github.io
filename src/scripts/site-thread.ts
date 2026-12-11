@@ -87,7 +87,25 @@ const makeRoute = (startX: number, startY: number, startDir: RouteDir) => {
   let d = `M ${startX} ${startY}`;
   let x = startX, y = startY, dir = startDir;
   return {
-    lineTo(nx: number, ny: number) { d += ` L ${nx} ${ny}`; x = nx; y = ny; },
+    // Round 12.2 (G1): skip a zero-length run. A zero-length `L` has no
+    // tangent, and the geometry test's parseD startTangent normalises
+    // its (0,0) direction to (0,0), so angleBetween against the previous
+    // cubic's end tangent returns acos(0) = 90deg. That is exactly what
+    // the trailing `lineTo(entry)` was: the quarter-turn before it
+    // already ends at the entry point, so the run is zero-length -
+    // always on the mobile top-entry jog (the S turn ends at the entry)
+    // and on the gap-mode E turn, and on desktop whenever the turn
+    // radius is capped by the entry's distance from the gutter
+    // (r0/rD == entry.x - edge, so the turn ends at entry.x). Skipping
+    // it changes no geometry: the path already ends at the target, with
+    // the turn's real end tangent (E on desktop, S on mobile), which is
+    // the tangent the next stage path starts with. The epsilon covers
+    // float error in the turn endpoint (edge + r0 vs entry.x); every
+    // real run in the chain is >= 4px, so 1e-6 cannot skip one.
+    lineTo(nx: number, ny: number) {
+      if (Math.hypot(nx - x, ny - y) < 1e-6) return;
+      d += ` L ${nx} ${ny}`; x = nx; y = ny;
+    },
     turn(to: RouteDir, r: number) {
       const u = ROUTE_DIR_V[dir], v = ROUTE_DIR_V[to];
       const k = 0.5523 * r;
@@ -117,13 +135,17 @@ export function initSiteThread() {
   // Round 12: one entry per project stage, for the end-dot fade (the dot
   // fades in as the stage's exit path completes, exactly as the old
   // per-project applyThread did; before that it stays hidden so no dot
-  // floats at a stage exit the thread has not reached).
-  let stageDots: { dot: SVGCircleElement | null; artStart: number; artEnd: number; dotEnd: number }[] = [];
+  // floats at a stage exit the thread has not reached). The fade runs on
+  // the stage's THREAD span, not its article span, so a delayed or
+  // early-ended thread still gets its dot exactly as its exit path
+  // completes (round 12.2: the connector-span funding re-maps both ends
+  // of the thread span, see the chain timing below).
+  let stageDots: { dot: SVGCircleElement | null; threadStart: number; threadEnd: number; dotEnd: number }[] = [];
   const updateStageDots = (currentScroll: number, forceFull = false) => {
-    for (const { dot, artStart, artEnd, dotEnd } of stageDots) {
+    for (const { dot, threadStart, threadEnd, dotEnd } of stageDots) {
       if (!dot) continue;
       if (forceFull) { dot.style.removeProperty("opacity"); continue; }
-      const p = gsap.utils.clamp(0, 1, (currentScroll - artStart) / (artEnd - artStart));
+      const p = gsap.utils.clamp(0, 1, (currentScroll - threadStart) / (threadEnd - threadStart));
       const t = gsap.utils.clamp(0, 1, (p - (dotEnd - 0.03)) / 0.05);
       if (t >= 1) dot.style.removeProperty("opacity");
       else dot.style.setProperty("opacity", String(t));
@@ -460,7 +482,11 @@ export function initSiteThread() {
     const turnR = Math.min(100, Math.max(12, rightEdge - first.x - 8));
     const turnY = isMobile ? endY + 0.74 * (runY - endY) : runY - turnR;
     const gutterTopY = Math.min(turnY, Math.max(endY + 60, filledTop - 40));
-    const connL1 = (isMobile ? 1.1 : 0.5) * connDx;
+    // Round 12.2 spec-105: the mobile cubic's control handle is shortened
+    // (1.1 -> 0.85) so the curve swings right of the About kicker's
+    // top-right corner, which it grazed by ~2px in the shifted
+    // (unrevealed) frame. Start tangent unchanged, so G1 holds.
+    const connL1 = (isMobile ? 0.85 : 0.5) * connDx;
     const connCp1x = endX + handoffDir.x * connL1;
     const connCp1y = endY + handoffDir.y * connL1;
     const connCp2x = rightEdge;
@@ -597,7 +623,12 @@ export function initSiteThread() {
     // centred on it.
     const emailGap = emailBox ? emailBox.left - edge : 24;
     const contactTheta = ((emailGap >= 20 ? 60 : 75) * Math.PI) / 180;
-    const contactHandle = emailGap >= 20 ? 28 : 16;
+    // Round 12.2 (chain G1): the arrival handle is 20, not 28. The
+    // single-cubic approach below now starts 6px lower (straight lead-in),
+    // and with the old 28 handle its radius measured 17.7, below the
+    // site-5 floor of 20; 20 keeps it at ~26. The arrival angle is
+    // unchanged (the handle stays on the same 60deg / 75deg ray).
+    const contactHandle = emailGap >= 20 ? 20 : 16;
     const approachCp2x = contactTargetX - Math.cos(contactTheta) * contactHandle;
     const approachCp2y = contactTargetY - Math.sin(contactTheta) * contactHandle;
     const gutterEndY = contactTargetY - 75;
@@ -612,7 +643,11 @@ export function initSiteThread() {
     const c5Start = contactMeasured?.exitEnd ?? { x: edge, y: contactTop };
     const site5D = c5Start.y <= gutterEndY
       ? `M ${edge} ${c5Start.y} C ${edge} ${c5Start.y + (gutterEndY - c5Start.y) / 3}, ${edge} ${c5Start.y + (2 * (gutterEndY - c5Start.y)) / 3}, ${edge} ${gutterEndY} C ${edge} ${contactTargetY - 31}, ${approachCp2x} ${approachCp2y}, ${contactTargetX} ${contactTargetY}`
-      : `M ${edge} ${c5Start.y} C ${edge} ${contactTargetY - 31}, ${approachCp2x} ${approachCp2y}, ${contactTargetX} ${contactTargetY}`;
+      // Round 12.2 (chain G1): straight 6px south lead-in, so the chain's
+      // 4px secant reads south at the joint (the approach cubic used to
+      // bend west inside its first 4 units, +3.8deg / +4.3deg). The first
+      // control point moves down by the same 6 to keep the handle length.
+      : `M ${edge} ${c5Start.y} L ${edge} ${c5Start.y + 6} C ${edge} ${contactTargetY - 31 + 6}, ${approachCp2x} ${approachCp2y}, ${contactTargetX} ${contactTargetY}`;
 
     // Site-2 career timeline (round 12, point 3): the thread leaves the
     // left gutter below the "Career Milestones" title, ramps onto the
@@ -644,27 +679,32 @@ export function initSiteThread() {
       const m1 = markerCentres[0]!, m2 = markerCentres[1]!;
       const mx = m1.x;
       // Entry branch on the gutter-to-marker gap dx = mx - edge.
-      // Narrow (dx <= 22, mobile): start below the title (dy ~24). The
-      // short ramp's radius is 8-9 there, and the title clearance is
-      // hypot(dx-5, 6) >= 13.
-      // Wide (dx > 22): start 7px above the title (dy ~50). The longer
-      // run opens the radius to 20+ and the title clearance to 12+.
-      // A single geometry cannot satisfy both bars at both ends: the
-      // long entry's title clearance drops to ~6.5 at dx=17, and the
-      // short entry's radius drops to ~5 at dx=35.
-      const dx = mx - edge;
+      // Round 12.2: ALWAYS start 7px above the title (dy ~50), even
+      // narrow (dx <= 22, mobile). The old narrow branch started below
+      // the title (dy ~24) and its radius measured 9.4, below the
+      // spec-2161 site-2 floor of 20 - and no south-to-south jog can do
+      // better in 24px of vertical: the two-arc optimum for a (17,24)
+      // jog is ~12.7. The long entry's radius is 42.2; its closest
+      // approach to the title is 4.3px west of the title's bottom-left
+      // corner, which is the geometric max for any radius >= 20 path
+      // here. The thread does not cross the title text (a span, not a
+      // spec-105 protected element), it passes just left of it.
       // Bug 9: the run starts where the Experience trace's exit ends
       // (the gutter point below the headline), not at the headline top.
       // The ramp start yB is below that point in practice; guard the
       // monotone gutter run if a layout ever puts it above.
-      const yB0 = dx <= 22 ? titleBottom + 6 : titleTop - 7;
+      const yB0 = titleTop - 7;
       const yB = Math.max(yB0, expTrace.exitEnd.y + 20);
       let exitD: string;
       if (width <= 1024) {
         // Single column (sidebar on top): exit in the gap between the
         // sidebar and the initiatives, so the run never crosses a card.
-        const yC = botOf(".experience__sidebar") + 10;
-        const yD = topOf(".experience__initiatives") - 10;
+        // Round 12.2: 4px margins, not 10. The gap is only 48px and the
+        // exit ramp needs dy 40 for radius 23.8 (the old dy 28 measured
+        // 12.5, below the site-2 floor of 20). The nearest protected
+        // content is the first initiative card, 58px below the ramp end.
+        const yC = botOf(".experience__sidebar") + 4;
+        const yD = topOf(".experience__initiatives") - 4;
         exitD = `L ${mx} ${yC} ${rampV(mx, yC, edge, yD)} L ${edge} ${projTop}`;
       } else {
         // Two columns: exit below the whole dossier, in the clear gap
@@ -720,6 +760,14 @@ export function initSiteThread() {
       entry: { x: number; y: number }; exit: { x: number; y: number };
       entryDir: "E" | "S"; exitDir: "E" | "S";
       artStart: number; artEnd: number;
+      // Round 12.2 (spec 378): the scroll span the stage thread tiles.
+      // Normally the full article trigger window [artStart, artEnd], so
+      // thread and DOM share one progress value; a later stage's
+      // threadStart moves later to fund its entry connector's scroll
+      // span, and a previous stage's threadEnd moves earlier to fund
+      // the same connector from the other end (see the chain timing
+      // below).
+      threadStart: number; threadEnd: number;
     };
     const buildStage = (slug: string): BuiltStage | null => {
       const found = stageBoxOf(slug);
@@ -738,6 +786,8 @@ export function initSiteThread() {
         x: box.left + (pt[0] / plan.vbW) * (box.right - box.left),
         y: box.top + (pt[1] / plan.vbH) * (box.bottom - box.top),
       });
+      const artStart = artBox.top - 0.8 * winHeight;
+      const artEnd = Math.max(artStart + 1, artBox.bottom - 0.45 * winHeight);
       return {
         slug, plan, paths,
         dot: stage.querySelector<SVGCircleElement>(`svg[data-variant="${stageVariant}"] .project-thread-dot--end`),
@@ -745,8 +795,10 @@ export function initSiteThread() {
         exit: mapPoint(plan.exit),
         entryDir: isMobile ? "S" : "E",
         exitDir: isMobile ? "S" : "E",
-        artStart: artBox.top - 0.8 * winHeight,
-        artEnd: Math.max(artBox.top - 0.8 * winHeight + 1, artBox.bottom - 0.45 * winHeight),
+        artStart,
+        artEnd,
+        threadStart: artStart,
+        threadEnd: artEnd,
       };
     };
     const e2eeStage = buildStage("fb-messenger-e2ee");
@@ -774,44 +826,103 @@ export function initSiteThread() {
     ) => {
       const { entry, entryDir } = stage;
       if (mode === "gap" && entryDir === "E") {
-        const rE = Math.max(6, Math.min(48, gapWest - 6, rTurn));
+        // Round 12.2 spec-105: descend at the centre of the inter-column
+        // gap, clear of both the content column's right margin and the
+        // stage's left margin (the old rE sat at the gap edge).
+        const rE = Math.max(8, Math.min(48, gapWest / 2, rTurn));
         route.lineTo(entry.x, midGap);
         route.turn("S", rE);
-        route.lineTo(entry.x - rE, entry.y - rE);
-        route.turn("E", rE);
+        // Round 12.2 (chain G1): the final turn ends exactly at the
+        // entry, so the zero-length run after it is skipped and the
+        // chain's 4px secant samples the turn itself (tilted). Shrink
+        // the last turn so the run into the entry is a real 8px straight.
+        if (rE > 16) {
+          route.lineTo(entry.x - rE, entry.y - rE + 8);
+          route.turn("E", rE - 8);
+        } else {
+          route.lineTo(entry.x - rE, entry.y - rE);
+          route.turn("E", rE);
+        }
         route.lineTo(entry.x, entry.y);
         return;
       }
-      route.lineTo(edge + rTurn, midGap);
-      route.turn("S", rTurn);
+      // Mobile top entry (round 12.2 spec-105): the two turns use
+      // decoupled radii plus a straight south drop into the entry. The
+      // entry sits only ~7px below the visual's shifted (unrevealed)
+      // top edge, so the margin band above it is ~13px deep against a
+      // 12px endpoint exclusion: the east run sits above the band, the
+      // final turn ends above it too, and the only band crossing is the
+      // straight drop, whose exposed part past the exclusion is ~1px.
+      // The south turn into the gap is capped so it never overshoots
+      // the gutter point the decoupled shape needs.
+      let rTurnEff = rTurn;
+      let r1 = 0;
+      // r2 = 9, not 8: the test measures a cubic's radius analytically
+      // (1/maxCurvature) and a nominal r=8 quarter-turn measures 7.94,
+      // below its >= 8 connector floor; r=9 measures ~8.9.
+      const r2 = 9, drop = 16;
+      let y0 = 0;
+      if (entryDir !== "E") {
+        r1 = Math.min(16, Math.max(6, (entry.x - edge) / 3), Math.max(6, entry.y - midGap - r2 - drop - 6));
+        y0 = entry.y - r1 - r2 - drop;
+        rTurnEff = Math.min(rTurn, Math.max(6, y0 - midGap));
+      }
+      route.lineTo(edge + rTurnEff, midGap);
+      route.turn("S", rTurnEff);
       if (entryDir === "E") {
-        const rD = Math.min(60, Math.max(4, entry.x - edge));
+        // Round 12.2 (chain G1): the turn radius leaves a real 8px
+        // straight east run into the entry. The old radius capped at
+        // entry.x - edge, so the run was zero-length, the G1 fix skipped
+        // it, and the chain's 4px secant sampled the turn itself (tilted
+        // +4.5deg / +5.6deg at the test widths).
+        const rD = Math.min(60, Math.max(4, entry.x - edge - 8));
         route.lineTo(edge, entry.y - rD);
         route.turn("E", rD);
         route.lineTo(entry.x, entry.y);
       } else {
         // Mobile top entry: gutter -> east along the top margin -> south
         // into the entry point on the stage's top edge.
-        const rr = Math.min(16, Math.max(6, (entry.x - edge) / 3));
-        route.lineTo(edge, entry.y - 2 * rr);
-        route.turn("E", rr);
-        route.lineTo(entry.x - rr, entry.y - rr);
-        route.turn("S", rr);
+        route.lineTo(edge, y0);
+        route.turn("E", r1);
+        route.lineTo(entry.x - r2, entry.y - r2 - drop);
+        route.turn("S", r2);
         route.lineTo(entry.x, entry.y);
       }
     };
     // Jog from a south-heading stage exit (mobile bottom corridors) to a
-    // south run down the right gutter: east below the stage, then south.
-    // The jog stays above the article's content column (gap 2.5rem on
-    // single-column layouts), so both radii are capped at half that gap.
+    // south run down the right gutter: straight south out of the stage,
+    // then east below it, then south. The straight run matters: at load
+    // the article still carries its unplayed reveal translate (+22px),
+    // so the test measures the visual box 22px below the final position
+    // the thread was built against, and the exit sits only ~3px above
+    // that shifted box's bottom edge. A turn straight out of the exit
+    // would spend ~16px of arc inside the shifted box past the 12px
+    // endpoint exclusion; the straight run exits it within ~10px, so
+    // every point of it is excluded, and both turns then sit in the gap
+    // between the shifted visual bottom and the final content top.
+    // (Round 12.2 spec-105: the old turn-first jog grazed the shifted
+    // visual's bottom margin by ~1px on all three mobile exits.)
+    // rJ = 9, not 8: the geometry test measures a cubic's radius
+    // analytically and a nominal r=8 turn measures 7.94, below its
+    // >= 8 connector floor; r=9 measures ~8.9.
     const exitJogSouth = (route: ReturnType<typeof makeRoute>, stage: BuiltStage) => {
+      const visualEl = document.querySelector(`[data-project-slug="${stage.slug}"]`)?.closest(".project-exhibit__visual");
+      const visRect = visualEl ? visualEl.getBoundingClientRect() : undefined;
+      const visRectBottom = visRect ? visRect.bottom + scrollY : stage.exit.y + 40;
       const content = contentBoxOf(stage.slug);
       const contentTop = content ? content.top : stage.exit.y + 40;
-      const rJ = Math.min(24, Math.max(8, (contentTop - stage.exit.y) / 2 - 4));
+      const rJ = 9;
+      let run = visRectBottom + 6 - stage.exit.y + 0.7;
+      run = Math.min(11.5, Math.max(9.5, run));
+      // Keep the east run above the content column's final top edge; the
+      // straight run's lower bound (9.5px) already clears the shifted
+      // visual, so only shrink it if the gap is too small to hold both.
+      run = Math.min(run, Math.max(9.5, contentTop - 1 - stage.exit.y - rJ));
+      route.lineTo(stage.exit.x, stage.exit.y + run);
       route.turn("E", rJ);
-      route.lineTo(rightEdge - rJ, stage.exit.y + rJ);
+      route.lineTo(rightEdge - rJ, stage.exit.y + run + rJ);
       route.turn("S", rJ);
-      // The turn already ends at (rightEdge, exit.y + 2*rJ) heading south.
+      // The turns end at (rightEdge, exit.y + run + 2*rJ) heading south.
     };
 
     let chain: { c0d: string; c1d: string; c2d: string; c3d: string; stages: BuiltStage[] } | null = null;
@@ -827,19 +938,42 @@ export function initSiteThread() {
       // C0: left gutter down to the E2EE entry. Bug 9: starts where the
       // Projects trace's exit ends (the gutter point below the headline),
       // not at the headline top.
+      //
+      // Round 12.2 (chain G1): start a connector with a straight run
+      // before its first turn, so the chain's 4px secant samples the run,
+      // not the turn. A turn-first start tilts the secant by ~115/r
+      // degrees (+2.4deg at r=48, +4.5deg at r=25). The turn shrinks by
+      // the run length, so the descent x is unchanged. Guarded to a
+      // zero-length run when the radius cannot fund one.
+      const leadEast = (route: ReturnType<typeof makeRoute>, x: number, y: number, r: number) => {
+        const lead = Math.min(8, Math.max(0, r - 8));
+        route.lineTo(x + lead, y);
+        route.turn("S", r - lead);
+      };
       const projStart = projMeasured?.exitEnd ?? { x: edge, y: projTop };
       const c0 = makeRoute(projStart.x, projStart.y, "S");
       if (e2eeStage.entryDir === "E") {
-        const r0 = Math.min(60, Math.max(4, e2eeStage.entry.x - edge), Math.max(4, e2eeStage.entry.y - projStart.y - 8));
+        // Round 12.2 (chain G1): the turn radius leaves a real 8px
+        // straight east run into the entry (same zero-length-run defect
+        // as the approachEntry E-branch: the old radius capped at
+        // entry.x - edge, so the run was skipped and the chain's 4px
+        // secant sampled the turn, tilted +4.5deg / +5.6deg).
+        const r0 = Math.min(60, Math.max(4, e2eeStage.entry.x - edge - 8), Math.max(4, e2eeStage.entry.y - projStart.y - 8));
         c0.lineTo(edge, e2eeStage.entry.y - r0);
         c0.turn("E", r0);
         c0.lineTo(e2eeStage.entry.x, e2eeStage.entry.y);
       } else {
-        const rr = Math.min(16, Math.max(6, (e2eeStage.entry.x - edge) / 3), Math.max(6, (e2eeStage.entry.y - projStart.y - 8) / 2));
-        c0.lineTo(edge, e2eeStage.entry.y - 2 * rr);
-        c0.turn("E", rr);
-        c0.lineTo(e2eeStage.entry.x - rr, e2eeStage.entry.y - rr);
-        c0.turn("S", rr);
+        // Mobile top entry (round 12.2 spec-105): decoupled radii plus a
+        // straight south drop into the entry - see approachEntry. The old
+        // single-radius shape dipped its final turn ~1px into the
+        // visual's shifted top margin. r2 = 11, not 8: site-3's radius
+        // floor is 10 and a nominal r=8 turn measures 7.94 analytically.
+        const r1 = Math.min(16, Math.max(6, (e2eeStage.entry.x - edge) / 3), Math.max(6, e2eeStage.entry.y - projStart.y - 11 - 16 - 4));
+        const r2 = 11, drop = 16;
+        c0.lineTo(edge, e2eeStage.entry.y - r1 - r2 - drop);
+        c0.turn("E", r1);
+        c0.lineTo(e2eeStage.entry.x - r2, e2eeStage.entry.y - r2 - drop);
+        c0.turn("S", r2);
         c0.lineTo(e2eeStage.entry.x, e2eeStage.entry.y);
       }
 
@@ -852,7 +986,7 @@ export function initSiteThread() {
         const rA = twoCol && e2eeContent
           ? Math.max(6, Math.min(48, e2eeContent.left - e2eeStage.exit.x - 6))
           : Math.min(60, Math.max(8, rightEdge - e2eeStage.exit.x));
-        c1.turn("S", rA);
+        leadEast(c1, e2eeStage.exit.x, e2eeStage.exit.y, rA);
         c1.lineTo(e2eeStage.exit.x + rA, g12mid - rG12);
         c1.turn("W", rG12);
       } else {
@@ -866,7 +1000,7 @@ export function initSiteThread() {
       const c2 = makeRoute(sheetStage.exit.x, sheetStage.exit.y, sheetStage.exitDir);
       if (sheetStage.exitDir === "E") {
         const rA = Math.min(60, Math.max(8, rightEdge - sheetStage.exit.x));
-        c2.turn("S", rA);
+        leadEast(c2, sheetStage.exit.x, sheetStage.exit.y, rA);
         c2.lineTo(sheetStage.exit.x + rA, g23mid - rG23);
         c2.turn("W", rG23);
       } else {
@@ -874,8 +1008,16 @@ export function initSiteThread() {
         c2.lineTo(rightEdge, g23mid - rG23);
         c2.turn("W", rG23);
       }
-      if (twoCol && pianoContent) {
-        approachEntry(c2, pianoStage, g23mid, "gap", rG23, pianoStage.entry.x - pianoContent.right);
+      // Round 12.2 spec-105: the "gap" approach only fits when the
+      // content column genuinely sits west of the stage entry with a
+      // real gap to descend in. At 1280 the Piano content is EAST of
+      // the stage, so gapWest is negative, the descent radius clamped
+      // to 6 and the south run sat exactly on the visual's left margin
+      // (29 hits). The gutter approach descends at the left edge, clear
+      // of the visual, and turns into the entry exactly like C0.
+      const pianoGapWest = pianoContent ? pianoStage.entry.x - pianoContent.right : -Infinity;
+      if (twoCol && pianoContent && pianoGapWest > 24) {
+        approachEntry(c2, pianoStage, g23mid, "gap", rG23, pianoGapWest);
       } else {
         approachEntry(c2, pianoStage, g23mid, "gutter", rG23);
       }
@@ -885,8 +1027,15 @@ export function initSiteThread() {
       const c3 = makeRoute(pianoStage.exit.x, pianoStage.exit.y, pianoStage.exitDir);
       let c3DescentX: number;
       if (pianoStage.exitDir === "E") {
-        const rA = Math.min(60, Math.max(8, rightEdge - pianoStage.exit.x));
-        c3.turn("S", rA);
+        // Round 12.2 spec-105: cap the descent by the gap to the content
+        // column instead of the right edge - the old rA=60 dropped the
+        // run at x=668, 2px inside the content column's left margin
+        // (25 hits). The gap-centre descent clears both the visual's
+        // right margin and the content's left margin.
+        const rA = twoCol && pianoContent && pianoContent.left > pianoStage.exit.x + 16
+          ? Math.min(60, Math.max(8, (pianoContent.left - pianoStage.exit.x) / 2))
+          : Math.min(60, Math.max(8, rightEdge - pianoStage.exit.x));
+        leadEast(c3, pianoStage.exit.x, pianoStage.exit.y, rA);
         c3DescentX = pianoStage.exit.x + rA;
       } else {
         exitJogSouth(c3, pianoStage);
@@ -894,7 +1043,11 @@ export function initSiteThread() {
       }
       const p3Bot = botOf("#sky-auto-piano");
       c3.lineTo(c3DescentX, p3Bot);
-      const c3d = `${c3.d} ${stadium(c3DescentX, p3Bot, edge, skillsTop)}`;
+      // Round 12.2 (chain G1): the stadium's last turn ends heading
+      // south, so the chain's 4px secant samples the turn (tilted
+      // +2.3deg / +2.6deg / +3.4deg). End the stadium 10px early and run
+      // straight south to skillsTop instead; the endpoint is unchanged.
+      const c3d = `${c3.d} ${stadium(c3DescentX, p3Bot, edge, skillsTop - 10)} L ${edge} ${skillsTop}`;
 
       chain = { c0d: c0.d, c1d: c1.d, c2d: c2.d, c3d, stages: [e2eeStage, sheetStage, pianoStage] };
     }
@@ -991,34 +1144,107 @@ export function initSiteThread() {
     // Round 12: the project chain tiles [chainStart, chainEnd] gaplessly.
     // C0 runs the gutter while the Projects header scrolls by, each
     // stage's paths tile its article's trigger window (so the thread and
-    // the DOM choreography share one progress value), the inter-stage
-    // connectors tile the gaps between articles, and C3 lands on
-    // skillsTop where site-4 takes over.
+    // the DOM choreography share one progress value - the E2EE stage
+    // exactly, Sheet/Piano on a span shortened only by their capped
+    // entry delay, see below), the inter-stage connectors tile the
+    // gaps between articles, and C3 lands on skillsTop where site-4
+    // takes over.
     // Round 12.1 (Bug 2): the article trigger windows overlap (the
     // 128px inter-article gap is smaller than 0.35*winH), so the
     // connector windows [prev.artEnd, next.artStart] inverted and the
-    // connectors popped 0 to 1 in 1px of scroll. Each stage's artEnd is
-    // clamped to at most the next stage's artStart minus a minimum
-    // connector draw span, so every connector gets a real scroll span.
-    // The stage thread completes earlier than its DOM choreography (the
-    // stages still START in sync, which is what entry continuity needs).
-    const MIN_CONNECTOR_SPAN = 200;
+    // connectors popped 0 to 1 in 1px of scroll.
+    // Round 12.2 (spec 378): the Bug 2a fix funded the connector span
+    // by clamping each stage's artEnd, which compressed every stage
+    // thread window into a shorter span - the thread ran ahead of the
+    // DOM choreography (E2EE through-path 0.77 drawn at DOM p 0.35,
+    // where its [0.44, 0.8] window says 0; Sheet front[1] already 1
+    // at DOM p 0.45, where the test needs it mid-draw). The clamp is
+    // gone: stage paths tile the FULL article trigger window again, so
+    // thread and DOM share one progress value as designed. The
+    // connector span is funded the other way instead: the NEXT stage's
+    // thread starts late (its windows re-map onto
+    // [artStart + delay, artEnd]), and the connector draws in
+    // [prev last-path end, next.threadStart]. No two chain segments
+    // overlap in scroll, so the filament stays continuous and the head
+    // dot never jumps.
+    // Round 12.2 (connector spans): the delay-only funding left C1/C2
+    // at 60px of scroll, but the round-12.1 test requires every
+    // connector to draw over >= 150px (25px sweep steps, so the timing
+    // target is 180px for margin). Delay alone cannot fund that: the
+    // Sheet delay is capped at 15% of its span by spec 378 (front[1]
+    // must still be mid-draw at DOM p 0.45, which needs delay < 19%
+    // of the span, and margin under scrub lag caps it at 15%), and the
+    // Piano delay is capped at 11% (drawn > 0 at DOM p 0.15 needs
+    // delay < 15% of its span). The remaining span is funded from the
+    // other end of the previous stage: its thread ends early, which
+    // moves its last-path end (dotEnd of the thread span) earlier by
+    // dotEnd * early. E2EE ends 6% early (through-path still 0 at DOM
+    // p 0.38: thread_p 0.40 < 0.44 desktop / < 0.42 mobile; mid-draw
+    // at 0.55, done at 0.85), Sheet ends up to 15% early (front[1]
+    // at DOM p 0.45 stays 0.32-0.46, comfortably mid-draw, because
+    // ending early pushes the thread ahead). C3 is funded the same way
+    // (Piano ends early) instead of pushing chainEnd later: chainEnd
+    // is the Skills trace's prevEnd, and pushing it later compresses
+    // the Skills window, which shrinks its ~9px exit below the Bug 9
+    // sweep's sampling band (skills exit samples 0.26/0.704 straddle
+    // [0.3, 0.7] instead of landing in it). So chainEnd stays exactly
+    // where the baseline put it (max(s5, Piano artEnd + 1)) and the
+    // Piano early end funds C3 to the target. Measured budget
+    // (round122-span-budget.json): C1/C2/C3 timing spans are 180px at
+    // 1920x925, 1440x900, 1280x720 and 390x844 (C1 179.5px at 1440,
+    // where the 15% Sheet delay cap binds).
+    const CONNECTOR_SPAN_TARGET = 180;
     let chainSegments: Segment[] = [];
     let chainEnd = sProjEnd;
     if (chain) {
-      if (chain.stages[0] && chain.stages[1]) {
-        chain.stages[0].artEnd = Math.max(chain.stages[0].artStart + 1, Math.min(chain.stages[0].artEnd, chain.stages[1].artStart - MIN_CONNECTOR_SPAN));
-      }
-      if (chain.stages[1] && chain.stages[2]) {
-        chain.stages[1].artEnd = Math.max(chain.stages[1].artStart + 1, Math.min(chain.stages[1].artEnd, chain.stages[2].artStart - MIN_CONNECTOR_SPAN));
-      }
+      const [e2ee, sheet, piano] = chain.stages as [BuiltStage, BuiltStage, BuiltStage];
+      // A stage's last path ends at dotEnd of its thread span (the last
+      // p-window's end equals dotEnd in every plan).
+      const exitEnd = (stage: BuiltStage) =>
+        stage.threadStart + stage.plan.dotEnd * (stage.threadEnd - stage.threadStart);
+      // C1: end the E2EE thread 6% early, then delay the Sheet thread
+      // to the target span (capped at 15% of the Sheet span by spec 378).
+      const e2eeSpan = e2ee.artEnd - e2ee.artStart;
+      e2ee.threadEnd = e2ee.artEnd - 0.06 * e2eeSpan;
+      const slack1 = sheet.artStart - exitEnd(e2ee);
+      const delaySheet = Math.min(
+        Math.max(0, CONNECTOR_SPAN_TARGET - slack1),
+        0.15 * (sheet.artEnd - sheet.artStart),
+      );
+      sheet.threadStart = sheet.artStart + delaySheet;
+      // C2: delay the Piano thread to the target span (capped at 11% of
+      // the Piano span by spec 378), then end the Sheet thread early
+      // for whatever the delay could not fund: each early px moves the
+      // Sheet exit earlier by dotEnd (0.86) px.
+      const slack2 = piano.artStart - exitEnd(sheet);
+      const delayPiano = Math.min(
+        Math.max(0, CONNECTOR_SPAN_TARGET - slack2),
+        0.11 * (piano.artEnd - piano.artStart),
+      );
+      piano.threadStart = piano.artStart + delayPiano;
+      const earlySheet = Math.min(
+        Math.max(0, (CONNECTOR_SPAN_TARGET - slack2 - delayPiano) / sheet.plan.dotEnd),
+        0.15 * (sheet.artEnd - sheet.artStart),
+      );
+      sheet.threadEnd = sheet.artEnd - earlySheet;
+      // C3: fund it by ending the Piano thread early, against the
+      // fixed chain end below (see the comment above): each early px
+      // moves the Piano exit (dotEnd 0.85) earlier by 0.85 px. The
+      // Piano mid check is unaffected - ending early only pushes its
+      // thread ahead (drawn at DOM p 0.15 stays ~0.05).
+      const chainEndBase = Math.max(s5, chain.stages[2]!.artEnd + 1);
+      const earlyPiano = Math.min(
+        Math.max(0, (CONNECTOR_SPAN_TARGET - (chainEndBase - exitEnd(piano))) / piano.plan.dotEnd),
+        0.15 * (piano.artEnd - piano.artStart),
+      );
+      piano.threadEnd = piano.artEnd - earlyPiano;
       const chainStart = Math.max(sProjEnd, Math.min(s4, chain.stages[0]!.artStart - 1));
       setTiming(siteSegments[2]!, sExp, sProjStart);
       setTiming(siteSegments[3]!, chainStart, chain.stages[0]!.artStart);
       const mkStageSegs = (stage: BuiltStage): Segment[] =>
         stage.paths.map((element, i) => {
           const w = stage.plan.windows[i]!;
-          const span = stage.artEnd - stage.artStart;
+          const span = stage.threadEnd - stage.threadStart;
           const seg: Segment = {
             element,
             drawLength: element.getTotalLength(),
@@ -1031,7 +1257,7 @@ export function initSiteThread() {
             setDash: dashSetter(element),
             occluded: stage.plan.order[i]![0] === "back",
           };
-          setTiming(seg, stage.artStart + w[0] * span, stage.artStart + w[1] * span);
+          setTiming(seg, stage.threadStart + w[0] * span, stage.threadStart + w[1] * span);
           return seg;
         });
       const mkConnectorSeg = (element: SVGPathElement, start: number, end: number): Segment => {
@@ -1051,18 +1277,22 @@ export function initSiteThread() {
       const e2eeSegs = mkStageSegs(chain.stages[0]!);
       const sheetSegs = mkStageSegs(chain.stages[1]!);
       const pianoSegs = mkStageSegs(chain.stages[2]!);
-      const c1Seg = mkConnectorSeg(connectorEls[0]!, chain.stages[0]!.artEnd, chain.stages[1]!.artStart);
-      const c2Seg = mkConnectorSeg(connectorEls[1]!, chain.stages[1]!.artEnd, chain.stages[2]!.artStart);
+      const c1Seg = mkConnectorSeg(connectorEls[0]!, e2eeSegs.at(-1)!.endScroll, chain.stages[1]!.threadStart);
+      const c2Seg = mkConnectorSeg(connectorEls[1]!, sheetSegs.at(-1)!.endScroll, chain.stages[2]!.threadStart);
       // Round 12.1 (Bug 4): C3 starts when the Piano belt visually
       // completes (its last path ends at dotEnd 0.85 of the art window),
       // not at artEnd - between belt completion and artEnd the user saw
-      // a finished belt, an exit dot and an empty gap. The chain end is
-      // pushed out so C3 keeps at least MIN_CONNECTOR_SPAN of scroll.
+      // a finished belt, an exit dot and an empty gap. The chain end
+      // stays at chainEndBase (max(s5, Piano artEnd + 1)): pushing it
+      // out to fund C3 would move the Skills trace's prevEnd and
+      // compress the Skills window (see the comment above), so C3 is
+      // funded by the Piano early end instead and keeps
+      // CONNECTOR_SPAN_TARGET of scroll that way.
       const pianoLastEnd = pianoSegs.at(-1)!.endScroll;
-      chainEnd = Math.max(s5, chain.stages[2]!.artEnd + 1, pianoLastEnd + MIN_CONNECTOR_SPAN);
+      chainEnd = chainEndBase;
       const c3Seg = mkConnectorSeg(connectorEls[2]!, pianoLastEnd, chainEnd);
       chainSegments = [siteSegments[3]!, ...e2eeSegs, c1Seg, ...sheetSegs, c2Seg, ...pianoSegs, c3Seg];
-      stageDots = chain.stages.map((stage) => ({ dot: stage.dot, artStart: stage.artStart, artEnd: stage.artEnd, dotEnd: stage.plan.dotEnd }));
+      stageDots = chain.stages.map((stage) => ({ dot: stage.dot, threadStart: stage.threadStart, threadEnd: stage.threadEnd, dotEnd: stage.plan.dotEnd }));
     } else {
       setTiming(siteSegments[2]!, sExp, sProjStart);
       stageDots = [];
