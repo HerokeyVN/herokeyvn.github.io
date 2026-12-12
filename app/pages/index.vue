@@ -46,7 +46,7 @@ onBeforeUnmount(() => { cleanup(); clearTimeout(copyTimer); });
         <p class="preloader-brand">HerokeyVN</p>
         <p class="preloader-count"><span data-preloader-pct>00</span><small>%</small></p>
         <div class="preloader-bar"><i data-preloader-bar /></div>
-        <p class="preloader-hint">Backend Developer - a film in nine chapters · click or press Esc to skip</p>
+        <p class="preloader-hint">Backend Developer - click or press Esc to skip</p>
       </div>
     </div>
     <div class="particle-stage" aria-hidden="true">
