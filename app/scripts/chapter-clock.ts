@@ -60,7 +60,7 @@ export function mountChapterClock(
     const stepAuto = (now: number) => {
       const dt = Math.min(64, now - autoLast); autoLast = now;
       const max = document.documentElement.scrollHeight - innerHeight;
-      const next = Math.min(max, scrollY + innerHeight * 0.30 * dt / 1000);
+      const next = Math.min(max, scrollY + innerHeight * 0.42 * dt / 1000);
       scrollTo(0, next);
       if (next >= max - 1) { stopAuto(); return; }
       autoRaf = requestAnimationFrame(stepAuto);
