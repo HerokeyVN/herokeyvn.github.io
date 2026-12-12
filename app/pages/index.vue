@@ -17,6 +17,9 @@ let copyTimer: ReturnType<typeof setTimeout> | undefined;
 const labels = ['Introduction', 'Experience', 'Sky Sheet Store', 'FB-Messenger-E2EE', 'Sky Auto Piano', 'SkyCheckScam', 'Messaging', 'Sky tooling', 'Contact'];
 const ordered = ['sky-sheet-store', 'fb-messenger-e2ee', 'sky-auto-piano'].map(slug => projects.find(p => p.slug === slug)!);
 const globalPercent = computed(() => Math.min(100, Math.round(global.value * 100)));
+// The contact track is shorter, so its local progress never reaches 1;
+// normalize the last tick so it fills completely at the page end.
+const tickLocal = computed(() => chapter.value === 8 ? Math.min(1, local.value / 0.58) : local.value);
 function retryArtwork() { window.dispatchEvent(new Event('cinematic-retry')); }
 function jumpToChapter(idx: number) { jumpHandler?.(idx); }
 function jumpToWork() { workHandler?.(); }
@@ -199,7 +202,7 @@ onBeforeUnmount(() => { cleanup(); clearTimeout(copyTimer); });
     <nav class="chapter-hud" aria-label="Chapter progress navigation">
       <span class="hud-label" data-hud-label>{{ String(chapter + 1).padStart(2, '0') }} / 09 - {{ labels[chapter] }}</span>
       <span class="hud-ticks">
-        <button v-for="(label, idx) in labels" :key="`hud-${IDS[idx]}`" type="button" class="hud-tick" :class="{ active: chapter === idx, passed: chapter > idx }" :aria-label="`Jump to ${label}`" :aria-current="chapter === idx ? 'step' : undefined" @click="jumpToChapter(idx)"><i :style="chapter === idx ? { transform: `scaleX(${Math.max(.06, local)})` } : undefined" /></button>
+        <button v-for="(label, idx) in labels" :key="`hud-${IDS[idx]}`" type="button" class="hud-tick" :class="{ active: chapter === idx, passed: chapter > idx }" :aria-label="`Jump to ${label}`" :aria-current="chapter === idx ? 'step' : undefined" @click="jumpToChapter(idx)"><i :style="chapter === idx ? { transform: `scaleX(${Math.max(.06, tickLocal)})` } : undefined" /></button>
       </span>
       <span class="hud-right">
         <span class="hud-count" aria-hidden="true">{{ String(globalPercent).padStart(2, '0') }}<small>%</small></span>
