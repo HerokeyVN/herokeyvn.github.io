@@ -219,10 +219,9 @@ nav{gap:30px;font-size:12px}
 .stage-corner.tr{right:-1px;top:-1px;border-top-width:2px;border-right-width:2px}
 .stage-corner.bl{left:-1px;bottom:-1px;border-bottom-width:2px;border-left-width:2px}
 .stage-corner.br{right:-1px;bottom:-1px;border-bottom-width:2px;border-right-width:2px}
-.stage-ghost{position:absolute;right:-.04em;bottom:-.24em;font:500 24vw/1 Display,Arial;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.10);opacity:calc(.4 + var(--bridge,0)*.6)}
 .work-panel{position:relative;z-index:5;background:rgba(0,0,0,.9);border:1px solid #333;padding:8px 28px 18px;margin:36px 0}
 .work-panel .section-head{padding:22px 0 8px}
-.index-link{grid-template-columns:60px 1fr auto auto;gap:24px}
+.index-link{grid-template-columns:1fr auto auto;gap:24px}
 .index-name{font:26px Display}
 .index-cat{font:10px Mono;color:#888;text-transform:uppercase;letter-spacing:.08em;text-align:right}
 .chapter-copy:focus-within,.project-evidence:focus-within,.identity-flow:focus-within,.chapter-wide:focus-within,.work-panel:focus-within{opacity:1!important;clip-path:none!important}
@@ -265,7 +264,7 @@ nav{gap:30px;font-size:12px}
 [data-motion-mode=film] .chapter-hud{opacity:1;visibility:visible;height:41px}
 [data-motion-mode=film] .cinematic-home .chapter-hud{opacity:1;visibility:visible}
 @media(max-width:700px){
- .index-link{grid-template-columns:34px 1fr auto;gap:12px}
+ .index-link{grid-template-columns:1fr auto;gap:12px}
  .index-cat{display:none}
  .index-name{font-size:21px}
  .work-panel{padding:4px 16px 12px}
@@ -291,7 +290,6 @@ nav{gap:30px;font-size:12px}
  [data-motion-mode=film] .work-panel{max-height:76%}
  [data-motion-mode=film] .chapter-hud{height:39px}
  .hud-explore{display:none}
- .stage-ghost{font-size:44vw}
 }
 @media(prefers-reduced-motion:reduce){
  .film-preloader{display:none!important}
@@ -450,7 +448,6 @@ a.quiet-link:is(:hover,:focus-visible),.repo-list a:is(:hover,:focus-visible),.i
  [data-motion-mode=film] .coupled-hero .hero-type{top:46px;font-size:54px}
  [data-motion-mode=film] .hero-bottom{bottom:14px}
  [data-motion-mode=film] .work-panel{max-height:84%}
- .stage-ghost{font-size:34vw}
  .hud-label{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
  [data-motion-mode=film] .hud-tick{width:11px}
 }

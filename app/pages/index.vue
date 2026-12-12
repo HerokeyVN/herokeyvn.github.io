@@ -55,7 +55,6 @@ onBeforeUnmount(() => { cleanup(); clearTimeout(copyTimer); });
       <div class="stage-frame">
         <span class="stage-corner tl" /><span class="stage-corner tr" />
         <span class="stage-corner bl" /><span class="stage-corner br" />
-        <span class="stage-ghost">{{ String(chapter + 1).padStart(2, '0') }}</span>
       </div>
     </div>
     <section id="top" class="coupled-hero cinematic-chapter" data-chapter="01_hero" aria-labelledby="hero-name">
@@ -77,13 +76,11 @@ onBeforeUnmount(() => { cleanup(); clearTimeout(copyTimer); });
               <p class="meta">Independent products<br>and engineering</p>
             </div>
             <a v-for="(project, i) in ordered" :key="project.slug" :href="`#${project.slug}`" class="index-link" @click.prevent="jumpToChapter(i + 2)">
-              <span class="eyebrow">0{{ i + 1 }}</span>
               <span class="index-name">{{ project.name }}</span>
               <span class="index-cat">{{ project.category }}</span>
               <span aria-hidden="true">↘</span>
             </a>
             <a href="#experience" class="index-link index-link--alt" @click.prevent="jumpToChapter(1)">
-              <span class="eyebrow">EXP</span>
               <span class="index-name">FIDT - Identity &amp; Admin APIs</span>
               <span class="index-cat">Professional experience</span>
               <span aria-hidden="true">↘</span>
