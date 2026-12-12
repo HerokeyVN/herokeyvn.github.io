@@ -21,7 +21,7 @@ export function createSourceEngine(onLost) {
       mode: 'master',        // 'master' or individual scene id
       isPlaying: true,
       elapsed: 0,
-      dotPitch: 6.5,
+      dotPitch: 7.5,
       gridMode: 2,           // 0 = MICRO-DOT, 1 = HALFTONE, 2 = ASCII
       rimBoost: 2.5,
       aspectMode: 'desktop', // 'desktop' (1920x1080) or 'mobile' (1080x1920)

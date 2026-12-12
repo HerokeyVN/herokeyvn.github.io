@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {createSourceEngine} from '../v7/source-engine.js';
 import {IDS} from '~/data/chapters';
 export {IDS};
-const WIDTH=1920,HEIGHT=1080,PITCH=6.5;
+const WIDTH=1920,HEIGHT=1080,PITCH=7.5;
 // A persistent slot for every possible canonical raster cell. Sparse surfaces
 // repeat positions, never fade in replacement images or respawn random particles.
 const COUNT=Math.ceil(WIDTH/PITCH)*Math.ceil(HEIGHT/PITCH);
@@ -233,6 +233,6 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
    replaySurface={pos:new THREE.BufferAttribute(pos,3),tone:new THREE.BufferAttribute(tone,1),visible:COUNT};
   }
  },replay(progress:number,from=8,to=0,toLocal=0){renderAt(from,progress,to,replayPhase,phaseAt(to,toLocal),replaySurface);},pointer(_x:number,_y:number){},
- audit(){return{...source.audit(),mode,count:COUNT,ids:'index:0..'+(COUNT-1),pair,next,progress:p,phase,destinationPhase:destPhase,grid:'ASCII',pitch:6.5,rim:2.5,opacity:1,
+ audit(){return{...source.audit(),mode,count:COUNT,ids:'index:0..'+(COUNT-1),pair,next,progress:p,phase,destinationPhase:destPhase,grid:'ASCII',pitch:PITCH,rim:2.5,opacity:1,
  visible:[a?.visible,b?.visible],samples:a&&b?[0,Math.floor(COUNT/2),COUNT-1].map(i=>({id:i,xyz:sampleDisplacedXYZ(a!.pos.array[i*3]!,a!.pos.array[i*3+1]!,a!.pos.array[i*3+2]!,b!.pos.array[i*3]!,b!.pos.array[i*3+1]!,b!.pos.array[i*3+2]!,p,pair)})):[],renderer:renderer.info.render};},lose(){source.lose();}};
 }
