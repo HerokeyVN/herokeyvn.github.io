@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {createSourceEngine} from '../v7/source-engine.js';
 import {IDS} from '~/data/chapters';
 export {IDS};
-const WIDTH=1920,HEIGHT=1080,PITCH=10.5;
+const WIDTH=1920,HEIGHT=1080,PITCH=6.5;
 // A persistent slot for every possible canonical raster cell. Sparse surfaces
 // repeat positions, never fade in replacement images or respawn random particles.
 const COUNT=Math.ceil(WIDTH/PITCH)*Math.ceil(HEIGHT/PITCH);
@@ -165,8 +165,9 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
   for(let i=visible-1;i>0;i--){seed=(seed*1103515245+12345)%2147483648;const j=seed%(i+1);const t=order[i]!;order[i]=order[j]!;order[j]=t;}
   for(let n=0;n<COUNT;n++){
    const src=order[Math.floor(n*visible/COUNT)]!*3;
-   pos[n*3]=(pts[src]!/WIDTH)*2-1;
-   pos[n*3+1]=1-(pts[src+1]!/HEIGHT)*2;
+   const qx=Math.round(pts[src]!/10.5)*10.5,qy=Math.round(pts[src+1]!/10.5)*10.5;
+   pos[n*3]=(qx/WIDTH)*2-1;
+   pos[n*3+1]=1-(qy/HEIGHT)*2;
    pos[n*3+2]=0;
    tone[n]=0.55+0.45*(pts[src+2]!/255);
   }
