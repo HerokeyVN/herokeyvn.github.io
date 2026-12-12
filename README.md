@@ -1,49 +1,50 @@
-# HerokeyVN portfolio
+# Lâm / HerokeyVN — cinematic engineering portfolio
 
-A static portfolio for Lâm / HerokeyVN, built with Nuxt 4, Vue, TypeScript, GSAP and an original Three.js sculpture rendered with ordered dithering. Approved design: 2026-12-10.
+> **Quality status — 2026-12-12:** The user rejected the integrated site’s visual quality. Earlier build/test/performance results are technical checks, not design acceptance. See [the current quality review](design-reviews/cinematic-v7/quality-review-2026-12-12/README.md).
 
-## Local development
+Nuxt 4 + Vue + GSAP + Three.js. Typography follows the coupled [design review](design-reviews/cinematic-v7/DESIGN_REVIEW.md); the latest correction restores the original V7 Hero and all scene evaluators. Project imagery begins at Selected Work.
 
 ```bash
 npm install
-npm run dev
-```
-
-Quality checks:
-
-```bash
+npm run dev -- --port 4334
 npm run check
 npm run build
-npm run test:e2e
+npm run preview -- --port 4335
+npx playwright test
 ```
 
-## Architecture
+Node 22.20, npm and the committed lockfile. The build prerenders home and three `/work/:slug` pages, then exports to `dist/`; existing Pages settings are unchanged.
 
-- Nuxt prerenders the homepage and three project detail routes to complete static HTML for SEO and no-JavaScript resilience.
-- Portfolio facts live in `src/data/portfolio.ts`; components only present that data.
-- `app/app.vue`, `app/pages/`, `app/components/` and the existing `src/styles/ordered*.css` implement the approved monochrome composition. Astro components are retained as history.
-- `app/plugins/motion-director.client.ts` retains a GSAP Flip media bridge across route changes; project-specific technical timelines live in `TechnicalStory.vue`.
-- `src/scripts/sculpture.ts` renders the curved plates to grayscale, then applies a screen-anchored Bayer 4×4 shader with fixed 3px square cells. Three.js is imported on desktop with normal motion only; mobile and reduced motion use the approved static posters.
-- `src/scripts/ordered-motion.ts` scopes the GSAP entrance, FIDT connector sequence and group/contact cascade. GPU rendering happens on demand, without an idle render loop.
-- `src/scripts/slideshow.ts` controls one pinned desktop Hero → Sheet Store → E2EE → Piano timeline with three vertical transitions, reversible polygon reveal, E2EE-only ScrambleText and accessible hash/focus handling. Mobile/reduced/no-JS use the stacked document; FIDT follows the deck in native flow.
-- Native scrolling, selectable headings, reduced motion and complete no-JavaScript content are preserved. Project previews begin at Selected Work.
-- Sky Sheet Store uses a local capture of the real browsing page. E2EE uses a labelled conceptual diagram. Piano uses the actual v1.3.14 editor renderer with a sample melody, not a running Windows executable.
-- The former Spatial Aperture and editorial-thread implementations remain for reference. Their tests are preserved under `tests/legacy/`; the current contract lives in `tests/portfolio.spec.ts` and `tests/case-transitions.spec.ts` and its production preview uses port 4326.
+## Runtime
 
-## Deployment
+Latest source restoration: [V7 repair and evidence](design-reviews/cinematic-v7/restoration-2026-12-12/README.md). Current dev preview is **http://localhost:3000/**. Per the latest user instruction, do not run another production build.
 
-The GitHub Pages workflow builds `dist/` on pushes to `main`. The repository must use **GitHub Actions** as its Pages source. No server runtime is required.
+- `app/lib/v7/source-engine.js`: original nine live V7 evaluators and unchanged Shield/V builder, extracted into a disposable module. Original Hero restored; no FIDT substitution.
+- `app/lib/particles/stage.ts`: full-strength ASCII rendering plus deterministic moving glyphs between live-rendered surfaces. No frozen `.bin` pose runtime. ASCII 6.5 / rim 2.5.
+- `app/scripts/chapter-clock.ts`: one measured native-scroll clock controls scene time, morph and HUD; separate cancellable replay. No ambient clock competing with scroll.
+- `app/data/portfolio.ts`: verified professional facts. Electron Piano, private FIDT conceptual boundaries and actual project links remain.
+- `app/plugins/motion-director.client.ts`: route-aware shared media transitions with cleanup and focus restoration.
+- `app/assets/css/cinematic-v7.css`: approved typography and inspector controls; chapter-copy and plain-link backgrounds are transparent.
 
-## Design and implementation notes
+Mobile, reduced motion, no WebGL and no JS retain original-scene posters and readable semantic content. No iframe or new dependency was added.
 
-See [the approved design and current slideshow map](docs/ordered-redesign.md) and [slideshow evidence](design-explorations/screenshots/slideshow/README.md). Earlier design rounds remain in the handoff as historical records.
+## Evidence and remaining verification
 
-Latest scene-cover correction, actual 1920×927 wheel-scroll recording and validation: [scene-cover evidence](design-explorations/screenshots/scene-cover/README.md). Reproduce with `node scripts/capture-scene-cover.mjs` against the production build at port 4331.
+[Production walkthrough and QA](design-reviews/cinematic-v7/production/README.md) · [Particle continuity audit](design-reviews/cinematic-v7/PARTICLE_CONTINUITY_AUDIT.md) · [Asset manifest](design-reviews/cinematic-v7/ASSET_MANIFEST.md).
 
-## Nuxt cinematic cases
+The supplied V7 studio is preserved byte-for-byte under `reference-material/cinematic-v7/`. An independent local study harness retains original evaluators/export. Start it before rebuilding sampled fields:
 
-Active direction and storyboard: [motion direction](docs/nuxt-motion-direction.md). Native-scroll four-scene showcase opens three actual `/work/:slug` case routes via a persistent GSAP Flip media bridge. Each detail explains a technical boundary using labelled sample data.
+```bash
+python3 -m http.server 4333 --bind 127.0.0.1 --directory design-reviews/cinematic-v7
+node scripts/bake-v7-fields.mjs
+```
 
-`npm run check` runs Nuxt type validation. `npm run build` statically prerenders all four routes and copies `.output/public` to `dist`; the existing static artifact path is preserved. `npm run preview -- --port 4332` serves the generated site. Node22.20 is supported by the pinned Nuxt4.4.2 runtime. Astro source remains as historical reference.
+Production does not ship the studio iframe, Tailwind CDN or Three 0.160. Baking uses that original version; the app uses its existing Three r186. The former field baker is historical; the current app evaluates source geometry directly and restores the original Hero.
 
-New route evidence: [Nuxt motion captures](design-explorations/screenshots/nuxt-motion/README.md).
+To reproduce browser evidence against the built site:
+
+```bash
+PREVIEW_URL=http://127.0.0.1:4335 node scripts/capture-cinematic-production.mjs
+```
+
+An Intel UHD2.5s probe measured16.58ms/frame at1920×927; [hardware video/profile/trace](design-reviews/cinematic-v7/production/README.md) are included. Sustained/device-wide performance, physical trackpad/touch and additional product media remain separate acceptance gates. No push or deployment was performed.

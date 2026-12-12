@@ -33,10 +33,10 @@ export default defineNuxtPlugin(nuxt=>{
   if(reduced.matches)return;
   const slug=String(to.params.slug||from.params.slug||'');
   if(!['sky-sheet-store','fb-messenger-e2ee','sky-auto-piano'].includes(slug))return;
-  const source=document.querySelector<HTMLElement>(`main [data-shared="${slug}"]`);
+  const source=[...document.querySelectorAll<HTMLElement>(`main [data-shared="${slug}"]`)].find(el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;});
   const rect=source?.getBoundingClientRect();
   const visible=!!(rect&&rect.width>0&&rect.bottom>101&&rect.top<innerHeight);
-  const op:Operation={id:++serial,destination:to.fullPath,slug,returning:to.path==='/',source:visible?source:null,clone:null,target:null,content:[...document.querySelectorAll<HTMLElement>('main .detail-intro,main [data-active="true"] .project-copy')],tweens:[],timer:null};current=op;
+  const op:Operation={id:++serial,destination:to.fullPath,slug,returning:to.path==='/',source:visible?(source||null):null,clone:null,target:null,content:[...document.querySelectorAll<HTMLElement>('main .detail-intro,main .project-copy')],tweens:[],timer:null};current=op;
   document.body.dataset.routeTransition='outgoing';
   if(source&&rect&&visible){
    const clone=source.cloneNode(true) as HTMLElement;clone.removeAttribute('data-shared');clone.removeAttribute('id');clone.setAttribute('aria-hidden','true');clone.classList.add('shared-bridge');
@@ -54,15 +54,10 @@ export default defineNuxtPlugin(nuxt=>{
   const main=await destination(op,op.returning?'home':op.slug);if(current!==op)return;if(!main){clear();return;}
   await nextTick();
   if(op.returning){
-   const deck=main.querySelector<HTMLElement>('[data-slide-deck]');
-   // Wait for font/layout refresh before mapping the selected project's reading stop.
-   for(let i=0;i<30&&!deck?.dataset.slideLabels&&current===op;i++)await frame();
-   const labels=JSON.parse(deck?.dataset.slideLabels||'{}');
-   if(typeof labels[op.slug]==='number'){window.scrollTo({top:Math.ceil(labels[op.slug]),behavior:'instant'});ScrollTrigger.update();}
-   else document.getElementById(op.slug)?.scrollIntoView({behavior:'instant',block:'start'});
+   const anchor=document.getElementById(op.slug);if(anchor)window.scrollTo({top:Math.max(0,anchor.getBoundingClientRect().top+scrollY+window.innerHeight*1.3),behavior:'instant'});
   }else window.scrollTo({top:0,behavior:'instant'});
   await frame();await frame();if(current!==op)return;
-  const target=main.querySelector<HTMLElement>(`[data-shared="${op.slug}"]`);op.target=target;
+  const target=[...main.querySelectorAll<HTMLElement>(`[data-shared="${op.slug}"]`)].find(el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;})||main.querySelector<HTMLElement>(`[data-shared="${op.slug}"]`);op.target=target;
   if(target){
    await Promise.race([Promise.all([...target.querySelectorAll('img')].map(img=>img.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,600))]);
   }
@@ -76,10 +71,10 @@ export default defineNuxtPlugin(nuxt=>{
    await new Promise<void>(resolve=>{const tween=Flip.from(state,{duration:.72,ease:'power3.inOut',scale:true,onComplete:()=>resolve(),onInterrupt:()=>resolve()});op.tweens.push(tween);});
   }else if(layer)await animate(op,layer,{opacity:0,duration:.25});
   if(current!==op)return;
-  const focus=op.returning?main.querySelector<HTMLElement>(`[data-case-link="${op.slug}"]`):main.querySelector<HTMLElement>('[data-case-heading]');
+  const focus=op.returning?document.getElementById(op.slug)?.querySelector<HTMLElement>(`[data-case-link="${op.slug}"]`):main.querySelector<HTMLElement>('[data-case-heading]');
   clear();ScrollTrigger.refresh();await frame();await frame();if(!current&&focus?.isConnected)focus.focus({preventScroll:true});
  });
- const focusReduced=nuxt.hook('page:finish',async()=>{if(!reduced.matches)return;await nextTick();await frame();const heading=document.querySelector<HTMLElement>('main [data-case-heading]');heading?.focus({preventScroll:true});});
+ const focusReduced=nuxt.hook('page:finish',async()=>{if(!reduced.matches)return;await nextTick();await frame();const heading=document.querySelector<HTMLElement>('main [data-case-heading]');const slug=router.currentRoute.value.hash.slice(1);const returning=router.currentRoute.value.path==='/'?document.getElementById(slug)?.querySelector<HTMLElement>('[data-case-link]'):null;(heading||returning)?.focus({preventScroll:true});});
  const errors=router.onError(()=>clear());
  const resize=()=>clear();window.addEventListener('resize',resize);reduced.addEventListener('change',resize);
  const errorHook=nuxt.hook('app:error',()=>clear());

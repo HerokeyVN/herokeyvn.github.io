@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "count": 9524,
+  "pitch": 6.5,
+  "rim": 2.5,
+  "mode": 2,
+  "fields": [
+    {
+      "id": "01_hero",
+      "label": "01 Hero Loop",
+      "duration": 5,
+      "posterNorm": 0.25,
+      "leftDark": true,
+      "camera": {
+        "pos": [
+          0.7629179606750063,
+          0.6847328848624515,
+          11.4
+        ],
+        "look": [
+          0.08,
+          0,
+          0
+        ]
+      },
+      "norm": 0.65,
+      "source": "02_fidt_auth"
+    },
+    {
+      "id": "02_fidt_auth",
+      "label": "02 FIDT Auth",
+      "duration": 5,
+      "posterNorm": 0.74,
+      "leftDark": false,
+      "camera": {
+        "pos": [
+          0.7402367925886074,
+          0.7162325688282412,
+          11.4
+        ],
+        "look": [
+          0.08,
+          0,
+          0
+        ]
+      },
+      "norm": 0.74,
+      "source": "02_fidt_auth"
+    },
+    {
+      "id": "03_sky_sheet",
+      "label": "03 Sky Sheet",
+      "duration": 5,
+      "posterNorm": 0.68,
+      "leftDark": false,
+      "camera": {
+        "pos": [
+          -1.5637721334075956,
+          1.342401677079944,
+          13.35305312017823
+        ],
+        "look": [
+          0.15,
+          0,
+          -1.6510177067260765
+        ]
+      },
+      "norm": 0.68,
+      "source": "03_sky_sheet"
+    },
+    {
+      "id": "04_e2ee",
+      "label": "04 E2EE",
+      "duration": 5,
+      "posterNorm": 0.52,
+      "leftDark": true,
+      "camera": {
+        "pos": [
+          0,
+          0.45,
+          11.2
+        ],
+        "look": [
+          0,
+          0.4,
+          0
+        ]
+      },
+      "norm": 0.52,
+      "source": "04_e2ee"
+    },
+    {
+      "id": "05_piano",
+      "label": "05 Auto Piano",
+      "duration": 5,
+      "posterNorm": 0.55,
+      "leftDark": false,
+      "camera": {
+        "pos": [
+          -4.85,
+          4.15,
+          7.65
+        ],
+        "look": [
+          0.25,
+          -0.35,
+          -0.4
+        ]
+      },
+      "norm": 0.55,
+      "source": "05_piano"
+    },
+    {
+      "id": "06_skycheckscam",
+      "label": "06 SkyCheckScam",
+      "duration": 4.5,
+      "posterNorm": 0.65,
+      "leftDark": false,
+      "camera": {
+        "pos": [
+          0.5990983005625053,
+          0.6529771798166021,
+          11.4
+        ],
+        "look": [
+          -0.04,
+          0.03,
+          0.07
+        ]
+      },
+      "norm": 0.65,
+      "source": "06_skycheckscam"
+    },
+    {
+      "id": "07_bots",
+      "label": "07 Bots",
+      "duration": 5,
+      "posterNorm": 0.7,
+      "leftDark": false,
+      "camera": {
+        "pos": [
+          0.5358732180445815,
+          0.6021884705062547,
+          11.5
+        ],
+        "look": [
+          0,
+          0,
+          0.02
+        ]
+      },
+      "norm": 0.7,
+      "source": "07_bots"
+    },
+    {
+      "id": "08_tools",
+      "label": "08 Tools",
+      "duration": 5,
+      "posterNorm": 0.78,
+      "leftDark": false,
+      "camera": {
+        "pos": [
+          0.9717712749271312,
+          0.7631166920210007,
+          11.5
+        ],
+        "look": [
+          0.09,
+          0.04,
+          -0.06
+        ]
+      },
+      "norm": 0.78,
+      "source": "08_tools"
+    },
+    {
+      "id": "09_outro_shield",
+      "label": "09 Outro Shield",
+      "duration": 5,
+      "posterNorm": 0.48,
+      "leftDark": false,
+      "camera": {
+        "pos": [
+          0,
+          0.25,
+          10.4
+        ],
+        "look": [
+          0,
+          0,
+          0
+        ]
+      },
+      "norm": 0.48,
+      "source": "09_outro_shield"
+    }
+  ]
+}

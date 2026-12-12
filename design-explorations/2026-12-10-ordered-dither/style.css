@@ -1,5 +1,0 @@
-@import url('../2026-12-10-halftone/style.css');
-:root{--bg:#101010;--ink:#e2e2e2;--muted:#aaa;--accent:#e2e2e2;--line:#373737}
-.hero-foot span:first-child,.intro .eyebrow{color:#aaa}.cta{color:#101010}
-.a-hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:38px;min-height:clamp(470px,43.4vw,625px);padding:18px 0 27px}.a-hero .intro{min-width:0}.a-hero .art{width:720px;max-width:100%;height:auto;aspect-ratio:4/3;justify-self:center}.art picture,.art img{display:block;width:100%;height:100%}.art img{image-rendering:pixelated;object-fit:contain}.a-hero .art:after{display:none}.a-hero .intro h1{font-size:clamp(48px,6.18vw,89px)}.project-preview{background:#232323}.work-head p{color:#aaa}.project-copy .eyebrow{color:#bcbcbc}.project-link{border-bottom-color:#aaa}.brand small{color:#aaa}
-@media(max-width:700px){.a-hero{gap:0;padding:28px 0 12px;min-height:0}.a-hero .intro h1{font-size:53px}.a-hero .art{margin:26px 0 0;width:100%;max-width:none;aspect-ratio:346/282;height:auto}.hero-foot span:first-child{color:#aaa}.hero-foot{padding:16px 0}.work{padding-top:31px}}

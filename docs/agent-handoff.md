@@ -1,3 +1,29 @@
+## 2026-12-12 — restore the actual V7 engine
+
+Latest user correction: run the provided scene functions, not nine frozen poses; remove black backgrounds behind chapter copy. **Do not build again**; use the existing dev server at localhost:3000. The earlier build finished before that instruction.
+
+Read `design-reviews/cinematic-v7/restoration-2026-12-12/README.md`. `app/lib/v7/source-engine.js` preserves all nine evaluators and Shield/V builder verbatim. Original Hero is restored (supersedes source02 hero substitution). `stage.ts` renders live procedural scenes and uses a deterministic screen-space glyph pool for spatial handoffs, including the full Shield. No binary pose fetches. This is not a claim of persistent world-space particles through every procedural frame.
+
+The layout rejection remains unresolved as design acceptance; source restoration is a specific repair. Chapter-copy/plain links are now transparent per user; do not re-add opaque text backplates. No push/deploy.
+
+# Latest feedback — 2026-12-12
+
+User says the integrated app looks like a demo and is not acceptable. Do not report it as visually complete on the strength of technical tests. Read `design-reviews/cinematic-v7/quality-review-2026-12-12/README.md`. Current audit confirms repeated large sections, duplicated Sheet evidence, toy-like widgets and frozen source-pose caches replacing V7 within-scene behavior. Preserve the approved isolated hero; full-page quality is rejected. No production source changes were made in this read-only review.
+
+---
+
+# Current handoff — approved cinematic V7 implementation
+
+The user approved the coupled type/model mockup, its small up/right model shift, inspector-style controls and coordinate crosshair, then authorized production implementation. Current implementation is in Nuxt `app/`. Start with root README and `design-reviews/cinematic-v7/production/README.md`; older entries below describe superseded work.
+
+`chapter-clock.ts` measures nine real layout milestones and seeks persistent Three glyph vertices plus paused GSAP DOM timelines/HUD. No pinned reel, second elapsed-time particle clock, crossfade or production iframe. `stage.ts` uses baked visible world-space V7 surfaces, a deterministic Morton correspondence and fixed vertex IDs, one draw call and retained 2D presentation. Hero uses the approved source02 request-flow subject while retaining ID01. Original V7 source remains unchanged, including Shield/V; all source scene IDs/order retained. Glyph material preserves original masks/preset6.5/2.5.
+
+Semantic home, immediate real-media Work index, three shared-element detail routes, Escape/history/focus, local sample widgets, copy email, fallback retry and mobile/reduced/noJS posters are implemented. Public FIDT copy contains no internal artifacts. Piano is Lâm’s Electron edition, with no percentage badge or C++ successor promotion. Source facts moved to `app/data/portfolio.ts` by user cleanup; unrelated staged renames/deletions preserved.
+
+Current checks:22 Playwright passes/4 intentional mobile skips; zero reported Axe violations on tested home/Sheet pages. Both software and Intel UHD captures have9/9 reverse pixel-hash matches. A short actual Intel UHD1920×927 profile measured~16.6ms/frame, with Chrome trace saved. See production QA/report for scope, recordings and remaining assets. Do not claim hardware GPU60fps, real Windows playback, verified private employer architecture or unseen tool/module lifecycle. No push/deploy.
+
+---
+
 # Agent handoff: full outlined-glyph narrative thread & responsive continuity
 
 ## Piano panel fit — 2026-12-11
@@ -517,3 +543,15 @@ Baseline (full suite at 1f45264, non-CI, system Chrome on Ubuntu, 8.4 min): 57 p
 Verification status (honest): full suite 64/64 GREEN in the span worktree (VM, non-CI, bundled Chromium, 14.9 min) on the exact final code, plus 10/10 isolated runs (12.1, 378, 2161, 105, Bug 9, all desktop + mobile). Main-clone confirmation re-run BLOCKED by the VM EPERM fault: it died at 58 passed / 10.8 min with `EPERM: operation not permitted, write`, and a 4-attempt retry loop (180s sleeps) exhausted with every attempt dying on EPERM (preview server cannot start while the fault is active). The 3 mobile tests listed when it died (Bug 8 x2, Bug 9) are infra casualties, not proven failures - they pass in isolation in the span worktree. EPERM was solidly active 13:19-13:32 UTC; it flickers and has cleared on its own before (10-25 min episodes). Re-run the full suite on the main clone once EPERM clears, or on Ubuntu after pull. Ubuntu laptop was asleep for the whole round (SSH down from ~10:40 UTC); pull to d0b3598 and confirm the dev server HTTP 200 when it wakes. Captures still pending: the missing About mid-trace shot, the key-14 joint visual re-check, and fresh motif12-2 verification shots (capture script `~/workspace/capture-fix.mjs`, run from the repo dir on Ubuntu).
 
 Deliberately left: mobile Piano belt touches L ~0.12p before L lights (Phase 4 nit, unchanged through this round). The tiny grey triangle connector markers inside outlined letters remain (by-design glyph connector nodes, unchanged from baseline).
+
+## Cinematic V7 phase0/1 — 2026-12-11
+
+Latest brief supersedes prior Bayer-poster hero specification: ASCII2 / canonical pitch6.5 / rim2.5; nine original V7 IDs/order and fixed Shield/V retained. Bundle and original byte-exact V7 are in `reference-material/cinematic-v7`. Isolated responsive layouts and full phase0/1 reports: `design-reviews/cinematic-v7/README.md`; preview port4333. No production integration yet; A/B design selection pending. User clarified Electron Piano primary authorship and private FIDT; no C++ showcase or private employer architecture. Public UI copy should stay concise.
+
+Existing user cleanup/renames into `app/` were preserved. Nuxt check/build pass. Two layouts rendered desktop1440×900/mobile390×844 without JS; source-scene posters/PNG export and nine-boundary stepped baseline video captured. All96 audit entries classified. Persistent particle identity is NOT verified: source suppresses base opacity to0.16 and has a separate travel cloud; Outro→Hero has a different handoff path. Hardware GPU/performance not verified (SwiftShader). Before production work, inspect `DESIGN_REVIEW.md`, `ASSET_MANIFEST.md`, `PARTICLE_CONTINUITY_AUDIT.md` and await layout choice.
+
+## Type × model composition study — 2026-12-11
+
+Latest user rejects left-text/right-model composition and supplies inspector-style button reference. New isolated preview: `design-reviews/cinematic-v7/a-coupled-type.html` at4333. Semantic role headline and V7 request-flow geometry now share depth layers. Desktop pointer changes the actual evaluator pose/request position; GSAP adds small counter-motion. Links show underline, arrow, corner handles and real dimensions on hover/focus. Reduced/mobile/noJS use the composed poster. See `renders/coupled/qa.json`, screenshots/video and DESIGN_REVIEW. This is a prototype harness; do not ship its hidden studio iframe as production or claim persistent particle continuity is solved. User has not approved final production integration. Existing dirty Nuxt cleanup remains preserved.
+
+Cursor follow-up: latest user requests thin crosshair with coordinates. Current V7 composition preview loads `cursor.css` and `cursor.js`; actual document X/Y, no pointer smoothing, decoration pointer-transparent, native touch/reduced/keyboard/editable fallback. Diego matrix M011/M018 now ADAPT per latest user direction. Production app remains untouched pending design gate.

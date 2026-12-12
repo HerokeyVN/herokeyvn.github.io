@@ -1,0 +1,6 @@
+/** Public scope only; no internal implementation or measured outcomes implied. */
+export const caseNotes={
+ 'sky-sheet-store':{problem:'Give the Sky community a place to discover, share, and practice music sheets.',contribution:'Built the fullstack product with Go, Nuxt, Directus, and PostgreSQL, with contributions from Darki9900.',tradeoff:'Content verification and content protection are separate concerns. Hashing and music fingerprinting support verification; encryption supports protection.'},
+ 'fb-messenger-e2ee':{problem:'Expose encrypted messaging operations while keeping the caller’s login provider separate.',contribution:'Authored a TypeScript toolkit covering device registration, cryptographic state, encrypted messaging, and media handling.',tradeoff:'Persist device state across restarts rather than treating each process as a new device. Signal and Noise have separate responsibilities.'},
+ 'sky-auto-piano':{problem:'Turn music sheets into scheduled keystrokes with control over playback speed and sustained notes.',contribution:'Authored the Electron application: desktop services, shared utilities, and the MVVM renderer.',tradeoff:'Separate playback services from the editor interface. The visual demo on this page illustrates timing; the screenshot is the actual v1.3.14 renderer.'},
+} as const;

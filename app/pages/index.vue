@@ -1,37 +1,214 @@
 <script setup lang="ts">
-import {profile,projects,projectNotes,experience,otherWork,skills} from '../../src/data/portfolio';
-const selected=['sky-sheet-store','fb-messenger-e2ee','sky-auto-piano'].map(slug=>projects.find(p=>p.slug===slug)!);
-const noteFor=(slug:string)=>projectNotes[slug as keyof typeof projectNotes];
-const home=ref<HTMLElement|null>(null);
-let cleanup=()=>{};let dead=false;
-onMounted(async()=>{const {mountOrderedMotion}=await import('../../src/scripts/ordered-motion');if(!dead)cleanup=mountOrderedMotion(home.value);});
-onBeforeUnmount(()=>{dead=true;cleanup();});
-useSeoMeta({title:'Lâm — Backend Developer · HerokeyVN'});
-useHead({link:[{rel:'canonical',href:'https://herokeyvn.github.io/'}]});
+import { profile, experience, projects, projectNotes, otherWork, skills } from '~/data/portfolio';
+import { IDS } from '~/data/chapters';
+const root = ref<HTMLElement | null>(null);
+const canvas = ref<HTMLCanvasElement | null>(null);
+const chapter = ref(0);
+const morph = ref(0);
+const local = ref(0);
+const global = ref(0);
+const copied = ref('');
+const selected = ref(false);
+let cleanup = () => {};
+let jumpHandler: ((idx: number) => void) | undefined;
+let workHandler: (() => void) | undefined;
+let topHandler: (() => void) | undefined;
+let copyTimer: ReturnType<typeof setTimeout> | undefined;
+const labels = ['Introduction', 'Experience', 'Sky Sheet Store', 'FB-Messenger-E2EE', 'Sky Auto Piano', 'SkyCheckScam', 'Messaging', 'Sky tooling', 'Contact'];
+const ordered = ['sky-sheet-store', 'fb-messenger-e2ee', 'sky-auto-piano'].map(slug => projects.find(p => p.slug === slug)!);
+const globalPercent = computed(() => Math.min(100, Math.round(global.value * 100)));
+function retryArtwork() { window.dispatchEvent(new Event('cinematic-retry')); }
+function jumpToChapter(idx: number) { jumpHandler?.(idx); }
+function jumpToWork() { workHandler?.(); }
+function returnToTop() { topHandler?.(); }
+async function copyEmail() {
+  try { await navigator.clipboard.writeText(profile.email); copied.value = 'Email copied'; }
+  catch { copied.value = 'Copy unavailable - use the email link'; }
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => copied.value = '', 4000);
+}
+onMounted(async () => {
+  if (!root.value || !canvas.value) return;
+  const { mountChapterClock } = await import('~/scripts/chapter-clock');
+  if (!root.value || !canvas.value) return;
+  const api = mountChapterClock(root.value, canvas.value, (i, p, t, g) => { chapter.value = i; morph.value = p; local.value = t; global.value = g; });
+  cleanup = api.dispose;
+  jumpHandler = api.jumpToChapter;
+  workHandler = api.jumpToWork;
+  topHandler = api.returnToTop;
+});
+onBeforeUnmount(() => { cleanup(); clearTimeout(copyTimer); });
 </script>
-<template><main ref="home" id="main-content" data-page="home">
- <div class="slide-deck" data-slide-deck><div class="slide-stage" data-slide-stage>
-  <div class="slide-panel hero-panel" data-slide="hero"><div class="scene-surface">
-   <section class="hero a-hero" id="top" aria-labelledby="hero-title"><div class="intro"><p class="eyebrow">{{profile.displayName}} / {{profile.name}}</p><h1 id="hero-title" aria-label="Lâm — Backend Developer"><span class="title-line">Backend</span><span class="title-line">Developer.</span></h1><p class="description">I build identity systems, messaging tools, and community products.</p><a class="cta" href="#work">View work <span aria-hidden="true">↘</span></a></div><figure class="art" data-sculpture aria-hidden="true"><picture><source media="(max-width:700px)" srcset="/media/ordered/mobile-dither.png"/><img src="/media/ordered/desktop-dither.png" alt="" width="720" height="540" fetchpriority="high"/></picture></figure></section>
-   <div class="hero-foot"><span>{{profile.location}}</span><span>Node.js / TypeScript / Identity</span></div>
-  </div></div>
-  <section class="work" id="work" aria-labelledby="work-title">
-   <article v-for="(project,i) in selected" :key="project.slug" :class="['slide-panel','project-panel',i===0?'lead-panel':'secondary-project']" :id="project.slug" :data-slide="project.slug" :data-project="project.slug">
-    <div class="transition-edge" aria-hidden="true"></div><div class="scene-surface">
-     <div v-if="i===0" class="work-head"><h2 id="work-title">Selected Work</h2><p>Systems built for people.</p></div><p v-else class="slide-heading eyebrow">Selected Work <span>0{{i+1}} / 03</span></p>
-     <div :class="i===0?'first-project':'secondary-project-body'">
-      <div class="project-copy"><p class="eyebrow">{{project.category}}</p><h3 :aria-label="project.name" :data-project-title="project.slug">{{project.name}}</h3><p>{{noteFor(project.slug).summary}}</p><p class="stack">{{project.technologies.slice(0,4).join(' / ')}}</p>
-       <div class="project-actions"><NuxtLink class="case-link cta" :to="`/work/${project.slug}`" :data-case-link="project.slug">Explore project <span aria-hidden="true">↗</span></NuxtLink><a class="project-link" :href="project.href">{{project.linkLabel}} ↗</a></div>
+<template>
+  <main ref="root" id="main-content" tabindex="-1" data-page="home" class="cinematic-home">
+    <div class="film-preloader" data-preloader aria-hidden="true">
+      <div class="preloader-inner">
+        <p class="preloader-brand">HerokeyVN</p>
+        <p class="preloader-count"><span data-preloader-pct>00</span><small>%</small></p>
+        <div class="preloader-bar"><i data-preloader-bar /></div>
+        <p class="preloader-hint">Backend Developer - a film in nine chapters · click or press Esc to skip</p>
       </div>
-      <ProjectVisual :slug="project.slug"/>
-     </div>
-     <div v-if="i===0" class="review-end" data-review-end></div>
-     <details class="project-notes" open><summary>Engineering notes</summary><div class="case-details"><div><p class="eyebrow">{{noteFor(project.slug).role}}</p><h4>A decision behind the interface</h4><p>{{noteFor(project.slug).decision}}</p></div><div><p>{{noteFor(project.slug).detail}}</p><p class="small">{{noteFor(project.slug).status}}</p><a v-if="i===2" class="project-link" href="https://github.com/NullVoid780/SkyAutoPianoCpp">Sky Auto Piano 2 / Native successor ↗</a></div></div></details>
     </div>
-   </article>
-  </section>
- </div></div>
- <section id="experience" class="experience" aria-labelledby="experience-title"><div class="section-heading"><p class="eyebrow">Professional experience</p><h2 id="experience-title">Identity is the foundation.</h2></div><div class="experience-grid"><div><h3>{{experience.company}}</h3><p class="role-title">{{experience.role}}</p><p class="small">{{experience.duration}}</p><ol class="career"><li v-for="item in experience.progression" :key="item">{{item}}</li></ol><ul class="responsibilities"><li v-for="item in experience.responsibilities" :key="item">{{item}}</li></ul></div><div class="identity-diagram"><p class="eyebrow">A simplified authorization boundary</p><ol><li><span class="blueprint-line" aria-hidden="true"></span><h4>Application backend</h4><p>Authenticates and authorizes the end user before allowing an admin action.</p><small>End-user responsibility</small></li><li><span class="blueprint-line" aria-hidden="true"></span><h4>Identity Server</h4><p>The backend uses registered application credentials to obtain a JWT.</p><code>{ admin_access: true }</code></li><li><span class="blueprint-line" aria-hidden="true"></span><h4>Admin API</h4><p>Validates the JWT and checks application / service-level authorization.</p><small>Service responsibility</small></li></ol><p class="small">Public, simplified flow. The integrating backend owns end-user permission checks.</p></div></div><div class="stack-strip"><p class="eyebrow">Tools I work with</p><p>{{skills.slice(0,4).flatMap(s=>s.items).filter((s,i,a)=>a.indexOf(s)===i).join(' / ')}}</p></div></section>
- <section id="other-work" class="other-work" aria-labelledby="other-title"><div class="section-heading"><p class="eyebrow">Other Work</p><h2 id="other-title">More explorations.</h2></div><article class="scam-card" data-project="skycheckscam"><div><h3>SkyCheckScam</h3><p>A community resource for checking scam reports in Sky: Children of the Light.</p><a class="project-link" href="https://skycheckscam.com/">Visit site ↗</a></div><div class="report-demo"><p class="eyebrow">Example journey / Sample data</p><code>demo-player-01</code><ol><li>Look up an identifier</li><li>Review community reports</li><li>Submit a report with supporting evidence</li></ol><p class="small">A report is a reason to verify further, not a fraud determination.</p></div></article><div class="repo-groups"><div v-for="group in otherWork" :key="group.group"><h3 class="eyebrow">{{group.group}}</h3><ul><li v-for="item in group.items" :key="item.name" :data-project="item.name"><a :href="item.href"><span>{{item.name}}<small>{{item.note}}</small></span><span aria-hidden="true">↗</span></a></li></ul></div></div></section>
- <section id="contact" class="contact" aria-labelledby="contact-title"><p class="eyebrow">Get in touch</p><h2 id="contact-title">Start a conversation.</h2><div class="contact-actions"><a :href="`mailto:${profile.email}`">{{profile.email}} ↗</a><a :href="profile.github">Find me on GitHub ↗</a></div><footer><span>© {{new Date().getFullYear()}} {{profile.displayName}} / {{profile.name}}</span><a href="#top">Back to top ↑</a></footer></section>
-</main></template>
+    <div class="particle-stage" aria-hidden="true">
+      <img :src="`/media/cinematic/posters/${IDS[chapter]}.png`" alt="" width="1920" height="1080">
+      <canvas ref="canvas" />
+      <div class="stage-frame">
+        <span class="stage-corner tl" /><span class="stage-corner tr" />
+        <span class="stage-corner bl" /><span class="stage-corner br" />
+        <span class="stage-ghost">{{ String(chapter + 1).padStart(2, '0') }}</span>
+      </div>
+    </div>
+    <section id="top" class="coupled-hero cinematic-chapter" data-chapter="01_hero" aria-labelledby="hero-name">
+      <div class="chapter-pin">
+        <div class="chapter-frame hero-frame">
+          <p class="hero-identity eyebrow">HerokeyVN</p>
+          <h1 id="hero-name" tabindex="-1" aria-label="HerokeyVN - Backend Developer" class="hero-type type-back"><span>Backend</span><span>Developer.</span></h1>
+          <div class="hero-type type-front" aria-hidden="true"><span>Backend</span><span>Developer.</span></div>
+          <div class="hero-bottom">
+            <p class="lede">I build identity systems, messaging tools, and community products.</p>
+            <div class="actions">
+              <InspectorLink href="#work">View projects</InspectorLink>
+              <a class="quiet-link" href="mailto:herokey2018@gmail.com">Get in touch ↗</a>
+            </div>
+          </div>
+          <div id="work" class="work-panel stage-layer" aria-labelledby="work-index-title">
+            <div class="section-head">
+              <h2 id="work-index-title">Selected work.</h2>
+              <p class="meta">Independent products<br>and engineering</p>
+            </div>
+            <a v-for="(project, i) in ordered" :key="project.slug" :href="`#${project.slug}`" class="index-link" @click.prevent="jumpToChapter(i + 2)">
+              <span class="eyebrow">0{{ i + 1 }}</span>
+              <span class="index-name">{{ project.name }}</span>
+              <span class="index-cat">{{ project.category }}</span>
+              <span aria-hidden="true">↘</span>
+            </a>
+            <a href="#experience" class="index-link index-link--alt" @click.prevent="jumpToChapter(1)">
+              <span class="eyebrow">EXP</span>
+              <span class="index-name">FIDT - Identity &amp; Admin APIs</span>
+              <span class="index-cat">Professional experience</span>
+              <span aria-hidden="true">↘</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="experience" data-chapter="02_fidt_auth" class="cinematic-chapter" aria-labelledby="experience-title">
+      <div class="chapter-pin"><div class="chapter-frame">
+        <div class="chapter-copy">
+          <p class="eyebrow">Experience</p>
+          <h2 id="experience-title" data-heading><span class="h-line"><span class="h-line-inner">Identity.</span></span><span class="h-line"><span class="h-line-inner">Integration.</span></span></h2>
+          <h3>FIDT</h3>
+          <p>{{ experience.role }}</p>
+          <p class="meta">{{ experience.duration }}</p>
+          <ul><li v-for="item in experience.responsibilities" :key="item">{{ item }}</li></ul>
+          <details><summary>Career progression</summary><p v-for="item in experience.progression" :key="item">{{ item }}</p></details>
+        </div>
+        <div class="chapter-window" aria-hidden="true"><img src="/media/cinematic/posters/02_fidt_auth.png" alt="" width="1920" height="1080"></div>
+        <div class="identity-flow stage-layer demo-reveal">
+          <p class="eyebrow">Identity integration · conceptual boundaries</p>
+          <svg viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true"><path d="M20 25 H980" stroke="#333" fill="none" /><path data-identity-trace d="M20 25 H980" stroke="white" fill="none" /></svg>
+          <ol>
+            <li><b>Application backend</b><p>Checks end-user permissions.</p></li>
+            <li><b>JWT</b><p>Application credentials obtain a JWT.</p><code>{ admin_access: true }</code></li>
+            <li><b>Admin API</b><p>Checks application / service permissions.</p></li>
+          </ol>
+        </div>
+      </div></div>
+    </section>
+    <section v-for="(project, i) in ordered" :id="project.slug" :key="project.slug" :data-chapter="IDS[i + 2]" class="cinematic-chapter project-chapter" :aria-labelledby="`title-${project.slug}`">
+      <div class="chapter-pin"><div class="chapter-frame">
+        <div class="chapter-copy project-copy">
+          <p class="eyebrow">Selected work</p>
+          <h2 :id="`title-${project.slug}`" :aria-label="project.name" data-heading><span class="h-line"><span class="h-line-inner"><span v-if="i === 1" data-e2ee-title>FB-Messenger-E2EE</span><template v-else>{{ project.name }}</template></span></span></h2>
+          <p>{{ projectNotes[project.slug as keyof typeof projectNotes].summary }}</p>
+          <p class="meta">{{ project.technologies.join(' / ') }}</p>
+          <div class="actions">
+            <InspectorLink :href="`/work/${project.slug}`" internal :data-case-link="project.slug">Explore project</InspectorLink>
+            <a class="quiet-link" :href="project.href">{{ project.linkLabel }} ↗</a>
+          </div>
+        </div>
+        <div class="chapter-window" aria-hidden="true"><img :src="`/media/cinematic/posters/${IDS[i + 2]}.png`" alt="" width="1920" height="1080"></div>
+        <div class="project-evidence stage-layer demo-reveal">
+          <ProjectVisual :slug="project.slug" />
+          <ProjectWidgets v-if="i > 0" :kind="i === 1 ? 'e2ee' : 'piano'" />
+          <div v-else class="media-controls">
+            <button type="button" :aria-pressed="selected" @click="selected = !selected">{{ selected ? 'Fit full screenshot' : 'Inspect screenshot' }}</button>
+            <p class="small">Actual website / browse view</p>
+          </div>
+          <div v-if="i === 0 && selected" class="screenshot-inspect"><img src="/media/sky-sheet-store.jpg" alt="Expanded Sky Sheet Store browse view" width="1440" height="1000"></div>
+        </div>
+      </div></div>
+    </section>
+    <section id="skycheckscam" data-chapter="06_skycheckscam" class="cinematic-chapter" aria-labelledby="scam-title">
+      <div class="chapter-pin"><div class="chapter-frame">
+        <div class="chapter-copy">
+          <p class="eyebrow">Other work</p>
+          <h2 id="scam-title" data-heading><span class="h-line"><span class="h-line-inner">Compare.</span></span><span class="h-line"><span class="h-line-inner">With context.</span></span></h2>
+          <h3>SkyCheckScam</h3>
+          <p>A community project for checking reports.</p>
+          <a class="quiet-link" href="https://skycheckscam.com/">Visit SkyCheckScam ↗</a>
+        </div>
+        <div class="chapter-window" aria-hidden="true"><img src="/media/cinematic/posters/06_skycheckscam.png" alt="" width="1920" height="1080"></div>
+        <div class="stage-layer chapter-wide demo-reveal"><ProjectWidgets kind="compare" /></div>
+      </div></div>
+    </section>
+    <section id="messaging" data-chapter="07_bots" class="cinematic-chapter" aria-labelledby="bots-title">
+      <div class="chapter-pin"><div class="chapter-frame">
+        <div class="chapter-copy">
+          <p class="eyebrow">Messaging</p>
+          <h2 id="bots-title" data-heading><span class="h-line"><span class="h-line-inner">Messages</span></span><span class="h-line"><span class="h-line-inner">into actions.</span></span></h2>
+          <p>Exploring messaging tools and bot applications.</p>
+          <div class="repo-list"><a v-for="item in otherWork[0]!.items" :key="item.name" :href="item.href">{{ item.name }} ↗<small>{{ item.note }}</small></a></div>
+        </div>
+        <div class="chapter-window" aria-hidden="true"><img src="/media/cinematic/posters/07_bots.png" alt="" width="1920" height="1080"></div>
+        <div class="stage-layer chapter-wide demo-reveal"><ProjectWidgets kind="bots" /></div>
+      </div></div>
+    </section>
+    <section id="tools" data-chapter="08_tools" class="cinematic-chapter" aria-labelledby="tools-title">
+      <div class="chapter-pin"><div class="chapter-frame">
+        <div class="chapter-copy">
+          <p class="eyebrow">Sky tooling</p>
+          <h2 id="tools-title" data-heading><span class="h-line"><span class="h-line-inner">Tools for</span></span><span class="h-line"><span class="h-line-inner">the community.</span></span></h2>
+          <div class="repo-list"><a v-for="item in otherWork[1]!.items" :key="item.name" :href="item.href">{{ item.name }} ↗<small>{{ item.note }}</small></a></div>
+          <p class="meta">TypeScript / JavaScript / Node.js / Nuxt / PostgreSQL</p>
+        </div>
+        <div class="chapter-window" aria-hidden="true"><img src="/media/cinematic/posters/08_tools.png" alt="" width="1920" height="1080"></div>
+        <div class="skills-panel stage-layer chapter-wide demo-reveal">
+          <p class="eyebrow">About / Working toolkit</p>
+          <p>{{ profile.description }}</p>
+          <dl><div v-for="group in skills" :key="group.label"><dt>{{ group.label }}</dt><dd>{{ group.items.join(' / ') }}</dd></div></dl>
+        </div>
+      </div></div>
+    </section>
+    <section id="contact" data-chapter="09_outro_shield" class="cinematic-chapter contact-chapter" aria-labelledby="contact-title">
+      <div class="chapter-pin"><div class="chapter-frame">
+        <div class="chapter-copy">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title" data-heading><span class="h-line"><span class="h-line-inner">Let’s build</span></span><span class="h-line"><span class="h-line-inner">something useful.</span></span></h2>
+          <p>{{ profile.location }}</p>
+          <InspectorLink :href="`mailto:${profile.email}`" kicker="MAIL">{{ profile.email }}</InspectorLink>
+          <div class="actions">
+            <button type="button" class="quiet-link" @click="copyEmail">Copy email</button>
+            <a class="quiet-link" :href="profile.github">GitHub ↗</a>
+            <a class="quiet-link" href="#top" data-replay>Replay / back to top ↑</a>
+          </div>
+          <p role="status" class="small copy-status">{{ copied }}</p>
+        </div>
+        <div class="chapter-window" aria-hidden="true"><img src="/media/cinematic/posters/09_outro_shield.png" alt="" width="1920" height="1080"></div>
+      </div></div>
+    </section>
+    <button type="button" class="artwork-retry" @click="retryArtwork">Retry artwork</button>
+    <nav class="chapter-hud" aria-label="Chapter progress navigation">
+      <span class="hud-label" data-hud-label>{{ String(chapter + 1).padStart(2, '0') }} / 09 - {{ labels[chapter] }}</span>
+      <span class="hud-ticks">
+        <button v-for="(label, idx) in labels" :key="`hud-${IDS[idx]}`" type="button" class="hud-tick" :class="{ active: chapter === idx, passed: chapter > idx }" :aria-label="`Jump to ${label}`" :aria-current="chapter === idx ? 'step' : undefined" @click="jumpToChapter(idx)"><i :style="chapter === idx ? { transform: `scaleX(${Math.max(.06, local)})` } : undefined" /></button>
+      </span>
+      <span class="hud-right">
+        <span class="hud-count" aria-hidden="true">{{ String(globalPercent).padStart(2, '0') }}<small>%</small></span>
+        <span class="hud-track" aria-hidden="true"><i :style="{ transform: `scaleX(${global})` }" /></span>
+        <button type="button" class="hud-explore" @click="jumpToWork">Explore the work ↓</button>
+        <button type="button" class="hud-top" @click="returnToTop">Top ↑</button>
+      </span>
+    </nav>
+  </main>
+</template>
