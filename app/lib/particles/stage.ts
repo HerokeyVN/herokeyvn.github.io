@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {createSourceEngine} from '../v7/source-engine.js';
 import {IDS} from '~/data/chapters';
 export {IDS};
-const WIDTH=1920,HEIGHT=1080,PITCH=7.5;
+const WIDTH=1920,HEIGHT=1080,PITCH=9;
 // A persistent slot for every possible canonical raster cell. Sparse surfaces
 // repeat positions, never fade in replacement images or respawn random particles.
 const COUNT=Math.ceil(WIDTH/PITCH)*Math.ceil(HEIGHT/PITCH);
