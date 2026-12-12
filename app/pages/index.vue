@@ -69,6 +69,7 @@ onBeforeUnmount(() => { cleanup(); clearTimeout(copyTimer); });
             <div class="actions">
               <InspectorLink href="#work">View projects</InspectorLink>
               <a class="quiet-link" href="mailto:herokey2018@gmail.com">Get in touch ↗</a>
+              <button class="quiet-link auto-scroll" type="button">Auto scroll</button>
             </div>
           </div>
           <div id="work" class="work-panel stage-layer" aria-labelledby="work-index-title">

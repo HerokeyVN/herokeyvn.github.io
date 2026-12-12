@@ -41,6 +41,41 @@ export function mountChapterClock(
 ) {
   gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
   mountRollHover();
+  // Auto scroll: slow cinematic scroll to the end; any mouse move,
+  // wheel, touch, or key press stops it.
+  const autoBtn = root.querySelector<HTMLButtonElement>('.auto-scroll');
+  if (autoBtn && motion.matches) {
+    let autoRaf = 0, autoLast = 0, startX = 0, startY = 0;
+    const stopAuto = () => {
+      if (!autoRaf) return;
+      cancelAnimationFrame(autoRaf); autoRaf = 0;
+      removeEventListener('pointermove', onMove);
+      removeEventListener('wheel', stopAuto);
+      removeEventListener('touchstart', stopAuto);
+      removeEventListener('keydown', stopAuto);
+    };
+    const onMove = (e: PointerEvent) => {
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) stopAuto();
+    };
+    const stepAuto = (now: number) => {
+      const dt = Math.min(64, now - autoLast); autoLast = now;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const next = Math.min(max, scrollY + innerHeight * 0.30 * dt / 1000);
+      scrollTo(0, next);
+      if (next >= max - 1) { stopAuto(); return; }
+      autoRaf = requestAnimationFrame(stepAuto);
+    };
+    autoBtn.addEventListener('click', e => {
+      if (autoRaf) { stopAuto(); return; }
+      startX = (e as MouseEvent).clientX; startY = (e as MouseEvent).clientY;
+      autoLast = performance.now();
+      addEventListener('pointermove', onMove, { passive: true });
+      addEventListener('wheel', stopAuto, { passive: true });
+      addEventListener('touchstart', stopAuto, { passive: true });
+      addEventListener('keydown', stopAuto);
+      autoRaf = requestAnimationFrame(stepAuto);
+    });
+  }
   // Cursor repulsion on the Contact chapter only: characters fling
   // away from the pointer in a small circle.
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {

@@ -552,3 +552,5 @@ a.quiet-link:is(:hover,:focus-visible),.repo-list a:is(:hover,:focus-visible),.i
  .contact-chapter .chapter-copy{position:static}
  .contact-chapter .eyebrow{position:absolute;top:12px;left:0}
 }
+
+.auto-scroll{background:none;border:0;cursor:pointer;font:inherit;color:inherit;padding:0}
