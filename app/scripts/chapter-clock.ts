@@ -70,7 +70,7 @@ export function mountChapterClock(
     const hudExplore = root.querySelector('.hud-explore');
     const placeAuto = () => {
       if (scrollY > innerHeight * 0.35) {
-        if (hud && autoBtn.parentElement !== hud) hud.insertBefore(autoBtn, hudExplore);
+        if (hud && !hud.contains(autoBtn)) (hudExplore?.parentElement ?? hud).insertBefore(autoBtn, hudExplore);
       } else if (heroActions && autoBtn.parentElement !== heroActions) {
         heroActions.append(autoBtn);
       }
