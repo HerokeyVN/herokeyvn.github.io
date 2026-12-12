@@ -166,7 +166,7 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
   for(let i=visible-1;i>0;i--){seed=(seed*1103515245+12345)%2147483648;const j=seed%(i+1);const t=order[i]!;order[i]=order[j]!;order[j]=t;}
   for(let n=0;n<COUNT;n++){
    const src=order[Math.floor(n*visible/COUNT)]!*3;
-   const tp=window.innerWidth>700?9:10.5;const qx=Math.round(pts[src]!/tp)*tp,qy=Math.round(pts[src+1]!/tp)*tp;
+   const tp=window.innerWidth>700?6.5:10.5;const qx=Math.round(pts[src]!/tp)*tp,qy=Math.round(pts[src+1]!/tp)*tp;
    pos[n*3]=(qx/WIDTH)*2-1;
    pos[n*3+1]=1-(qy/HEIGHT)*2;
    pos[n*3+2]=0;
