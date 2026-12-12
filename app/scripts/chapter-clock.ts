@@ -3,6 +3,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
 import type { createParticleStage } from '~/lib/particles/stage';
 import { IDS } from '~/data/chapters';
+import { mountRollHover } from './roll-hover';
+import { createPreloader } from './preloader';
 
 declare global {
   interface Window {
@@ -38,21 +40,7 @@ export function mountChapterClock(
   update: (index: number, morph: number, local: number, global: number) => void,
 ) {
   gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
-  // Header-style letter roll for every remaining button/link label.
-  document.querySelectorAll<HTMLElement>('.brand,.quiet-link,.index-name,.repo-list a,.hud-explore,.hud-top,.chapter-copy summary').forEach(el => {
-    const textNode = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent?.trim());
-    if (!textNode?.textContent) return;
-    const label = textNode.textContent.trim();
-    const clip = document.createElement('span');
-    clip.className = 'roll-clip';
-    const roll = document.createElement('span');
-    roll.className = 'roll-text';
-    roll.dataset.label = label;
-    roll.textContent = label;
-    clip.append(roll);
-    textNode.replaceWith(clip);
-    (el.closest('a,button,summary') ?? el).classList.add('roll-hover');
-  });
+  mountRollHover();
   const abort = new AbortController();
   const media = matchMedia('(prefers-reduced-motion: no-preference)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -444,58 +432,12 @@ export function mountChapterClock(
     if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) cancelReplay();
   }, { signal: abort.signal });
 
-  // Resource-aware, skippable opening (PRIOR mechanism, original code).
-  let preloaderDone = false;
-  function runPreloader() {
-    const el = root.querySelector<HTMLElement>('[data-preloader]');
-    if (!el || preloaderDone) return;
-    if (!media.matches || scrollY > 10) { el.remove(); preloaderDone = true; return; }
-    const pctEl = el.querySelector<HTMLElement>('[data-preloader-pct]');
-    const barEl = el.querySelector<HTMLElement>('[data-preloader-bar]');
-    el.classList.add('is-active');
-    let loaded = 0;
-    const total = 3;
-    let display = 0;
-    let finished = false;
-    const mark = () => { loaded = Math.min(total, loaded + 1); };
-    document.fonts.ready.then(mark).catch(mark);
-    const poster = root.querySelector<HTMLImageElement>('.particle-stage img');
-    if (poster?.complete) mark();
-    else { poster?.addEventListener('load', mark, { once: true }); poster?.addEventListener('error', mark, { once: true }); }
-    const stagePoll = setInterval(() => { if (stageReady) { mark(); clearInterval(stagePoll); } }, 60);
-    const reveal = () => {
-      if (finished) return;
-      finished = true;
-      preloaderDone = true;
-      clearInterval(stagePoll);
-      const heroSpans = root.querySelectorAll('.hero-type span');
-      ctx.add(() => {
-        const tl = gsap.timeline({ onComplete: () => el.remove() });
-        tl.to(el.querySelector('.preloader-inner'), { y: -24, opacity: 0, duration: 0.32, ease: 'power2.in' }, 0)
-          .to(el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.72, ease: 'power3.inOut' }, 0.12)
-          .fromTo(heroSpans, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, 0.3)
-          .fromTo(root.querySelectorAll('.hero-identity, .hero-bottom'),
-            { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power3.out' }, 0.45);
-      });
-    };
-    const tick = () => {
-      if (finished || disposed) return;
-      const target = Math.round((loaded / total) * 100);
-      display += (target - display) * 0.16;
-      const rounded = Math.round(display);
-      if (pctEl) pctEl.textContent = String(rounded).padStart(2, '0');
-      if (barEl) barEl.style.transform = `scaleX(${rounded / 100})`;
-      if (rounded >= 100 && loaded >= total) { reveal(); return; }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-    setTimeout(() => { loaded = total; }, 1100);
-    setTimeout(reveal, 1700); // hard deadline: opening never blocks the page
-    el.addEventListener('click', reveal, { signal: abort.signal });
-    window.addEventListener('keydown', e => { if (e.key === 'Escape') reveal(); }, { signal: abort.signal });
-    window.addEventListener('wheel', reveal, { passive: true, once: true, signal: abort.signal });
-    window.addEventListener('touchstart', reveal, { passive: true, once: true, signal: abort.signal });
-  }
+  const runPreloader = createPreloader({
+    root, media, signal: abort.signal,
+    isStageReady: () => stageReady,
+    isDisposed: () => disposed,
+    ctx,
+  });
 
   // Hero idle: evalHero is an exact 360-degree loop over tNorm 0..1, so
   // advancing phase continuously rotates the ribbons forever until scroll
