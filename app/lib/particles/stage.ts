@@ -1,0 +1,183 @@
+import * as THREE from 'three';
+import {createSourceEngine} from '../v7/source-engine.js';
+import {IDS} from '~/data/chapters';
+export {IDS};
+const WIDTH=1920,HEIGHT=1080,PITCH=6.5;
+// A persistent slot for every possible canonical raster cell. Sparse surfaces
+// repeat positions, never fade in replacement images or respawn random particles.
+const COUNT=Math.ceil(WIDTH/PITCH)*Math.ceil(HEIGHT/PITCH);
+const vertex=`attribute vec3 destination;attribute float tone;attribute float destinationTone;
+uniform float progress;uniform float pitch;uniform vec2 resolution;uniform float pairIndex;varying float signal;varying vec2 glyphCenter;
+float hash21(vec4 v){return fract(sin(dot(v,vec4(12.9898,78.233,37.719,19.137)))*43758.5453);}
+void main(){
+ float p=progress;
+ float h=hash21(vec4(position.xy,destination.xy));
+ float localP=clamp((p-h*0.30)/0.70,0.0,1.0);
+ float e=localP*localP*(3.0-2.0*localP);
+ float arc=sin(localP*3.14159265);
+ vec3 q=mix(position,destination,e);
+ float ax=position.x,ay=position.y,bx=destination.x,by=destination.y;
+ if(pairIndex<0.5){
+  // 01 Hero -> 02 FIDT: curved upward-rightward orbital peel into trust boundaries
+  q.x+=arc*(0.16*cos(ax*3.5+ay*2.0)+0.08*sin(localP*3.14159265));
+  q.y+=arc*(0.20*sin(ax*2.7-ay*3.1)+0.06);
+ }else if(pairIndex<1.5){
+  // 02 FIDT -> 03 Sky Sheet: identity paths unthread into horizontal stave waves
+  q.x+=arc*0.14*sin(ay*10.0+localP*3.14159265);
+  q.y+=arc*0.10*cos(ax*6.0)*(1.0-0.5*abs(ay));
+ }else if(pairIndex<2.5){
+  // 03 Sky Sheet -> 04 E2EE: staves condense into transport channel
+  q.y=mix(q.y,q.y*0.45,arc*0.72)+arc*0.05*sin(ax*14.0);
+  q.x+=arc*0.18*(bx>=ax?1.0:-1.0)*(0.5+0.5*cos(ay*8.0));
+ }else if(pairIndex<3.5){
+  // 04 E2EE -> 05 Piano: packet streams arc up and cascade down onto piano keys
+  q.y+=arc*(0.24*(0.5+0.5*sin(ax*12.0))+0.08);
+  q.x+=arc*0.09*sin(ay*9.0+ax*4.0);
+ }else if(pairIndex<4.5){
+  // 05 Piano -> 06 SkyCheckScam: keyboard keys split into two comparative record streams
+  float side=bx>=0.0?1.0:-1.0;
+  q.x+=arc*(0.22*side+0.06*sin(ay*11.0));
+  q.y+=arc*0.12*cos(ax*8.0);
+ }else if(pairIndex<5.5){
+  // 06 SkyCheckScam -> 07 Bots: dual records branch into bot event pipeline traces
+  float ang=atan(by-ay,bx-ax+0.0001)+0.65*sin(ax*7.0+ay*5.0);
+  q.x+=arc*0.17*cos(ang);
+  q.y+=arc*0.17*sin(ang);
+ }else if(pairIndex<6.5){
+  // 07 Bots -> 08 Tools: parallel paths converge into modular tool blocks
+  q.x=mix(q.x,q.x*0.68,arc*0.65)+arc*0.07*sin(ay*12.0);
+  q.y+=arc*0.16*(0.5-abs(ax));
+ }else if(pairIndex<7.5){
+  // 08 Tools -> 09 Outro Shield: radial vortex coalescing into heraldic Shield/V
+  float r=length(vec2(ax,ay));
+  float ang=atan(ay,ax+0.0001)+arc*1.15;
+  q.xy=mix(q.xy,vec2(cos(ang),sin(ang))*r,arc*0.38);
+  q.y+=arc*0.08*cos(r*6.0);
+ }else{
+  // 09 Outro Shield -> 01 Hero replay: controlled reverse spiral unwind
+  float r=length(vec2(ax,ay));
+  float ang=atan(ay,ax+0.0001)-arc*1.25;
+  q.xy=mix(q.xy,vec2(cos(ang),sin(ang))*r,arc*0.42);
+ }
+ signal=clamp(mix(tone,destinationTone,e)+0.18*arc,0.0,1.0);
+ gl_Position=vec4(q,1.);
+ glyphCenter=(q.xy+1.)*.5*resolution;
+ gl_PointSize=ceil(pitch)+2.;
+}`;
+const fragment=`precision highp float;varying float signal;varying vec2 glyphCenter;uniform float pitch;
+void main(){vec2 uv=((gl_FragCoord.xy-glyphCenter)/pitch+.5-.1)/.8;if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.))))discard;
+vec2 cell=floor(uv*5.);float x=cell.x,y=4.-cell.y;bool on=false;
+if(signal<.12)on=(y==4.&&x==2.);
+else if(signal<.21)on=(x==2.&&(y==1.||y==3.));
+else if(signal<.31)on=(y==2.&&x>=1.&&x<=3.);
+else if(signal<.42)on=((y==1.||y==3.)&&x>=1.&&x<=3.);
+else if(signal<.53)on=((y==2.&&x>=1.&&x<=3.)||(x==2.&&y>=1.&&y<=3.));
+else if(signal<.65)on=((y==2.&&x>=1.&&x<=3.)||(x==2.&&y>=1.&&y<=3.)||((x==1.||x==3.)&&(y==1.||y==3.)));
+else if(signal<.77)on=(x==1.||x==3.||y==1.||y==3.);
+else if(signal<.88)on=(x+y==4.||(x==0.&&y==0.)||(x==4.&&y==4.));
+else on=((y==0.&&x>=1.&&x<=3.)||(y==4.&&x>=1.&&x<=4.)||(x==0.&&y>=1.&&y<=3.)||(x==4.&&y>=1.&&y<=2.)||(y==2.&&x>=2.&&x<=3.)||(x==2.&&y==3.));
+if(!on)discard;gl_FragColor=vec4(vec3(.35+.65*signal),1.);}`;
+
+function sampleDisplacedXYZ(ax:number,ay:number,az:number,bx:number,by:number,bz:number,p:number,pairIndex:number):[number,number,number]{
+ const rawHash=Math.sin(ax*12.9898+ay*78.233+bx*37.719+by*19.137)*43758.5453;
+ const h=rawHash-Math.floor(rawHash);
+ const localP=Math.max(0,Math.min(1,(p-h*0.30)/0.70));
+ const e=localP*localP*(3-2*localP);
+ const arc=Math.sin(localP*Math.PI);
+ let x=ax*(1-e)+bx*e,y=ay*(1-e)+by*e;
+ const z=az*(1-e)+bz*e;
+ if(pairIndex===0){
+  x+=arc*(0.16*Math.cos(ax*3.5+ay*2)+0.08*Math.sin(localP*Math.PI));
+  y+=arc*(0.20*Math.sin(ax*2.7-ay*3.1)+0.06);
+ }else if(pairIndex===1){
+  x+=arc*0.14*Math.sin(ay*10+localP*Math.PI);
+  y+=arc*0.10*Math.cos(ax*6)*(1-0.5*Math.abs(ay));
+ }else if(pairIndex===2){
+  y=y*(1-arc*0.72)+(y*0.45)*(arc*0.72)+arc*0.05*Math.sin(ax*14);
+  x+=arc*0.18*(bx>=ax?1:-1)*(0.5+0.5*Math.cos(ay*8));
+ }else if(pairIndex===3){
+  y+=arc*(0.24*(0.5+0.5*Math.sin(ax*12))+0.08);
+  x+=arc*0.09*Math.sin(ay*9+ax*4);
+ }else if(pairIndex===4){
+  const side=bx>=0?1:-1;
+  x+=arc*(0.22*side+0.06*Math.sin(ay*11));
+  y+=arc*0.12*Math.cos(ax*8);
+ }else if(pairIndex===5){
+  const ang=Math.atan2(by-ay,bx-ax+0.0001)+0.65*Math.sin(ax*7+ay*5);
+  x+=arc*0.17*Math.cos(ang);
+  y+=arc*0.17*Math.sin(ang);
+ }else if(pairIndex===6){
+  x=x*(1-arc*0.65)+(x*0.68)*(arc*0.65)+arc*0.07*Math.sin(ay*12);
+  y+=arc*0.16*(0.5-Math.abs(ax));
+ }else if(pairIndex===7){
+  const r=Math.hypot(ax,ay),ang=Math.atan2(ay,ax+0.0001)+arc*1.15;
+  x=x*(1-arc*0.38)+Math.cos(ang)*r*(arc*0.38);
+  y=y*(1-arc*0.38)+Math.sin(ang)*r*(arc*0.38)+arc*0.08*Math.cos(r*6);
+ }else{
+  const r=Math.hypot(ax,ay),ang=Math.atan2(ay,ax+0.0001)-arc*1.25;
+  x=x*(1-arc*0.42)+Math.cos(ang)*r*(arc*0.42);
+  y=y*(1-arc*0.42)+Math.sin(ang)*r*(arc*0.42);
+ }
+ return [x,y,z];
+}
+
+export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortSignal,onLost:()=>void){
+ if(signal.aborted)throw new DOMException('Cancelled','AbortError');
+ const source=createSourceEngine(onLost);
+ let renderer:THREE.WebGLRenderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});}catch(error){source.dispose();throw error;}
+ renderer.setPixelRatio(1);renderer.setSize(WIDTH,HEIGHT);renderer.setClearColor(0x000000);
+ const ctx=canvas.getContext('2d',{alpha:false})!;canvas.width=WIDTH;canvas.height=HEIGHT;
+ const scene=new THREE.Scene(),camera=new THREE.Camera(),geometry=new THREE.BufferGeometry();
+ const material=new THREE.ShaderMaterial({vertexShader:vertex,fragmentShader:fragment,uniforms:{progress:{value:0},pitch:{value:PITCH},resolution:{value:new THREE.Vector2(WIDTH,HEIGHT)},pairIndex:{value:0}},depthTest:false,depthWrite:false});
+ const points=new THREE.Points(geometry,material);points.frustumCulled=false;scene.add(points);
+ type Surface={pos:THREE.BufferAttribute;tone:THREE.BufferAttribute;visible:number};
+ const cache=new Map<string,Surface>();
+ let pair=0,next=1,p=0,phase=0,replayPhase=.60,disposed=false,mode='scene',a:Surface|undefined,b:Surface|undefined,warmTimer:ReturnType<typeof setTimeout>|undefined;
+ const endPhase=(i:number)=>i===8?.60:((i===5?4.5:5)-1.18)/(i===5?4.5:5);
+ const startPhase=(i:number)=>i===8?.48:0;
+ function surface(i:number,norm:number){
+  const key=`${i}:${norm}`;let result=cache.get(key);if(result)return result;
+  const raw=source.sample(i,norm),visible=raw.length/4,pos=new Float32Array(COUNT*3),tone=new Float32Array(COUNT);
+  for(let n=0;n<COUNT;n++){const j=Math.floor(n*visible/COUNT)*4;pos.set(raw.subarray(j,j+3),n*3);tone[n]=raw[j+3]!;}
+  result={pos:new THREE.BufferAttribute(pos,3),tone:new THREE.BufferAttribute(tone,1),visible};cache.set(key,result);return result;
+ }
+ // Incrementally pre-warm boundary surfaces after initial paint so scroll handoffs never hitch on readPixels.
+ const warmQueue:[number,number][]=[];
+ for(let i=0;i<9;i++){warmQueue.push([i,endPhase(i)],[i,startPhase(i)]);}
+ function scheduleWarm(){
+  if(disposed||signal.aborted||!warmQueue.length)return;
+  warmTimer=setTimeout(()=>{
+   if(disposed||signal.aborted)return;
+   const item=warmQueue.shift();
+   if(item){const [idx,nrm]=item;if(!cache.has(`${idx}:${nrm}`))surface(idx,nrm);}
+   scheduleWarm();
+  },160);
+ }
+ warmTimer=setTimeout(scheduleWarm,400);
+ function renderScene(index:number,norm:number){
+  if(disposed)return;pair=index;next=(index+1)%9;p=0;phase=norm;mode='scene';
+  const frame=source.render(index,norm);if(frame)ctx.drawImage(frame,0,0);
+  canvas.dataset.scene=IDS[index];canvas.dataset.phase=norm.toFixed(5);canvas.dataset.progress='0';
+ }
+ function renderAt(index:number,progress:number,to=(index+1)%9,fromPhase=endPhase(index)){
+  if(disposed)return;pair=Math.max(0,Math.min(8,index));next=to;p=Math.max(0,Math.min(1,progress));mode='morph';
+  phase=fromPhase;a=surface(pair,fromPhase);b=surface(next,startPhase(next));
+  geometry.setAttribute('position',a.pos);geometry.setAttribute('destination',b.pos);geometry.setAttribute('tone',a.tone);geometry.setAttribute('destinationTone',b.tone);
+  material.uniforms.progress!.value=p;material.uniforms.pairIndex!.value=pair;renderer.render(scene,camera);ctx.drawImage(renderer.domElement,0,0);
+  canvas.dataset.pair=`${pair}-${next}`;canvas.dataset.progress=p.toFixed(5);
+ }
+ function renderChapter(index:number,local:number){
+  const t=Math.max(0,Math.min(1,local));
+  // Restore the authored procedural motion before its outgoing handoff.
+  if(index===8){renderScene(index,.48+Math.min(.12,Math.max(0,t)*.24));return;}
+  // Film clock: procedural scene motion until local .56, then the particle
+  // bridge to the next scene completes exactly at the chapter boundary.
+  if(t<.56)renderScene(index,startPhase(index)+(t/.56)*(endPhase(index)-startPhase(index)));else renderAt(index,(t-.56)/.44);
+ }
+ const lost=(e:Event)=>{e.preventDefault();onLost();};renderer.domElement.addEventListener('webglcontextlost',lost);
+ function dispose(){if(disposed)return;disposed=true;if(warmTimer)clearTimeout(warmTimer);renderer.domElement.removeEventListener('webglcontextlost',lost);source.dispose();geometry.dispose();material.dispose();renderer.dispose();renderer.forceContextLoss();cache.clear();canvas.removeAttribute('data-pair');}
+ return{renderAt,renderScene,renderChapter,dispose,beginReplay(){replayPhase=phase;},replay(progress:number,from=8,to=0){renderAt(from,progress,to,replayPhase);},pointer(_x:number,_y:number){},
+ audit(){return{...source.audit(),mode,count:COUNT,ids:'index:0..'+(COUNT-1),pair,next,progress:p,phase,destinationPhase:0,grid:'ASCII',pitch:6.5,rim:2.5,opacity:1,
+ visible:[a?.visible,b?.visible],samples:a&&b?[0,Math.floor(COUNT/2),COUNT-1].map(i=>({id:i,xyz:sampleDisplacedXYZ(a!.pos.array[i*3]!,a!.pos.array[i*3+1]!,a!.pos.array[i*3+2]!,b!.pos.array[i*3]!,b!.pos.array[i*3+1]!,b!.pos.array[i*3+2]!,p,pair)})):[],renderer:renderer.info.render};},lose(){source.lose();}};
+}
