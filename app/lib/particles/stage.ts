@@ -191,10 +191,13 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
  // Incrementally pre-warm boundary surfaces after initial paint so scroll handoffs never hitch on readPixels.
  const warmQueue:[number,number][]=[];
  for(let i=0;i<9;i++){warmQueue.push([i,endPhase(i)],[i,startPhase(i)],[i,phaseAt(i,.46)]);}
+ let lastScrollAt=0;
+ addEventListener('scroll',()=>{lastScrollAt=performance.now();},{passive:true,signal});
  function scheduleWarm(){
   if(disposed||signal.aborted||!warmQueue.length)return;
   warmTimer=setTimeout(()=>{
    if(disposed||signal.aborted)return;
+   if(performance.now()-lastScrollAt<400){scheduleWarm();return;}
    const item=warmQueue.shift();
    if(item){const [idx,nrm]=item;if(!cache.has(`${idx}:${nrm}`))surface(idx,nrm);}
    scheduleWarm();
