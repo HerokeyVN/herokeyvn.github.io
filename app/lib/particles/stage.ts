@@ -212,12 +212,6 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
  const lost=(e:Event)=>{e.preventDefault();onLost();};renderer.domElement.addEventListener('webglcontextlost',lost);
  function dispose(){if(disposed)return;disposed=true;if(warmTimer)clearTimeout(warmTimer);renderer.domElement.removeEventListener('webglcontextlost',lost);source.dispose();geometry.dispose();material.dispose();renderer.dispose();renderer.forceContextLoss();cache.clear();canvas.removeAttribute('data-pair');}
  return{renderAt,renderScene,renderChapter,
- renderOutroLoop(cycle:number){
-  // Breathing loop: letters swirl apart and reform, exact text at both
-  // ends of the cycle so the loop never snaps.
-  const progress=0.5-0.5*Math.cos(cycle*Math.PI*2);
-  renderAt(8,progress,8,.48,.48,textSurface());
- },
  dispose,beginReplay(){
   replayPhase=phase;replaySurface=undefined;
   // Mid-morph click: snapshot the exact displaced particle cloud so the

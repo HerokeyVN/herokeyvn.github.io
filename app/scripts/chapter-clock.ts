@@ -63,7 +63,7 @@ export function mountChapterClock(
   let hudScramble: gsap.core.Tween | undefined;
   let stageReady = false;
   let currentIndex = 0, currentLocal = 0;
-  let idleRaf = 0, idlePhase = 0, outroPhase = 0, lastIdle = 0;
+  let idleRaf = 0, idlePhase = 0, lastIdle = 0;
 
   const chapters = [...root.querySelectorAll<HTMLElement>('[data-chapter]')];
   const workPanel = root.querySelector<HTMLElement>('#work');
@@ -458,9 +458,6 @@ export function mountChapterClock(
     if (currentIndex === 0 && currentLocal < 0.14) {
       idlePhase = (idlePhase + dt / 10000) % 1;
       stage.renderScene(0, idlePhase);
-    } else if (currentIndex === 8 && currentLocal >= 0.14) {
-      outroPhase = (outroPhase + dt / 7000) % 1;
-      stage.renderOutroLoop(outroPhase);
     }
   }
 
