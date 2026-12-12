@@ -554,13 +554,12 @@ a.quiet-link:is(:hover,:focus-visible),.repo-list a:is(:hover,:focus-visible),.i
 }
 
 
-/* Auto scroll: always visible. Full label on hero, collapses to a
-   triangle in the footer HUD after leaving the hero. */
-.auto-scroll{position:fixed;right:22px;bottom:58px;z-index:30;display:flex;align-items:center;gap:9px;background:rgba(5,5,5,.72);border:1px solid #3a3a3a;color:#f5f5f5;font:inherit;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;cursor:pointer;backdrop-filter:blur(6px);transition:bottom .45s ease,padding .45s ease,background .2s ease}
-.auto-scroll:hover{background:rgba(30,30,30,.85)}
+/* Auto scroll: always visible, no frame. Full size above the footer
+   on hero, compact inside the footer afterwards so it stays clickable
+   on every chapter. */
+.auto-scroll{position:fixed;right:22px;bottom:118px;z-index:30;display:flex;align-items:center;gap:9px;background:none;border:0;color:#f5f5f5;font:inherit;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 4px;cursor:pointer;transition:bottom .45s ease,right .45s ease,font-size .45s ease,opacity .2s ease}
+.auto-scroll:hover{opacity:.75}
 .auto-tri{width:0;height:0;border-left:9px solid #f5f5f5;border-top:6px solid transparent;border-bottom:6px solid transparent;flex:none}
-.auto-scroll::after{content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 8px);white-space:nowrap;background:#f5f5f5;color:#050505;font-size:12px;letter-spacing:.02em;text-transform:none;padding:7px 10px;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .2s ease,transform .2s ease}
-.auto-scroll:hover::after,.auto-scroll:focus-visible::after{opacity:1;transform:none}
-.cinematic-home:not([data-chapter="0"]) .auto-scroll{bottom:7px;padding:7px 9px}
-.cinematic-home:not([data-chapter="0"]) .auto-label{display:none}
-@media(max-width:700px){.auto-scroll{right:14px;bottom:54px;padding:8px 11px;font-size:12px}}
+.cinematic-home:not([data-chapter="0"]) .auto-scroll{right:196px;bottom:6px;font-size:11px;padding:6px 4px}
+@media(max-width:700px){.auto-scroll{right:14px;bottom:104px;font-size:12px}.cinematic-home:not([data-chapter="0"]) .auto-scroll{right:118px;bottom:5px;font-size:10px}}
+.precision-cursor.is-tip span{font-size:13px;opacity:.95;color:#f5f5f5}

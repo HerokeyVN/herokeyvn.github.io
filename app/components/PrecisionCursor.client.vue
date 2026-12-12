@@ -28,7 +28,7 @@ onMounted(() => {
     ringY += (y - ringY) * 0.22;
     node.style.transform = `translate3d(${x}px,${y}px,0)`;
     ring.style.transform = `translate3d(${ringX - x}px,${ringY - y}px,0)`;
-    node.style.setProperty('--label-x', x > innerWidth - 135 ? '-122px' : '18px');
+    node.style.setProperty('--label-x', x > innerWidth - (action.length > 12 ? 330 : 135) ? (action.length > 12 ? '-318px' : '-122px') : '18px');
     node.style.setProperty('--label-y', y > innerHeight - 35 ? '-23px' : '14px');
     label.textContent = action || `X ${String(Math.floor(x + scrollX)).padStart(4, '0')} Y ${String(Math.floor(y + scrollY)).padStart(4, '0')}`;
     if (Math.abs(x - ringX) > 0.4 || Math.abs(y - ringY) > 0.4) queue();
@@ -46,7 +46,9 @@ onMounted(() => {
     const demo = !interactive && target?.closest('.demo-reveal');
     node.classList.toggle('is-interactive', !!interactive);
     node.classList.toggle('is-demo', !!demo);
-    action = interactive
+    const tip = !!target?.closest('.auto-scroll');
+    node.classList.toggle('is-tip', tip);
+    action = tip ? 'MOVE YOUR MOUSE TO STOP AUTO SCROLL' : interactive
       ? (target?.closest('input[type="range"],.compare-board') ? 'DRAG' : target?.closest('a') ? 'OPEN ↗' : 'PRESS')
       : demo ? 'PREVIEW' : '';
     queue();
