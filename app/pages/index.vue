@@ -204,7 +204,7 @@ onBeforeUnmount(() => { cleanup(); clearTimeout(copyTimer); });
       <span class="hud-right">
         <span class="hud-count" aria-hidden="true">{{ String(globalPercent).padStart(2, '0') }}<small>%</small></span>
         <span class="hud-track" aria-hidden="true"><i :style="{ transform: `scaleX(${global})` }" /></span>
-        <button type="button" class="hud-explore" @click="jumpToWork">Explore the work ↓</button>
+        <button type="button" class="hud-explore" @click="jumpToWork">Explore the work</button>
         <button type="button" class="hud-top" @click="returnToTop">Top ↑</button>
       </span>
     </nav>
