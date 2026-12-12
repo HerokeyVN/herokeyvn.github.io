@@ -133,7 +133,7 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
  const points=new THREE.Points(geometry,material);points.frustumCulled=false;scene.add(points);
  type Surface={pos:THREE.BufferAttribute;tone:THREE.BufferAttribute;visible:number};
  const cache=new Map<string,Surface>();
- let pair=0,next=1,p=0,phase=0,destPhase=0,replayPhase=.60,disposed=false,mode='scene',a:Surface|undefined,b:Surface|undefined,warmTimer:ReturnType<typeof setTimeout>|undefined;
+ let pair=0,next=1,p=0,phase=0,destPhase=0,replayPhase=.60,disposed=false,mode='scene',a:Surface|undefined,b:Surface|undefined,replaySurface:Surface|undefined,warmTimer:ReturnType<typeof setTimeout>|undefined;
  const endPhase=(i:number)=>i===8?.60:((i===5?4.5:5)-1.18)/(i===5?4.5:5);
  const startPhase=(i:number)=>i===8?.48:0;
  const phaseAt=(i:number,local:number)=>i===8?.48+Math.min(.12,Math.max(0,local)*.24):startPhase(i)+(Math.min(local,.56)/.56)*(endPhase(i)-startPhase(i));
@@ -161,9 +161,9 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
   const frame=source.render(index,norm);if(frame)ctx.drawImage(frame,0,0);
   canvas.dataset.scene=IDS[index];canvas.dataset.phase=norm.toFixed(5);canvas.dataset.progress='0';
  }
- function renderAt(index:number,progress:number,to=(index+1)%9,fromPhase=endPhase(index),toPhase=startPhase(to)){
+ function renderAt(index:number,progress:number,to=(index+1)%9,fromPhase=endPhase(index),toPhase=startPhase(to),fromSurface?:Surface){
   if(disposed)return;pair=Math.max(0,Math.min(8,index));next=to;p=Math.max(0,Math.min(1,progress));mode='morph';
-  phase=fromPhase;destPhase=toPhase;a=surface(pair,fromPhase);b=surface(next,toPhase);
+  phase=fromPhase;destPhase=toPhase;a=fromSurface??surface(pair,fromPhase);b=surface(next,toPhase);
   geometry.setAttribute('position',a.pos);geometry.setAttribute('destination',b.pos);geometry.setAttribute('tone',a.tone);geometry.setAttribute('destinationTone',b.tone);
   material.uniforms.progress!.value=p;material.uniforms.pairIndex!.value=pair;renderer.render(scene,camera);ctx.drawImage(renderer.domElement,0,0);
   canvas.dataset.pair=`${pair}-${next}`;canvas.dataset.progress=p.toFixed(5);
@@ -178,7 +178,27 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
  }
  const lost=(e:Event)=>{e.preventDefault();onLost();};renderer.domElement.addEventListener('webglcontextlost',lost);
  function dispose(){if(disposed)return;disposed=true;if(warmTimer)clearTimeout(warmTimer);renderer.domElement.removeEventListener('webglcontextlost',lost);source.dispose();geometry.dispose();material.dispose();renderer.dispose();renderer.forceContextLoss();cache.clear();canvas.removeAttribute('data-pair');}
- return{renderAt,renderScene,renderChapter,dispose,beginReplay(){replayPhase=phase;},replay(progress:number,from=8,to=0,toLocal=0){renderAt(from,progress,to,replayPhase,phaseAt(to,toLocal));},pointer(_x:number,_y:number){},
+ return{renderAt,renderScene,renderChapter,dispose,beginReplay(){
+  replayPhase=phase;replaySurface=undefined;
+  // Mid-morph click: snapshot the exact displaced particle cloud so the
+  // jump morph starts from what is on screen instead of snapping back
+  // to the solid source model.
+  if(mode==='morph'&&a&&b&&p>0&&p<1){
+   const pos=new Float32Array(COUNT*3),tone=new Float32Array(COUNT);
+   const pa=a.pos.array as Float32Array,pb=b.pos.array as Float32Array,ta=a.tone.array as Float32Array,tb=b.tone.array as Float32Array;
+   for(let n=0;n<COUNT;n++){
+    const ax=pa[n*3]!,ay=pa[n*3+1]!,az=pa[n*3+2]!,bx=pb[n*3]!,by=pb[n*3+1]!,bz=pb[n*3+2]!;
+    const q=sampleDisplacedXYZ(ax,ay,az,bx,by,bz,p,pair);
+    pos[n*3]=q[0];pos[n*3+1]=q[1];pos[n*3+2]=q[2];
+    const rawHash=Math.sin(ax*12.9898+ay*78.233+bx*37.719+by*19.137)*43758.5453;
+    const h=rawHash-Math.floor(rawHash);
+    const localP=Math.max(0,Math.min(1,(p-h*0.30)/0.70));
+    const e=localP*localP*(3-2*localP);
+    tone[n]=Math.max(0,Math.min(1,ta[n]!*(1-e)+tb[n]!*e+0.18*Math.sin(localP*Math.PI)));
+   }
+   replaySurface={pos:new THREE.BufferAttribute(pos,3),tone:new THREE.BufferAttribute(tone,1),visible:COUNT};
+  }
+ },replay(progress:number,from=8,to=0,toLocal=0){renderAt(from,progress,to,replayPhase,phaseAt(to,toLocal),replaySurface);},pointer(_x:number,_y:number){},
  audit(){return{...source.audit(),mode,count:COUNT,ids:'index:0..'+(COUNT-1),pair,next,progress:p,phase,destinationPhase:destPhase,grid:'ASCII',pitch:6.5,rim:2.5,opacity:1,
  visible:[a?.visible,b?.visible],samples:a&&b?[0,Math.floor(COUNT/2),COUNT-1].map(i=>({id:i,xyz:sampleDisplacedXYZ(a!.pos.array[i*3]!,a!.pos.array[i*3+1]!,a!.pos.array[i*3+2]!,b!.pos.array[i*3]!,b!.pos.array[i*3+1]!,b!.pos.array[i*3+2]!,p,pair)})):[],renderer:renderer.info.render};},lose(){source.lose();}};
 }
