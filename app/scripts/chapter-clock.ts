@@ -65,6 +65,18 @@ export function mountChapterClock(
       if (next >= max - 1) { stopAuto(); return; }
       autoRaf = requestAnimationFrame(stepAuto);
     };
+    const heroActions = root.querySelector('.hero-bottom .actions');
+    const hud = root.querySelector('.chapter-hud');
+    const hudExplore = root.querySelector('.hud-explore');
+    const placeAuto = () => {
+      if (scrollY > innerHeight * 0.35) {
+        if (hud && autoBtn.parentElement !== hud) hud.insertBefore(autoBtn, hudExplore);
+      } else if (heroActions && autoBtn.parentElement !== heroActions) {
+        heroActions.append(autoBtn);
+      }
+    };
+    addEventListener('scroll', placeAuto, { passive: true });
+    placeAuto();
     autoBtn.addEventListener('click', e => {
       if (autoRaf) { stopAuto(); return; }
       startX = (e as MouseEvent).clientX; startY = (e as MouseEvent).clientY;

@@ -69,6 +69,7 @@ onBeforeUnmount(() => { cleanup(); clearTimeout(copyTimer); });
             <div class="actions">
               <InspectorLink href="#work">View projects</InspectorLink>
               <a class="quiet-link" href="mailto:herokey2018@gmail.com">Get in touch ↗</a>
+              <button class="auto-scroll" type="button" aria-label="Auto scroll. Move your mouse to stop."><span class="auto-tri" aria-hidden="true"></span><span class="auto-label">Auto scroll</span></button>
             </div>
           </div>
           <div id="work" class="work-panel stage-layer" aria-labelledby="work-index-title">
@@ -195,7 +196,6 @@ onBeforeUnmount(() => { cleanup(); clearTimeout(copyTimer); });
       </div></div>
     </section>
     <button type="button" class="artwork-retry" @click="retryArtwork">Retry artwork</button>
-    <button class="auto-scroll" type="button" data-tip="Move your mouse to stop auto scroll" aria-label="Auto scroll. Move your mouse to stop."><span class="auto-tri" aria-hidden="true"></span><span class="auto-label">Auto scroll</span></button>
     <nav class="chapter-hud" aria-label="Chapter progress navigation">
       <span class="hud-label" data-hud-label>{{ String(chapter + 1).padStart(2, '0') }} / 09 - {{ labels[chapter] }}</span>
       <span class="hud-ticks">
