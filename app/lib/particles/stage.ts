@@ -7,7 +7,7 @@ const WIDTH=1920,HEIGHT=1080,PITCH=typeof window!=='undefined'&&6.5;
 // repeat positions, never fade in replacement images or respawn random particles.
 const COUNT=Math.ceil(WIDTH/PITCH)*Math.ceil(HEIGHT/PITCH);
 const vertex=`attribute vec3 destination;attribute float tone;attribute float destinationTone;
-uniform float progress;uniform float pitch;uniform vec2 resolution;uniform float pairIndex;uniform vec2 pointer;varying float signal;varying vec2 glyphCenter;
+uniform float progress;uniform float pitch;uniform vec2 resolution;uniform float pairIndex;uniform vec2 pointer;uniform vec2 pointerLag;uniform float pointerTime;varying float signal;varying vec2 glyphCenter;
 float hash21(vec4 v){return fract(sin(dot(v,vec4(12.9898,78.233,37.719,19.137)))*43758.5453);}
 void main(){
  float p=progress;
@@ -59,9 +59,15 @@ void main(){
   float ang=atan(ay,ax+0.0001)-arc*1.25;
   q.xy=mix(q.xy,vec2(cos(ang),sin(ang))*r,arc*0.42);
  }
- vec2 pd=vec2((q.x-pointer.x)*1.7778,q.y-pointer.y);
+ // Wobble near the live cursor, then flee from its lagged position:
+ // each character reacts after its own random 200-800ms delay.
+ float ph=h;
+ vec2 wd=vec2((q.x-pointer.x)*1.7778,q.y-pointer.y);
+ float wob=smoothstep(0.19,0.0,length(wd));
+ q.xy+=vec2(sin(pointerTime*26.0+ph*40.0),cos(pointerTime*31.0+ph*47.0))*0.006*wob;
+ vec2 pd=vec2((q.x-pointerLag.x)*1.7778,q.y-pointerLag.y);
  float pdist=length(pd);
- float repel=smoothstep(0.19,0.0,pdist);
+ float repel=smoothstep(0.14+ph*0.10,0.0,pdist);
  vec2 pdir=pd/max(pdist,0.0001);
  q.xy+=vec2(pdir.x/1.7778,pdir.y)*repel*repel*0.12;
  signal=clamp(mix(tone,destinationTone,e)+0.18*arc,0.0,1.0);
@@ -134,7 +140,7 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
  renderer.setPixelRatio(1);renderer.setSize(WIDTH,HEIGHT);renderer.setClearColor(0x000000);
  const ctx=canvas.getContext('2d',{alpha:false})!;canvas.width=WIDTH;canvas.height=HEIGHT;
  const scene=new THREE.Scene(),camera=new THREE.Camera(),geometry=new THREE.BufferGeometry();
- const material=new THREE.ShaderMaterial({vertexShader:vertex,fragmentShader:fragment,uniforms:{progress:{value:0},pitch:{value:PITCH},resolution:{value:new THREE.Vector2(WIDTH,HEIGHT)},pairIndex:{value:0},pointer:{value:new THREE.Vector2(-10,-10)}},depthTest:false,depthWrite:false});
+ const material=new THREE.ShaderMaterial({vertexShader:vertex,fragmentShader:fragment,uniforms:{progress:{value:0},pitch:{value:PITCH},resolution:{value:new THREE.Vector2(WIDTH,HEIGHT)},pairIndex:{value:0},pointer:{value:new THREE.Vector2(-10,-10)},pointerLag:{value:new THREE.Vector2(-10,-10)},pointerTime:{value:0}},depthTest:false,depthWrite:false});
  const points=new THREE.Points(geometry,material);points.frustumCulled=false;scene.add(points);
  type Surface={pos:THREE.BufferAttribute;tone:THREE.BufferAttribute;visible:number};
  const cache=new Map<string,Surface>();
@@ -240,9 +246,25 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
   }
  },replay(progress:number,from=8,to=0,toLocal=0){renderAt(from,progress,to,replayPhase,phaseAt(to,toLocal),replaySurface);},pointer(x:number,y:number){
   // x/y are normalized viewport coords; -10 parks the cursor offscreen.
-  material.uniforms.pointer!.value.set(x*2-1,1-y*2);
+  // The lagged pointer trails the real one so characters wobble first
+  // and scatter roughly 200-800ms later, each at its own pace.
+  const target=material.uniforms.pointer!.value as THREE.Vector2;
+  const lag=material.uniforms.pointerLag!.value as THREE.Vector2;
+  target.set(x*2-1,1-y*2);
   source.pointer(x,1-y);
-  if(!pointerRaf)pointerRaf=requestAnimationFrame(()=>{pointerRaf=0;if(!disposed)lastRender?.();});
+  if(x<-5){lag.set(-10,-10);return;}
+  if(lag.x<-5)lag.copy(target);
+  if(!pointerRaf){
+   const step=()=>{
+    pointerRaf=0;
+    if(disposed||target.x<-5)return;
+    lag.lerp(target,0.055);
+    material.uniforms.pointerTime!.value=performance.now()/1000;
+    lastRender?.();
+    pointerRaf=requestAnimationFrame(step);
+   };
+   pointerRaf=requestAnimationFrame(step);
+  }
  },
  audit(){return{...source.audit(),mode,count:COUNT,ids:'index:0..'+(COUNT-1),pair,next,progress:p,phase,destinationPhase:destPhase,grid:'ASCII',pitch:PITCH,rim:2.5,opacity:1,
  visible:[a?.visible,b?.visible],samples:a&&b?[0,Math.floor(COUNT/2),COUNT-1].map(i=>({id:i,xyz:sampleDisplacedXYZ(a!.pos.array[i*3]!,a!.pos.array[i*3+1]!,a!.pos.array[i*3+2]!,b!.pos.array[i*3]!,b!.pos.array[i*3+1]!,b!.pos.array[i*3+2]!,p,pair)})):[],renderer:renderer.info.render};},lose(){source.lose();}};
