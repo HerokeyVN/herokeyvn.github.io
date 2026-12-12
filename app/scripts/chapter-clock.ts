@@ -521,7 +521,7 @@ export function mountChapterClock(
     lastIdle = now;
     if (currentIndex === 0 && currentLocal < 0.14) {
       if (fastSpin < 1) {
-        const step = dt / 1300;
+        const step = dt / 850;
         fastSpin += step;
         idlePhase = (idlePhase + step) % 1;
       } else {
