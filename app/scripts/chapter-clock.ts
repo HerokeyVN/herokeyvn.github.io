@@ -39,7 +39,7 @@ export function mountChapterClock(
 ) {
   gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
   // Header-style letter roll for every remaining button/link label.
-  root.querySelectorAll<HTMLElement>('.quiet-link,.index-name,.repo-list a,.hud-explore,.hud-top,.chapter-copy summary').forEach(el => {
+  document.querySelectorAll<HTMLElement>('.brand,.quiet-link,.index-name,.repo-list a,.hud-explore,.hud-top,.chapter-copy summary').forEach(el => {
     const textNode = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent?.trim());
     if (!textNode?.textContent) return;
     const label = textNode.textContent.trim();
@@ -425,6 +425,9 @@ export function mountChapterClock(
   }, { signal: abort.signal });
 
   // View-projects / explore anchors go to the work beat, not a raw anchor jump.
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#top"]').forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); returnToHero(); }, { signal: abort.signal });
+  });
   document.querySelectorAll<HTMLAnchorElement>('a[href="#work"]').forEach(a => {
     a.addEventListener('click', e => { e.preventDefault(); jumpToWork(); }, { signal: abort.signal });
   });
