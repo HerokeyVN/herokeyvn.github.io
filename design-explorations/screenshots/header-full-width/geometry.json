@@ -1,0 +1,38 @@
+[
+  {
+    "name": "desktop",
+    "width": 1920,
+    "left": 0,
+    "right": 1920,
+    "height": 101,
+    "brandLeft": 224,
+    "contentLeft": 224,
+    "overflow": false,
+    "leftEdge": true,
+    "rightEdge": true
+  },
+  {
+    "name": "reported-browser",
+    "width": 1905,
+    "left": 0,
+    "right": 1905,
+    "height": 101,
+    "brandLeft": 216.5,
+    "contentLeft": 216.5,
+    "overflow": false,
+    "leftEdge": true,
+    "rightEdge": true
+  },
+  {
+    "name": "mobile",
+    "width": 390,
+    "left": 0,
+    "right": 390,
+    "height": 83,
+    "brandLeft": 22,
+    "contentLeft": 22,
+    "overflow": false,
+    "leftEdge": true,
+    "rightEdge": true
+  }
+]

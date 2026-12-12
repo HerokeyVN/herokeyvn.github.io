@@ -1,5 +1,57 @@
 # Agent handoff: full outlined-glyph narrative thread & responsive continuity
 
+## Piano panel fit — 2026-12-11
+
+User reported an unexpected inner scrollbar. At1920×927 and1905×919 the closed Piano surface overflowed by11px: image sizing had not reserved enough room for caption, heading, gaps, padding and notes summary. The tall-desktop image cap now reserves40px more; the existing compact-height cap is retained. This fixes the actual overflow without hiding scrollbars/clipping content. Explicitly expanded notes retain their existing reading behavior. Geometry and screenshots: `design-explorations/screenshots/piano-fit/`. Nuxt check/build and six relevant desktop/mobile regressions passed, including closed-panel fit, wheel propagation, scene reversal, route return and responsive geometry.
+
+## Header width correction — 2026-12-11
+
+User flagged the inset header background. `app/app.vue` now places the sticky header outside the page container; its `.header-inner.container` keeps logo/navigation aligned with the original content grid. Background and bottom border cover the full viewport without `100vw` overflow tricks. Header heights remain 101px desktop /83px mobile, preserving pin and route-overlay offsets. Evidence: `design-explorations/screenshots/header-full-width/README.md`.
+
+## Active runtime — Nuxt cinematic case routes, 2026-12-11
+
+Latest user requests Nuxt/GSAP implementation after direction analysis. Chosen direction A: cinematic chapters, preserving approved monochrome dither composition. Audit/options/storyboard: `docs/nuxt-motion-direction.md`. Nuxt 4.4.2 is pinned for the repo's Node22.20 runtime; Vue Router5 matches Nuxt's dependency. Four tiny routes inline their payload instead of using the separate prerender payload cache. Homepage + three case routes prerender into `.output/public`, copied to `dist` to preserve the existing static artifact path. No workflow/Pages change.
+
+App-level `app/plugins/motion-director.client.ts` owns a persistent media bridge with GSAP Flip across real Nuxt route commits, with cancellation tokens, bounded readiness waits, error/resize/reduced-motion cleanup, destination focus and reverse return to the selected project. Page-local cleanup releases the pin/GPU when leaving home. `ProjectVisual.vue` supplies identical preview/detail visuals; `TechnicalStory.vue` explains sheet verification, Signal/Noise boundaries or sample playback timing. All use verified facts and labelled sample data.
+
+Active tests: `tests/portfolio.spec.ts` plus `tests/case-transitions.spec.ts`; synthetic Astro lifecycle assertions are retained in the archived suite and replaced by real Nuxt navigation teardown/remount checks. Screenshots, recordings, final validation and limitations: `design-explorations/screenshots/nuxt-motion/README.md`. Earlier cover/slideshow evidence below is historical. Final Nuxt typecheck/build passed; complete active suite: **22 passed (44.4s)**. Captures cover 19 desktop/15 mobile states with no page errors/overflow.
+
+## Latest correction — opaque scene covers, 2026-12-11
+
+Confirmed viewport: 1920×927. The incoming scene now slides over the previous opaque scene, with explicit scene z-order. A separate outgoing surface recedes upward to .94 scale; a short fixed-square dithering edge travels with the new panel and retracts at rest. Same one pinned scrub timeline, three transitions, reading labels, E2EE-only decode, focus isolation and normal-flow FIDT. Mobile/reduced/no-JS use the full stacked document. Current evidence: `design-explorations/screenshots/scene-cover/README.md`; capture script: `scripts/capture-scene-cover.mjs`. Temporary diagnostic markers have been removed. Earlier push-slide evidence below is historical. Final check/build passed; active desktop/mobile suite: 14 passed (32.1s). Screenshot inspection caught and fixed partially occluded WebGL presentation during incremental wheel capture; Three.js now copies its Bayer frame to a retained 2D display canvas, with both canvases cleaned up on teardown. See evidence README for limits.
+
+## Current motion — pinned four-scene slideshow, 2026-12-11
+
+The latest user requested a real vertical scrubbed slideshow, replacing per-project viewport fades. See the current section in `docs/ordered-redesign.md`. `slideshow.ts` pins one outer deck, drives four whole panels with exactly three transitions, and synchronizes polygon image reveal and 3D to one timeline. E2EE alone uses a .6s ScrambleText reentry tween with guaranteed real-title restoration on skip/exit. Navigation maps Work and project hashes to reading labels; inactive scenes are inert. Mobile/reduced/no-JS remain vertically stacked. Native details retain the engineering content in each project. FIDT and subsequent sections return to normal scrolling after the final hold.
+
+Validation and new midpoint/decoded-title/exit-pin artifacts: `design-explorations/screenshots/slideshow/README.md`. Main new files: `src/scripts/slideshow.ts`, `src/styles/slideshow.css`, `scripts/capture-slideshow.mjs`. No new dependency, professional-fact change, push or deployment. Prior ordered evidence below remains historical.
+
+## Current work — approved ordered dithering, 2026-12-10
+
+The latest user approved the static monochrome three-plate sculpture and requested direct implementation plus section-scoped GSAP motion. Active contract and file ownership: `docs/ordered-redesign.md`. This supersedes the editorial thread and older glyph work below. No current narrative thread is present; the old specs and tests remain historical.
+
+Active page: `OrderedHome.astro` / `OrderedLayout.astro`, `ordered.css` / `ordered-sections.css`, `ordered-motion.ts` / `sculpture.ts`. Desktop normal motion uses a dynamic Three.js scene and fixed 3px Bayer 4×4 postprocess; mobile and reduced motion use the approved posters. Static primary views were compared with the approved mockup before motion. All eight project destinations and original FIDT authorization boundaries remain. Source of truth `src/data/portfolio.ts` and pre-existing `site-thread.ts` changes were preserved.
+
+Evidence and actual final validation are recorded in `design-explorations/screenshots/ordered/README.md`. Previous uncommitted homepage source is preserved at `design-explorations/archive/editorial-2026-12-10/index.astro.txt`; its editorial suite is retained under `tests/legacy/editorial-2026-12-05.spec.ts`. Do not apply retired thread acceptance assertions to the new design or report them as passing. No push/deploy/Pages change.
+
+## Current work — editorial rebuild, 2026-12-05
+
+The latest user request explicitly replaces the old composition: “Hiện tại nó đang rất xấu nên cứ làm như làm từ đầu nhé”, with the attached backend-portfolio brief. The active homepage is now a warm-paper editorial design for Lâm / HerokeyVN. Historical rounds below describe the retired Spatial Aperture implementation; their glyph/stage selectors are not requirements for the new route.
+
+- Design authority, technical decisions, storyboard and media provenance: `docs/editorial-redesign.md`.
+- Active files: `src/pages/index.astro`, `src/layouts/EditorialLayout.astro`, `src/styles/editorial.css`, `src/components/ThreadArt.astro`, `src/data/editorial-thread.ts`, `src/scripts/editorial-thread.ts`. Verified facts and new sourced presentation notes remain in `src/data/portfolio.ts`.
+- Page order: Hero → Selected Work (Sky Sheet Store, E2EE, Sky Auto Piano) → FIDT → Other Work → Contact. Exactly eight project entries, each with its own link. There is no carousel; all project content is directly accessible.
+- One continuous manually authored open path, one M, fixed proportions, one root ScrollTrigger, measured chapter milestones. Tangle → note → key → Contact. No WebGL, scroll smoothing or pinning. Complete static local illustrations survive JS failure and reduced motion. Round 6's single-prefix topology invariant remains enforced.
+- Real Sheet Store browse capture; E2EE conceptual toolkit diagram; actual pinned Piano v1.3.14 editor HTML/CSS renderer with a labelled sample melody. Piano media is not a running Windows application. Native successor is linked under NullVoid780 without claiming its authorship.
+- The FIDT diagram keeps the three public authorization steps and places end-user permission checks in the integrating backend. No credentials, internal endpoints or unpublished business domains are exposed.
+- Former tests are preserved at `tests/legacy/portfolio.spec.ts`; active tests at `tests/portfolio.spec.ts` cover the replacement design. The legacy suite is excluded explicitly by config, not presented as passing against absent selectors.
+- Verification: `npm run check` passes (0 errors, 0 warnings, 9 pre-existing hints); `npm run build` passes. Final production-preview Playwright run: **18 passed in 54.4 seconds**, desktop and mobile, including axe WCAG A/AA, no-JS, keyboard/anchors, reduced motion, reverse scroll, resize, cubic tangency, 401-sample painted-prefix checks, and 3px path sampling with 6px content clearance across 15 viewport sizes (320–1920px). The default config now bounds geometry-test concurrency to two workers.
+- Initial visual checks found and fixed a clipped E2EE diagram, a min-content/aspect-ratio overflow at 1024px, a 320px hero near-collision, and two abrupt note joins. The geometry matrix was split into three batches to fit the default test timeout; sample density and clearance were not reduced. The open-path test checks contiguous paint groups and the Round 6 two-sample leading-cap tolerance, rather than misclassifying an adjacent 3.1px rasterization difference as a detached suffix.
+- Final motion review caught a real mobile timing defect: Hero completion and note entry had collapsed to scrollY 160/161. The clock now reserves 120px for connectors and 140px for motif drawing before terminal clamping. A new pacing assertion covers the full viewport matrix. Check/build, the complete 18-test suite and the capture set were re-run after the fix.
+- `src/scripts/site-thread.ts` retains the exact pre-existing user diff (112 insertions / 24 deletions). `pnpm-lock.yaml`, probes and other user files are untouched. No commit, push, deploy or Pages setting change was made.
+
+Final screenshot, recording review and remaining platform limitations are documented in `design-explorations/screenshots/editorial/README.md`. Artistic approval is left to the user; implementation checks do not imply their approval.
+
 ## Architect review status
 
 **Round 8 In Progress (redesign implemented, verification in progress).** Key judged all three round-7 motifs ugly ("Cả 3 đều xấu, làm lại hết", 2026-11-07 01:09) and asked for a full redo. The redesign is implemented on branch `feat/project-thread-motifs` (uncommitted). A real rendering bug found during round-8 capture (vector-effect dash scale, see Round 8 section) is fixed and verified; the full Playwright suite and the re-capture are running.

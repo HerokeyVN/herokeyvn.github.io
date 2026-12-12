@@ -1,0 +1,80 @@
+[
+  {
+    "id": "01",
+    "name": "desktop",
+    "width": 1440,
+    "height": 1396,
+    "overflow": false,
+    "images": true,
+    "fontReady": true,
+    "hero": "Behind the\ninterface,\nI build.",
+    "work": true,
+    "anchorsValid": true,
+    "errors": []
+  },
+  {
+    "id": "01",
+    "name": "mobile",
+    "width": 390,
+    "height": 1735,
+    "overflow": false,
+    "images": true,
+    "fontReady": true,
+    "hero": "Behind the\ninterface,\n\nI build.",
+    "work": true,
+    "anchorsValid": true,
+    "errors": []
+  },
+  {
+    "id": "02",
+    "name": "desktop",
+    "width": 1440,
+    "height": 1381,
+    "overflow": false,
+    "images": true,
+    "fontReady": true,
+    "hero": "Lâm.",
+    "work": true,
+    "anchorsValid": true,
+    "errors": []
+  },
+  {
+    "id": "02",
+    "name": "mobile",
+    "width": 390,
+    "height": 1562,
+    "overflow": false,
+    "images": true,
+    "fontReady": true,
+    "hero": "Lâm.",
+    "work": true,
+    "anchorsValid": true,
+    "errors": []
+  },
+  {
+    "id": "03",
+    "name": "desktop",
+    "width": 1440,
+    "height": 1492,
+    "overflow": false,
+    "images": true,
+    "fontReady": true,
+    "hero": "Lâm.",
+    "work": true,
+    "anchorsValid": true,
+    "errors": []
+  },
+  {
+    "id": "03",
+    "name": "mobile",
+    "width": 390,
+    "height": 1533,
+    "overflow": false,
+    "images": true,
+    "fontReady": true,
+    "hero": "Lâm.",
+    "work": true,
+    "anchorsValid": true,
+    "errors": []
+  }
+]

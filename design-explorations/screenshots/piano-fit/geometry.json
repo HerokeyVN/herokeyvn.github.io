@@ -1,0 +1,65 @@
+[
+  {
+    "width": 1920,
+    "height": 927,
+    "pinned": true,
+    "client": 826,
+    "scroll": 826,
+    "notes": false,
+    "overflow": false
+  },
+  {
+    "width": 1905,
+    "height": 919,
+    "pinned": true,
+    "client": 818,
+    "scroll": 818,
+    "notes": false,
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "pinned": true,
+    "client": 799,
+    "scroll": 799,
+    "notes": false,
+    "overflow": false
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "pinned": true,
+    "client": 619,
+    "scroll": 619,
+    "notes": false,
+    "overflow": false
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "pinned": true,
+    "client": 667,
+    "scroll": 667,
+    "notes": false,
+    "overflow": false
+  },
+  {
+    "width": 701,
+    "height": 800,
+    "pinned": true,
+    "client": 699,
+    "scroll": 699,
+    "notes": false,
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "pinned": false,
+    "client": 0,
+    "scroll": 0,
+    "notes": true,
+    "overflow": false
+  }
+]

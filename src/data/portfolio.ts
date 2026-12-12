@@ -13,6 +13,7 @@ export type Project = {
 
 export const profile = {
   name: "HerokeyVN",
+  displayName: "Lâm",
   title: "Backend Developer | Node.js & TypeScript",
   description:
     "Building backend systems, exploring software architecture, and developing practical applications.",
@@ -95,5 +96,73 @@ export const skills = [
   {
     label: "Additional Technologies",
     items: ["Git", "Electron", "WebSocket", "Signal Protocol"],
+  },
+] as const;
+
+// Editorial brief, 2026-12-05. Professional facts above remain unchanged.
+// Evidence and media provenance: docs/editorial-redesign.md.
+export const projectNotes = {
+  "sky-sheet-store": {
+    role: "Creator & developer",
+    summary:
+      "A place for the Sky community to discover, share, and practice music sheets.",
+    decision:
+      "Use sheet hashing and music fingerprinting for content verification, alongside encryption for content protection.",
+    detail:
+      "A service-oriented platform built with Go, Nuxt, Directus, and PostgreSQL. Developed with contributions from Darki9900.",
+    status: "Live product · Private source",
+  },
+  "fb-messenger-e2ee": {
+    role: "Toolkit author",
+    summary:
+      "A TypeScript toolkit for the encrypted side of Facebook Messenger.",
+    decision:
+      "Keep encrypted operations separate from the login provider. Since v0.1.10, the caller supplies loginFca or an existing fcaApi instance.",
+    detail:
+      "Persistent device state keeps identity keys, sessions, prekeys, and sender keys across restarts. Signal handles message encryption; Noise handles transport.",
+    status: "Open source · TypeScript",
+  },
+  "sky-auto-piano": {
+    role: "Electron application author",
+    summary:
+      "From a music sheet to keystrokes: a Windows companion for playing music in Sky.",
+    decision:
+      "Separate the Electron main process, shared utilities, and MVVM renderer so playback services and interface concerns stay isolated.",
+    detail:
+      "The Electron edition ends at v1.3.14. Development continues in Sky Auto Piano 2, a separate native project maintained in NullVoid780’s repository.",
+    status: "Electron v1.3.14 · Discontinued",
+  },
+} as const;
+
+export const otherWork = [
+  {
+    group: "Messaging",
+    items: [
+      {
+        name: "fca-unofficial",
+        href: "https://github.com/VangBanLaNhat/fca-unofficial",
+        note: "VangBanLaNhat / repository",
+      },
+      {
+        name: "Y2TB-Bot",
+        href: "https://github.com/VangBanLaNhat/Y2TB-Bot",
+        note: "VangBanLaNhat / repository",
+      },
+    ],
+  },
+  {
+    group: "Sky tooling",
+    items: [
+      {
+        name: "SkyLoader",
+        href: "https://github.com/HerokeyVN/SkyLoader",
+        note: "HerokeyVN / repository",
+      },
+      {
+        name: "SkyToolkit",
+        href: "https://github.com/HerokeyVN/SkyToolkit",
+        note: "HerokeyVN / repository",
+      },
+    ],
   },
 ] as const;

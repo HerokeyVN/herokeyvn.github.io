@@ -1,0 +1,110 @@
+[
+  {
+    "file": "a-lamina.html",
+    "width": 320,
+    "overflow": false,
+    "images": true,
+    "artTextOverlap": false,
+    "ctaVisible": true,
+    "poster": "a-mobile.svg"
+  },
+  {
+    "file": "a-lamina.html",
+    "width": 390,
+    "overflow": false,
+    "images": true,
+    "artTextOverlap": false,
+    "ctaVisible": true,
+    "poster": "a-mobile.svg"
+  },
+  {
+    "file": "a-lamina.html",
+    "width": 700,
+    "overflow": false,
+    "images": true,
+    "artTextOverlap": false,
+    "ctaVisible": true,
+    "poster": "a-mobile.svg"
+  },
+  {
+    "file": "a-lamina.html",
+    "width": 768,
+    "overflow": false,
+    "images": true,
+    "artTextOverlap": false,
+    "ctaVisible": true,
+    "poster": "a.svg"
+  },
+  {
+    "file": "a-lamina.html",
+    "width": 1024,
+    "overflow": false,
+    "images": true,
+    "artTextOverlap": false,
+    "ctaVisible": true,
+    "poster": "a.svg"
+  },
+  {
+    "file": "a-lamina.html",
+    "width": 1440,
+    "overflow": false,
+    "images": true,
+    "artTextOverlap": false,
+    "ctaVisible": true,
+    "poster": "a.svg"
+  },
+  {
+    "file": "b-crossfield.html",
+    "width": 320,
+    "overflow": false,
+    "images": true,
+    "artTextOverlap": false,
+    "ctaVisible": true,
+    "poster": "b-mobile.svg"
+  },
+  {
+    "file": "b-crossfield.html",
+    "width": 390,
+    "overflow": false,
+    "images": true,
+    "artTextOverlap": false,
+    "ctaVisible": true,
+    "poster": "b-mobile.svg"
+  },
+  {
+    "file": "b-crossfield.html",
+    "width": 700,
+    "overflow": false,
+    "images": true,
+    "artTextOverlap": false,
+    "ctaVisible": true,
+    "poster": "b-mobile.svg"
+  },
+  {
+    "file": "b-crossfield.html",
+    "width": 768,
+    "overflow": false,
+    "images": true,
+    "artTextOverlap": false,
+    "ctaVisible": true,
+    "poster": "b.svg"
+  },
+  {
+    "file": "b-crossfield.html",
+    "width": 1024,
+    "overflow": false,
+    "images": true,
+    "artTextOverlap": false,
+    "ctaVisible": true,
+    "poster": "b.svg"
+  },
+  {
+    "file": "b-crossfield.html",
+    "width": 1440,
+    "overflow": false,
+    "images": true,
+    "artTextOverlap": false,
+    "ctaVisible": true,
+    "poster": "b.svg"
+  }
+]

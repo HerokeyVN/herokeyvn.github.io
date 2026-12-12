@@ -1,7 +1,4 @@
 {
-  "extends": "astro/tsconfigs/strict",
-  "compilerOptions": {
-    "noUncheckedIndexedAccess": true,
-    "verbatimModuleSyntax": true
-  }
+  "extends": "./.nuxt/tsconfig.json",
+  "compilerOptions": { "noUncheckedIndexedAccess": true }
 }

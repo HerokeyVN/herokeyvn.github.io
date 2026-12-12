@@ -1,0 +1,26 @@
+[
+  {
+    "width": 720,
+    "height": 540,
+    "cell": 3,
+    "values": [
+      0,
+      226
+    ],
+    "wrongPalette": 0,
+    "wrongCells": 0,
+    "wrongThreshold": 0
+  },
+  {
+    "width": 346,
+    "height": 282,
+    "cell": 3,
+    "values": [
+      226,
+      0
+    ],
+    "wrongPalette": 0,
+    "wrongCells": 0,
+    "wrongThreshold": 0
+  }
+]

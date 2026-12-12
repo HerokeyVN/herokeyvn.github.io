@@ -1,0 +1,1246 @@
+@font-face {
+  font-family: Manrope;
+  src: url("assets/manrope-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("assets/manrope-600.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("assets/manrope-800.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 28px;
+}
+body {
+  margin: 0;
+  font:
+    400 15px/1.6 Manrope,
+    Arial,
+    sans-serif;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  font-size: 13px;
+}
+nav a {
+  padding-block: 12px;
+}
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+a:active {
+  transform: translateY(1px);
+}
+.logo {
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1.1;
+}
+.logo span {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-top: 6px;
+  opacity: 0.65;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  line-height: 1.7;
+}
+.review-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 25px 0;
+  font-size: 10px;
+  border-top: 1px solid #bec8bf;
+}
+.light-link,
+.dark-link {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 235px;
+  gap: 25px;
+  border-bottom: 1px solid;
+  padding-block: 13px;
+  font-size: 13px;
+}
+.light-link span,
+.dark-link span {
+  font-size: 21px;
+}
+.proof-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 10px;
+  color: #66746b;
+  padding-top: 18px;
+}
+/* A: one real project world fills the canvas; identity sits within it. */
+.worlds {
+  background: #f2f2e9;
+  color: #27392e;
+}
+.worlds-nav {
+  height: 100px;
+  padding: 0 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f6f5ee;
+}
+.worlds-nav nav > a:last-child {
+  border-bottom: 1px solid #b2bfb2;
+  gap: 30px;
+  display: flex;
+}
+.worlds-hero {
+  height: 720px;
+  position: relative;
+  overflow: hidden;
+  color: #fbfbef;
+}
+.worlds-scene {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+.worlds-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #102d2bce 0%, #14392a4d 45%, #11352600 75%),
+    linear-gradient(0deg, #112c26c9 0%, transparent 70%);
+}
+.worlds-intro {
+  position: absolute;
+  left: 64px;
+  top: 100px;
+}
+.worlds-intro > .eyebrow {
+  color: #d8e7d8;
+  font-size: 11px;
+}
+.worlds-intro h1 {
+  font-size: 88px;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.07em;
+  margin-top: 20px;
+}
+.worlds-intro > p:not(.eyebrow) {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-top: 24px;
+  color: #edf3e9;
+  max-width: 440px;
+}
+.worlds-intro .light-link {
+  margin-top: 24px;
+  color: #f6f8ef;
+  max-width: 250px;
+}
+.worlds-context {
+  position: absolute;
+  right: 64px;
+  bottom: 105px;
+  width: 272px;
+  padding-top: 20px;
+  border-top: 1px solid #f1f6eb80;
+}
+.worlds-context > .eyebrow {
+  font-size: 9px;
+  opacity: 0.75;
+}
+.worlds-context h2 {
+  font-size: 29px;
+  margin-top: 10px;
+  letter-spacing: -0.04em;
+}
+.worlds-context p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 9px;
+  max-width: 180px;
+  color: #e1eadd;
+}
+.worlds-context > a {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 47px;
+  height: 47px;
+  border: 1px solid #d5e3d6;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+.worlds-bottom {
+  position: absolute;
+  bottom: 25px;
+  left: 64px;
+  right: 64px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 9px;
+  color: #d6e3d6;
+}
+.worlds-work {
+  padding: 55px 64px 48px;
+}
+.work-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #bbc8ba;
+  padding-bottom: 20px;
+  font-size: 10px;
+  color: #60705f;
+}
+.worlds-work-intro {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 90px;
+  padding: 36px 0 38px;
+}
+.worlds-work-intro h2 {
+  font-size: 47px;
+  line-height: 1.16;
+  letter-spacing: -0.05em;
+}
+.worlds-work-intro > div > p {
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 500px;
+}
+.worlds-work-intro > div > p + p {
+  font-size: 13px;
+  color: #657462;
+  margin-top: 13px;
+}
+.worlds-work-intro .dark-link {
+  margin-top: 15px;
+}
+.worlds-evidence {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  overflow: hidden;
+  background: #e0e6d6;
+  min-height: 370px;
+}
+.worlds-evidence > img {
+  height: 370px;
+  object-fit: cover;
+  object-position: top;
+}
+.worlds-evidence > aside {
+  padding: 31px 28px;
+  align-self: center;
+}
+.worlds-evidence > aside > .eyebrow {
+  font-size: 8px;
+  color: #64735b;
+}
+.worlds-evidence > aside > p {
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+  margin-top: 10px;
+}
+.verification {
+  margin-top: 24px;
+  display: grid;
+  gap: 7px;
+  font-size: 11px;
+  color: #455d43;
+}
+.verification > b {
+  font-size: 13px;
+  font-weight: 400;
+  color: #7b9171;
+}
+.worlds-evidence small {
+  font-size: 8px;
+  display: block;
+  color: #718267;
+  margin-top: 20px;
+}
+.worlds-experience {
+  margin: 0 64px 30px;
+  padding-block: 24px;
+  border-top: 1px solid #bbc8ba;
+  display: flex;
+  align-items: center;
+  gap: 45px;
+}
+.worlds-experience > .eyebrow {
+  font-size: 9px;
+  color: #657462;
+}
+.worlds-experience > strong {
+  font-size: 22px;
+  letter-spacing: -0.05em;
+}
+.worlds-experience > p {
+  font-size: 12px;
+}
+.worlds-experience > p > span {
+  font-size: 10px;
+  color: #657462;
+}
+.worlds > .review-footer {
+  margin: 0 64px;
+}
+/* B: authored objects replace UI screenshots as the opening focal point. */
+.engine {
+  background: #222a26;
+  color: #eaece1;
+}
+.engine-nav {
+  height: 102px;
+  margin: 0 64px;
+  border-bottom: 1px solid #4b564a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.engine-nav nav {
+  font-size: 12px;
+  color: #d6ddce;
+}
+.engine-hero {
+  position: relative;
+  min-height: 650px;
+  padding: 82px 64px 50px;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  align-items: start;
+  gap: 20px;
+  overflow: hidden;
+}
+.engine-intro {
+  position: relative;
+  z-index: 1;
+}
+.engine-intro > .eyebrow {
+  color: #b5c0ad;
+  font-size: 11px;
+}
+.engine-intro h1 {
+  font-size: 56px;
+  line-height: 1.11;
+  margin-top: 27px;
+  max-width: 550px;
+  letter-spacing: -0.055em;
+}
+.engine-intro > p:not(.eyebrow) {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #b6c2ae;
+  margin-top: 24px;
+}
+.engine-cta {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 14px 18px;
+  background: #e8ebdf;
+  color: #263327;
+  max-width: 240px;
+  font-size: 13px;
+  margin-top: 29px;
+}
+.engine-cta > span {
+  font-size: 20px;
+  line-height: 1.4;
+}
+.engine-fidt {
+  border-top: 1px solid #4b564a;
+  max-width: 330px;
+  padding-top: 21px;
+  margin-top: 38px;
+}
+.engine-fidt > span {
+  font-size: 10px;
+  color: #b9c6b2;
+}
+.engine-fidt > p {
+  font-size: 12px;
+  margin-top: 6px;
+  color: #d0d8c8;
+}
+.engine-object {
+  width: 100%;
+  margin-top: -47px;
+  position: relative;
+  align-self: center;
+}
+.engine-object > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.engine-object > figcaption {
+  font-size: 8px;
+  color: #a4b29b;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: -10px;
+  text-align: right;
+  padding-right: 30px;
+}
+.engine-work {
+  padding: 45px 64px 40px;
+  background: #e9ece0;
+  color: #26372a;
+}
+.engine-work-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: end;
+  padding-bottom: 32px;
+}
+.engine-work-heading .eyebrow {
+  font-size: 9px;
+  color: #65755f;
+}
+.engine-work-heading h2 {
+  font-size: 51px;
+  letter-spacing: -0.055em;
+  margin-top: 15px;
+}
+.engine-work-heading h2 > span {
+  font-size: 32px;
+  margin-left: 30px;
+  font-weight: 400;
+}
+.engine-work-heading > p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #5e7358;
+  padding-bottom: 3px;
+}
+.engine-product {
+  position: relative;
+  overflow: hidden;
+}
+.engine-product > img {
+  height: 410px;
+  object-fit: cover;
+  object-position: top;
+}
+.engine-product-caption {
+  display: flex;
+  justify-content: space-between;
+  background: #d5ddcd;
+  padding: 15px 20px;
+  font-size: 10px;
+}
+.engine-product-caption > a {
+  font-weight: 600;
+}
+.engine-case {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 45px;
+  padding-top: 30px;
+}
+.engine-case > p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.engine-case > p > span {
+  font-size: 10px;
+  color: #6a7c62;
+}
+.engine-case h3 {
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+.engine-case div > p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #61765b;
+  margin-top: 9px;
+}
+.engine > .review-footer {
+  margin: 0 64px;
+  border-color: #4b564a;
+  color: #b9c5b0;
+}
+/* C: a persistent profile and a single large graphic work canvas. */
+.practice {
+  background: #f8f6f0;
+  color: #30342d;
+}
+.practice-profile {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  padding: 45px 36px 28px;
+  border-right: 1px solid #d5d6cb;
+  background: #f8f6f0;
+}
+.practice-profile > .logo {
+  font-size: 33px;
+}
+.practice-intro {
+  margin-top: 75px;
+}
+.practice-intro > .eyebrow {
+  font-size: 8px;
+  color: #777b70;
+}
+.practice-intro h1 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin-top: 17px;
+  letter-spacing: -0.045em;
+}
+.practice-intro > p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #747a6d;
+  margin-top: 20px;
+}
+.practice-profile > nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  font-size: 12px;
+  margin-top: 40px;
+}
+.practice-profile > nav > a {
+  padding: 12px 0;
+  border-top: 1px solid #d7d8cb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.practice-profile > nav > a.selected {
+  color: #b84c2d;
+}
+.practice-profile > nav > a:last-child {
+  border-bottom: 1px solid #d7d8cb;
+}
+.practice-fidt {
+  margin-top: auto;
+  padding-top: 34px;
+}
+.practice-fidt > span {
+  font-size: 10px;
+  color: #777b70;
+}
+.practice-fidt > p {
+  font-size: 10px;
+  line-height: 1.8;
+  margin-top: 8px;
+  color: #6e7666;
+}
+.practice-github {
+  font-size: 11px;
+  margin-top: 30px;
+}
+.practice-canvas {
+  margin-left: 300px;
+  padding: 25px 25px 0;
+  min-width: 0;
+}
+.practice-cover {
+  height: 795px;
+  position: relative;
+  overflow: hidden;
+  background: #c86d47;
+  color: #fff5e5;
+  padding: 30px 35px;
+}
+.practice-cover-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 9px;
+  color: #fff1dd;
+}
+.practice-cover h2 {
+  position: relative;
+  z-index: 1;
+  font-size: 103px;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+  margin-top: 44px;
+}
+.practice-note {
+  position: absolute;
+  width: 255px;
+  height: 370px;
+  top: 95px;
+  right: 50px;
+  color: #f7d7ad;
+  transform: rotate(15deg);
+  opacity: 0.85;
+}
+.practice-sheet {
+  position: absolute;
+  left: 35px;
+  right: 35px;
+  top: 375px;
+  height: 310px;
+  overflow: hidden;
+  transform: rotate(-3deg);
+  box-shadow: 10px 25px 35px #65361635;
+  z-index: 1;
+}
+.practice-sheet > img {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.practice-cover-bottom {
+  position: absolute;
+  bottom: 30px;
+  left: 35px;
+  right: 35px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.practice-cover-bottom > a {
+  width: 52px;
+  height: 52px;
+  background: #ffeed5;
+  color: #9e472d;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+}
+.practice-case {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding: 48px 28px 44px;
+}
+.practice-case .eyebrow {
+  font-size: 9px;
+  color: #7b806f;
+}
+.practice-case h3 {
+  font-size: 39px;
+  line-height: 1.13;
+  margin-top: 23px;
+  letter-spacing: -0.045em;
+}
+.practice-case > div > p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #626d5c;
+}
+.practice-case h4 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 22px;
+  margin-bottom: 7px;
+}
+.practice-meta {
+  display: grid;
+  gap: 7px;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid #d4d7c7;
+  font-size: 9px;
+  color: #757d6b;
+}
+.practice-case .dark-link {
+  font-size: 12px;
+  min-width: 215px;
+  margin-top: 17px;
+}
+.practice-canvas > .review-footer {
+  margin: 0 28px;
+  color: #737e69;
+}
+@media (max-width: 1050px) and (min-width: 761px) {
+  .worlds-intro h1 {
+    font-size: 70px;
+  }
+  .worlds-context {
+    right: 40px;
+    width: 230px;
+  }
+  .worlds-work-intro {
+    gap: 45px;
+  }
+  .worlds-work-intro h2 {
+    font-size: 37px;
+  }
+  .worlds-evidence {
+    grid-template-columns: 2.5fr 1fr;
+  }
+  .worlds-evidence > aside {
+    padding: 20px;
+  }
+  .engine-intro h1 {
+    font-size: 43px;
+  }
+  .engine-hero {
+    padding-top: 60px;
+    min-height: 600px;
+  }
+  .engine-object {
+    margin-top: 0;
+  }
+  .practice-profile {
+    width: 245px;
+    padding-inline: 28px;
+  }
+  .practice-canvas {
+    margin-left: 245px;
+  }
+  .practice-cover h2 {
+    font-size: 80px;
+  }
+  .practice-note {
+    width: 210px;
+    right: 25px;
+    top: 170px;
+  }
+  .practice-case {
+    gap: 30px;
+  }
+  .practice-case h3 {
+    font-size: 32px;
+  }
+}
+@media (max-width: 760px) {
+  nav {
+    font-size: 11px;
+    gap: 23px;
+  }
+  .logo {
+    font-size: 26px;
+  }
+  .logo span {
+    font-size: 9px;
+  }
+  .review-footer {
+    padding-block: 22px;
+    font-size: 8px;
+  }
+  .worlds-nav {
+    height: 80px;
+    padding: 0 23px;
+  }
+  .worlds-nav nav {
+    gap: 20px;
+  }
+  .worlds-nav nav > a:last-child {
+    border: 0;
+    padding: 0;
+    gap: 8px;
+  }
+  .worlds-hero {
+    height: 735px;
+  }
+  .worlds-scene {
+    object-position: 58% center;
+  }
+  .worlds-shade {
+    background:
+      linear-gradient(90deg, #102c2bac 0%, #14392a28 80%),
+      linear-gradient(0deg, #0e3227e0 0%, #12302a00 80%);
+  }
+  .worlds-intro {
+    top: 64px;
+    left: 25px;
+    right: 25px;
+  }
+  .worlds-intro > .eyebrow {
+    font-size: 9px;
+  }
+  .worlds-intro h1 {
+    font-size: 55px;
+    line-height: 1.06;
+    margin-top: 18px;
+  }
+  .worlds-intro > p:not(.eyebrow) {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-top: 20px;
+    max-width: 310px;
+  }
+  .worlds-intro > p br {
+    display: none;
+  }
+  .worlds-intro .light-link {
+    min-width: 205px;
+    font-size: 12px;
+    margin-top: 18px;
+  }
+  .worlds-context {
+    left: 25px;
+    right: 25px;
+    bottom: 69px;
+    width: auto;
+    padding-top: 16px;
+  }
+  .worlds-context > .eyebrow {
+    font-size: 8px;
+  }
+  .worlds-context h2 {
+    font-size: 25px;
+    margin-top: 7px;
+  }
+  .worlds-context p {
+    font-size: 12px;
+    max-width: 200px;
+    margin-top: 7px;
+  }
+  .worlds-context > a {
+    width: 43px;
+    height: 43px;
+    bottom: 6px;
+  }
+  .worlds-bottom {
+    left: 25px;
+    right: 25px;
+    bottom: 20px;
+    font-size: 7px;
+    gap: 15px;
+  }
+  .worlds-bottom > span:last-child {
+    text-align: right;
+    max-width: 125px;
+  }
+  .worlds-work {
+    padding: 30px 23px;
+  }
+  .work-topline {
+    padding-bottom: 17px;
+    font-size: 8px;
+    gap: 30px;
+  }
+  .work-topline > .eyebrow {
+    font-size: 8px;
+  }
+  .work-topline > span:last-child {
+    max-width: 140px;
+    text-align: right;
+  }
+  .worlds-work-intro {
+    display: block;
+    padding: 25px 0 28px;
+  }
+  .worlds-work-intro h2 {
+    font-size: 32px;
+    line-height: 1.18;
+  }
+  .worlds-work-intro > div {
+    margin-top: 24px;
+  }
+  .worlds-work-intro > div > p {
+    font-size: 14px;
+  }
+  .worlds-work-intro > div > p + p {
+    font-size: 12px;
+    margin-top: 10px;
+  }
+  .worlds-work-intro .dark-link {
+    font-size: 12px;
+    min-width: 220px;
+    margin-top: 12px;
+  }
+  .worlds-evidence {
+    grid-template-columns: 1fr;
+  }
+  .worlds-evidence > img {
+    height: 260px;
+    width: 160%;
+    max-width: none;
+    object-fit: cover;
+    object-position: top left;
+  }
+  .worlds-evidence > aside {
+    padding: 22px 24px;
+  }
+  .worlds-evidence > aside > p {
+    font-size: 20px;
+    margin-top: 6px;
+  }
+  .verification {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+    font-size: 8px;
+    margin-top: 17px;
+  }
+  .verification > b {
+    transform: rotate(-90deg);
+    font-size: 10px;
+  }
+  .worlds-evidence small {
+    font-size: 7px;
+    margin-top: 13px;
+  }
+  .proof-line {
+    font-size: 8px;
+    line-height: 1.7;
+    gap: 20px;
+  }
+  .proof-line > span {
+    max-width: 48%;
+  }
+  .worlds-experience {
+    margin: 0 23px 15px;
+    gap: 18px;
+    padding-block: 20px;
+    flex-wrap: wrap;
+  }
+  .worlds-experience > .eyebrow {
+    font-size: 8px;
+    flex-basis: 100%;
+  }
+  .worlds-experience > strong {
+    font-size: 21px;
+  }
+  .worlds-experience > p {
+    font-size: 11px;
+  }
+  .worlds-experience > p > span {
+    font-size: 9px;
+  }
+  .worlds > .review-footer {
+    margin: 0 23px;
+  }
+  .engine-nav {
+    height: 80px;
+    margin: 0 23px;
+  }
+  .engine-nav nav {
+    gap: 20px;
+    font-size: 11px;
+  }
+  .engine-nav nav > a:nth-child(2) {
+    display: none;
+  }
+  .engine-hero {
+    display: flex;
+    flex-direction: column;
+    padding: 38px 23px 25px;
+    min-height: 0;
+    gap: 0;
+    overflow: hidden;
+  }
+  .engine-intro {
+    width: 100%;
+  }
+  .engine-intro > .eyebrow {
+    font-size: 10px;
+  }
+  .engine-intro h1 {
+    font-size: 39px;
+    line-height: 1.15;
+    margin-top: 20px;
+  }
+  .engine-intro > p:not(.eyebrow) {
+    font-size: 14px;
+    margin-top: 20px;
+    line-height: 1.7;
+  }
+  .engine-cta {
+    max-width: 220px;
+    font-size: 12px;
+    margin-top: 24px;
+    padding: 12px 16px;
+  }
+  .engine-fidt {
+    margin-top: 26px;
+    padding-top: 17px;
+    max-width: none;
+  }
+  .engine-fidt > span {
+    font-size: 9px;
+  }
+  .engine-fidt > p {
+    font-size: 11px;
+    margin-top: 5px;
+  }
+  .engine-object {
+    margin: -5px -12px 0;
+    width: calc(100% + 24px);
+  }
+  .engine-object > svg {
+    height: 275px;
+    object-fit: contain;
+  }
+  .engine-object > figcaption {
+    font-size: 6px;
+    margin-top: -8px;
+    padding-right: 14px;
+  }
+  .engine-work {
+    padding: 30px 23px;
+  }
+  .engine-work-heading {
+    display: block;
+    padding-bottom: 25px;
+  }
+  .engine-work-heading .eyebrow {
+    font-size: 8px;
+  }
+  .engine-work-heading h2 {
+    font-size: 33px;
+    margin-top: 13px;
+  }
+  .engine-work-heading h2 > span {
+    font-size: 24px;
+    margin-left: 17px;
+  }
+  .engine-work-heading > p {
+    font-size: 12px;
+    margin-top: 15px;
+    line-height: 1.7;
+  }
+  .engine-product > img {
+    height: 270px;
+    width: 160%;
+    max-width: none;
+    object-fit: cover;
+    object-position: top left;
+  }
+  .engine-product-caption {
+    font-size: 9px;
+    padding: 12px;
+  }
+  .engine-case {
+    display: block;
+    padding-top: 23px;
+  }
+  .engine-case > p {
+    font-size: 11px;
+  }
+  .engine-case > p > span {
+    font-size: 9px;
+  }
+  .engine-case > div {
+    margin: 23px 0;
+  }
+  .engine-case h3 {
+    font-size: 20px;
+  }
+  .engine-case div > p {
+    font-size: 12px;
+  }
+  .engine > .review-footer {
+    margin: 0 23px;
+  }
+  .practice-profile {
+    position: relative;
+    width: auto;
+    border-right: 0;
+    display: block;
+    padding: 26px 23px 0;
+  }
+  .practice-profile > .logo {
+    font-size: 28px;
+  }
+  .practice-intro {
+    margin-top: 32px;
+  }
+  .practice-intro > .eyebrow {
+    font-size: 8px;
+  }
+  .practice-intro h1 {
+    font-size: 36px;
+    margin-top: 15px;
+    line-height: 1.12;
+  }
+  .practice-intro > p:not(.eyebrow) {
+    font-size: 14px;
+    line-height: 1.65;
+    margin-top: 17px;
+    max-width: 300px;
+  }
+  .practice-intro > p:not(.eyebrow) br {
+    display: none;
+  }
+  .practice-profile > nav {
+    flex-direction: row;
+    gap: 25px;
+    font-size: 10px;
+    margin-top: 23px;
+    border-block: 1px solid #d7d8cb;
+    justify-content: space-between;
+  }
+  .practice-profile > nav > a {
+    border: 0 !important;
+    gap: 10px;
+    padding-block: 14px;
+  }
+  .practice-fidt {
+    display: none;
+  }
+  .practice-github {
+    display: none;
+  }
+  .practice-canvas {
+    margin: 0;
+    padding: 22px 12px 0;
+  }
+  .practice-cover {
+    height: 595px;
+    padding: 22px 20px;
+  }
+  .practice-cover-meta {
+    font-size: 7px;
+    gap: 15px;
+  }
+  .practice-cover-meta > span:last-child {
+    max-width: 100px;
+    text-align: right;
+  }
+  .practice-cover h2 {
+    font-size: 61px;
+    line-height: 1.02;
+    margin-top: 29px;
+  }
+  .practice-note {
+    width: 130px;
+    height: 205px;
+    right: 15px;
+    top: 150px;
+  }
+  .practice-sheet {
+    left: 20px;
+    right: 20px;
+    top: 280px;
+    height: 210px;
+    transform: rotate(-3deg);
+  }
+  .practice-sheet > img {
+    width: 165%;
+    max-width: none;
+    object-fit: cover;
+    object-position: left top;
+  }
+  .practice-cover-bottom {
+    left: 20px;
+    right: 20px;
+    bottom: 23px;
+    font-size: 11px;
+  }
+  .practice-cover-bottom > a {
+    width: 42px;
+    height: 42px;
+    font-size: 23px;
+  }
+  .practice-case {
+    display: block;
+    padding: 30px 13px;
+  }
+  .practice-case .eyebrow {
+    font-size: 8px;
+  }
+  .practice-case h3 {
+    font-size: 31px;
+    line-height: 1.16;
+    margin-top: 15px;
+  }
+  .practice-case > div + div {
+    margin-top: 26px;
+  }
+  .practice-case > div > p {
+    font-size: 13px;
+  }
+  .practice-case h4 {
+    font-size: 12px;
+    margin-top: 19px;
+  }
+  .practice-meta {
+    font-size: 8px;
+    margin-top: 19px;
+    gap: 7px;
+  }
+  .practice-case .dark-link {
+    font-size: 12px;
+    margin-top: 16px;
+    min-width: 230px;
+  }
+  .practice-canvas > .review-footer {
+    margin: 0 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+.practice-experience{margin:0 28px 25px;padding-top:20px;border-top:1px solid #d4d7c7;display:flex;align-items:center;gap:35px;font-size:11px;color:#68765f}.practice-experience strong{font-size:20px;font-weight:600;color:#303f2c}.practice-experience p{font-size:10px;line-height:1.8}
+@media(max-width:760px){.practice-experience{margin-inline:13px;gap:25px;font-size:10px}}
+@media (max-width: 760px) {
+  .worlds-intro > p br,
+  .practice-intro > p br {
+    display: initial;
+  }
+}
