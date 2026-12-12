@@ -542,3 +542,13 @@ a.quiet-link:is(:hover,:focus-visible),.repo-list a:is(:hover,:focus-visible),.i
 [data-motion-mode=film] .contact-chapter h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [data-motion-mode=film] .contact-chapter .chapter-copy{align-self:end;padding-bottom:30px}
 @media(max-width:700px){[data-motion-mode=film] .contact-chapter .chapter-copy{align-self:auto}}
+
+/* Mobile contact: label on top, particle text centered, info below. */
+@media(max-width:700px){
+ [data-motion-mode=film][data-chapter="8"] .particle-stage{top:calc(var(--header) + 20dvh);height:38dvh}
+ [data-motion-mode=film][data-chapter="7"]:is([data-film-phase="outgoing"],[data-film-phase="bridge"]) .particle-stage{top:calc(var(--header) + 20dvh);height:38dvh}
+ [data-motion-mode=film][data-chapter="8"] .chapter-copy{margin-top:60dvh}
+ .contact-chapter .chapter-frame{position:relative}
+ .contact-chapter .chapter-copy{position:static}
+ .contact-chapter .eyebrow{position:absolute;top:12px;left:0}
+}
