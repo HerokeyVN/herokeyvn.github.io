@@ -22,7 +22,6 @@ export function createPreloader(opts: {
     let loaded = 0;
     const total = 3;
     let display = 0;
-    const started = performance.now();
     let finished = false;
     const mark = () => { loaded = Math.min(total, loaded + 1); };
     document.fonts.ready.then(mark).catch(mark);
@@ -47,7 +46,7 @@ export function createPreloader(opts: {
     };
     const tick = () => {
       if (finished || isDisposed()) return;
-      const target = Math.round(Math.min(loaded / total, (performance.now() - started) / 3200) * 100);
+      const target = Math.round((loaded / total) * 100);
       display += (target - display) * 0.16;
       const rounded = Math.round(display);
       if (pctEl) pctEl.textContent = String(rounded).padStart(2, '0');
@@ -56,8 +55,8 @@ export function createPreloader(opts: {
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-    setTimeout(() => { loaded = total; }, 2600);
-    setTimeout(reveal, 3800);
+    setTimeout(() => { loaded = total; }, 1100);
+    setTimeout(reveal, 1700);
     el.addEventListener('click', reveal, { signal });
     window.addEventListener('keydown', e => { if (e.key === 'Escape') reveal(); }, { signal });
     window.addEventListener('wheel', reveal, { passive: true, once: true, signal });
