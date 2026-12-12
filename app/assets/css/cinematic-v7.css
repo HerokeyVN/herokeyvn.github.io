@@ -532,13 +532,13 @@ a.quiet-link:is(:hover,:focus-visible),.repo-list a:is(:hover,:focus-visible),.i
 @keyframes timeline-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 
 /* Outlined frame around Backend Developer, edges draw in sequence. */
-.hero-type-frame{position:absolute;left:-16px;top:72px;width:min(1180px,94%);height:calc(clamp(92px,12.3vw,190px)*1.76 + 44px);pointer-events:none;z-index:2}
-[data-motion-mode=film] .hero-type-frame{top:14px}
+.hero-type-frame{position:absolute;left:-16px;top:72px;width:min(1470px,100%);height:calc(clamp(92px,12.3vw,190px)*1.76 + 68px);pointer-events:none;z-index:2}
+[data-motion-mode=film] .hero-type-frame{top:-8px}
 .hero-type-frame i{position:absolute;background:rgba(255,255,255,.5)}
-.hero-type-frame .f-t{left:0;right:0;top:0;height:1px;transform-origin:left;animation:frame-x .55s var(--ease-editorial) .85s both}
-.hero-type-frame .f-r{right:0;top:0;bottom:0;width:1px;transform-origin:top;animation:frame-y .55s var(--ease-editorial) 1.3s both}
-.hero-type-frame .f-b{left:0;right:0;bottom:0;height:1px;transform-origin:right;animation:frame-x .55s var(--ease-editorial) 1.75s both}
-.hero-type-frame .f-l{left:0;top:0;bottom:0;width:1px;transform-origin:bottom;animation:frame-y .55s var(--ease-editorial) 2.2s both}
+.hero-type-frame .f-t{left:0;right:0;top:0;height:1px;transform-origin:left;animation:frame-x .55s var(--ease-editorial) .7s both}
+.hero-type-frame .f-r{right:0;top:0;bottom:0;width:1px;transform-origin:top;animation:frame-y .55s var(--ease-editorial) 1.05s both}
+.hero-type-frame .f-b{left:0;right:0;bottom:0;height:1px;transform-origin:right;animation:frame-x .55s var(--ease-editorial) 1.4s both}
+.hero-type-frame .f-l{left:0;top:0;bottom:0;width:1px;transform-origin:bottom;animation:frame-y .55s var(--ease-editorial) 1.75s both}
 @keyframes frame-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes frame-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media(max-width:700px){.hero-type-frame{left:-8px;width:calc(100% + 8px);height:calc(50px*2.12 + 34px)}[data-motion-mode=film] .hero-type-frame{top:42px}}
