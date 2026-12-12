@@ -2,12 +2,12 @@ import * as THREE from 'three';
 import {createSourceEngine} from '../v7/source-engine.js';
 import {IDS} from '~/data/chapters';
 export {IDS};
-const WIDTH=1920,HEIGHT=1080,PITCH=9;
+const WIDTH=1920,HEIGHT=1080,PITCH=10.5;
 // A persistent slot for every possible canonical raster cell. Sparse surfaces
 // repeat positions, never fade in replacement images or respawn random particles.
 const COUNT=Math.ceil(WIDTH/PITCH)*Math.ceil(HEIGHT/PITCH);
 const vertex=`attribute vec3 destination;attribute float tone;attribute float destinationTone;
-uniform float progress;uniform float pitch;uniform vec2 resolution;uniform float pairIndex;varying float signal;varying vec2 glyphCenter;
+uniform float progress;uniform float pitch;uniform vec2 resolution;uniform float pairIndex;uniform vec2 pointer;varying float signal;varying vec2 glyphCenter;
 float hash21(vec4 v){return fract(sin(dot(v,vec4(12.9898,78.233,37.719,19.137)))*43758.5453);}
 void main(){
  float p=progress;
@@ -59,6 +59,10 @@ void main(){
   float ang=atan(ay,ax+0.0001)-arc*1.25;
   q.xy=mix(q.xy,vec2(cos(ang),sin(ang))*r,arc*0.42);
  }
+ vec2 pd=q.xy-pointer;pd.x*=1.7778;
+ float pdist=length(pd);
+ float repel=smoothstep(0.42,0.0,pdist);
+ q.xy+=normalize(pd+vec2(0.0001))*repel*repel*0.14;
  signal=clamp(mix(tone,destinationTone,e)+0.18*arc,0.0,1.0);
  gl_Position=vec4(q,1.);
  glyphCenter=(q.xy+1.)*.5*resolution;
@@ -129,11 +133,11 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
  renderer.setPixelRatio(1);renderer.setSize(WIDTH,HEIGHT);renderer.setClearColor(0x000000);
  const ctx=canvas.getContext('2d',{alpha:false})!;canvas.width=WIDTH;canvas.height=HEIGHT;
  const scene=new THREE.Scene(),camera=new THREE.Camera(),geometry=new THREE.BufferGeometry();
- const material=new THREE.ShaderMaterial({vertexShader:vertex,fragmentShader:fragment,uniforms:{progress:{value:0},pitch:{value:PITCH},resolution:{value:new THREE.Vector2(WIDTH,HEIGHT)},pairIndex:{value:0}},depthTest:false,depthWrite:false});
+ const material=new THREE.ShaderMaterial({vertexShader:vertex,fragmentShader:fragment,uniforms:{progress:{value:0},pitch:{value:PITCH},resolution:{value:new THREE.Vector2(WIDTH,HEIGHT)},pairIndex:{value:0},pointer:{value:new THREE.Vector2(-10,-10)}},depthTest:false,depthWrite:false});
  const points=new THREE.Points(geometry,material);points.frustumCulled=false;scene.add(points);
  type Surface={pos:THREE.BufferAttribute;tone:THREE.BufferAttribute;visible:number};
  const cache=new Map<string,Surface>();
- let pair=0,next=1,p=0,phase=0,destPhase=0,replayPhase=.60,disposed=false,mode='scene',a:Surface|undefined,b:Surface|undefined,replaySurface:Surface|undefined,warmTimer:ReturnType<typeof setTimeout>|undefined;
+ let pair=0,next=1,p=0,phase=0,destPhase=0,replayPhase=.60,disposed=false,mode='scene',a:Surface|undefined,b:Surface|undefined,replaySurface:Surface|undefined,warmTimer:ReturnType<typeof setTimeout>|undefined,lastRender:(()=>void)|undefined,pointerRaf=0;
  const endPhase=(i:number)=>i===8?.60:((i===5?4.5:5)-1.18)/(i===5?4.5:5);
  const startPhase=(i:number)=>i===8?.48:0;
  const phaseAt=(i:number,local:number)=>i===8?.48+Math.min(.12,Math.max(0,local)*.24):startPhase(i)+(Math.min(local,.56)/.56)*(endPhase(i)-startPhase(i));
@@ -190,12 +194,12 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
  }
  warmTimer=setTimeout(scheduleWarm,400);
  function renderScene(index:number,norm:number){
-  if(disposed)return;pair=index;next=(index+1)%9;p=0;phase=norm;mode='scene';
+  if(disposed)return;pair=index;next=(index+1)%9;p=0;phase=norm;mode='scene';lastRender=()=>renderScene(index,norm);
   const frame=source.render(index,norm);if(frame)ctx.drawImage(frame,0,0);
   canvas.dataset.scene=IDS[index];canvas.dataset.phase=norm.toFixed(5);canvas.dataset.progress='0';
  }
  function renderAt(index:number,progress:number,to=(index+1)%9,fromPhase=endPhase(index),toPhase=startPhase(to),fromSurface?:Surface){
-  if(disposed)return;pair=Math.max(0,Math.min(8,index));next=to;p=Math.max(0,Math.min(1,progress));mode='morph';
+  if(disposed)return;pair=Math.max(0,Math.min(8,index));next=to;p=Math.max(0,Math.min(1,progress));mode='morph';lastRender=()=>renderAt(index,progress,to,fromPhase,toPhase,fromSurface);
   phase=fromPhase;destPhase=toPhase;a=fromSurface??surface(pair,fromPhase);b=surface(next,toPhase);
   geometry.setAttribute('position',a.pos);geometry.setAttribute('destination',b.pos);geometry.setAttribute('tone',a.tone);geometry.setAttribute('destinationTone',b.tone);
   material.uniforms.progress!.value=p;material.uniforms.pairIndex!.value=pair;renderer.render(scene,camera);ctx.drawImage(renderer.domElement,0,0);
@@ -232,7 +236,12 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
    }
    replaySurface={pos:new THREE.BufferAttribute(pos,3),tone:new THREE.BufferAttribute(tone,1),visible:COUNT};
   }
- },replay(progress:number,from=8,to=0,toLocal=0){renderAt(from,progress,to,replayPhase,phaseAt(to,toLocal),replaySurface);},pointer(_x:number,_y:number){},
+ },replay(progress:number,from=8,to=0,toLocal=0){renderAt(from,progress,to,replayPhase,phaseAt(to,toLocal),replaySurface);},pointer(x:number,y:number){
+  // x/y are normalized viewport coords; -10 parks the cursor offscreen.
+  material.uniforms.pointer!.value.set(x*2-1,1-y*2);
+  source.pointer(x,1-y);
+  if(!pointerRaf)pointerRaf=requestAnimationFrame(()=>{pointerRaf=0;if(!disposed)lastRender?.();});
+ },
  audit(){return{...source.audit(),mode,count:COUNT,ids:'index:0..'+(COUNT-1),pair,next,progress:p,phase,destinationPhase:destPhase,grid:'ASCII',pitch:PITCH,rim:2.5,opacity:1,
  visible:[a?.visible,b?.visible],samples:a&&b?[0,Math.floor(COUNT/2),COUNT-1].map(i=>({id:i,xyz:sampleDisplacedXYZ(a!.pos.array[i*3]!,a!.pos.array[i*3+1]!,a!.pos.array[i*3+2]!,b!.pos.array[i*3]!,b!.pos.array[i*3+1]!,b!.pos.array[i*3+2]!,p,pair)})):[],renderer:renderer.info.render};},lose(){source.lose();}};
 }

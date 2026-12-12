@@ -21,7 +21,7 @@ export function createSourceEngine(onLost) {
       mode: 'master',        // 'master' or individual scene id
       isPlaying: true,
       elapsed: 0,
-      dotPitch: 9,
+      dotPitch: 10.5,
       gridMode: 2,           // 0 = MICRO-DOT, 1 = HALFTONE, 2 = ASCII
       rimBoost: 2.5,
       aspectMode: 'desktop', // 'desktop' (1920x1080) or 'mobile' (1080x1920)
@@ -85,7 +85,8 @@ export function createSourceEngine(onLost) {
         uResolution: { value: new THREE.Vector2(1920, 1080) },
         uPitch:      { value: state.dotPitch },
         uGridMode:   { value: state.gridMode },
-        uRimBoost:   { value: state.rimBoost }
+        uRimBoost:   { value: state.rimBoost },
+        uPointer:    { value: new THREE.Vector2(-10, -10) }
       },
       vertexShader: `
         void main() {
@@ -99,8 +100,13 @@ export function createSourceEngine(onLost) {
         uniform float uPitch;
         uniform int uGridMode;
         uniform float uRimBoost;
+        uniform vec2 uPointer;
 
         float getLum(vec2 uv) {
+           vec2 pd = uv - uPointer;
+           pd.x *= 1.7778;
+           float repel = smoothstep(0.42, 0.0, length(pd));
+           uv -= normalize(pd + vec2(0.0001)) * repel * repel * 0.07;
            vec3 c = texture2D(tDiffuse, clamp(uv, 0.0, 1.0)).rgb;
           return dot(c, vec3(0.299, 0.587, 0.114));
         }
@@ -1407,7 +1413,7 @@ export function createSourceEngine(onLost) {
       const texel=(x,y)=>{x=Math.max(0,Math.min(1919,x));y=Math.max(0,Math.min(1079,y));const k=(y*1920+x)*4;return (pixels[k]*.299+pixels[k+1]*.587+pixels[k+2]*.114)/255;};
       // Match the source render target's bilinear sampler, including half texels.
       const lum=(x,y)=>{const x0=Math.floor(x),y0=Math.floor(y),fx=x-x0,fy=y-y0;return (texel(x0,y0)*(1-fx)+texel(x0+1,y0)*fx)*(1-fy)+(texel(x0,y0+1)*(1-fx)+texel(x0+1,y0+1)*fx)*fy;};
-      const points=[];const pitch=6.5,delta=pitch*.65;
+      const points=[];const pitch=10.5,delta=pitch*.65;
       for(let y=pitch/2;y<1080;y+=pitch)for(let x=pitch/2;x<1920;x+=pitch){
         const l=lum(x-.5,y-.5),gx=lum(x+delta-.5,y-.5)-lum(x-delta-.5,y-.5),gy=lum(x-.5,y+delta-.5)-lum(x-.5,y-delta-.5);
         const edge=Math.hypot(gx,gy)*(2.5*.85);
@@ -1424,7 +1430,7 @@ export function createSourceEngine(onLost) {
       for(const scene of [scene3D,quadScene])scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>materials.add(m));if(o.isInstancedMesh)o.dispose();});
       geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());renderTarget.dispose();renderer.dispose();renderer.forceContextLoss();
     }
-    return {render,sample,dispose,lose:()=>renderer.forceContextLoss(),
+    return {render,sample,dispose,pointer:(x,y)=>dotMatrixMaterial.uniforms.uPointer.value.set(x,y),lose:()=>renderer.forceContextLoss(),
       audit:()=>({sceneId:SCENES[sceneIndex].id,phase,engine:'live-v7-evaluators',shieldVisible:outroShieldGroup.visible,
         matrices:Array.from(instancedMesh.instanceMatrix.array.slice(0,48)),calls:renderer.info.render.calls})};
 }

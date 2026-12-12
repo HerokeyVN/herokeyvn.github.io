@@ -41,6 +41,13 @@ export function mountChapterClock(
 ) {
   gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
   mountRollHover();
+  // Cursor repulsion: ASCII characters dodge the pointer.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    addEventListener('pointermove', e => {
+      stage?.pointer(e.clientX / innerWidth, e.clientY / innerHeight);
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => stage?.pointer(-10, -10));
+  }
   // Career progression opens on hover (pointer devices); click still
   // toggles it for touch and keyboard users.
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
