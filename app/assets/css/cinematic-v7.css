@@ -15,7 +15,7 @@ a:not(.inspector-link):not(.nav-roll):is(:hover,:focus-visible){text-decoration:
 .brand{font:24px Display;letter-spacing:-.04em}
 .brand small{font:10px Mono;margin-left:15px;color:var(--muted);letter-spacing:0}
 nav{gap:30px;font-size:12px}
-.roll-clip{display:inline-block;overflow:hidden;height:1.25em;vertical-align:bottom}
+.roll-clip{display:inline-block;overflow:hidden;height:1.25em;vertical-align:middle}
 .roll-text{position:relative;display:inline-block;line-height:1.25em}
 .roll-text::after{content:attr(data-label);position:absolute;left:0;top:100%;width:100%;color:#fff}
 @media(prefers-reduced-motion:no-preference){
@@ -455,7 +455,8 @@ a.quiet-link:is(:hover,:focus-visible),.repo-list a:is(:hover,:focus-visible),.i
  [data-motion-mode=film] .particle-stage{height:34dvh}
  [data-motion-mode=film] .chapter-copy{margin-top:37dvh}
 }
-.roll-clip{padding:.14em .09em;margin:-.14em -.09em}
+.roll-clip{padding:0 .09em;margin:0 -.09em}
+.inspector-link .roll-clip{display:block}
 @media(max-width:700px){
  [data-motion-mode=film] .coupled-hero .hero-identity{top:20px}
  [data-motion-mode=film] .coupled-hero .hero-type{top:58px;font-size:50px}
