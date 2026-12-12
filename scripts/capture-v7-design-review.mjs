@@ -1,8 +1,0 @@
-import{chromium}from'@playwright/test';import{writeFile,mkdir}from'node:fs/promises';
-const root='design-reviews/cinematic-v7';await mkdir(root+'/assets',{recursive:true});
-const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('http://127.0.0.1:4333/v7-study.html');await p.waitForFunction(()=>window.v7Audit);await p.evaluate(()=>window.v7Audit.stop=true);
-const info=await p.evaluate(()=>({gpu:window.v7Audit.rendererInfo(),scenes:window.v7Audit.scenes,initial:window.v7Audit.renderAt(1.25)}));
-for(const scene of info.scenes){const value=await p.evaluate(sc=>{const api=window.v7Audit;api.state.exportFullRes=true;api.aspect('desktop');const status=api.renderAt(sc.duration*sc.posterNorm,sc.id);return {status,png:document.querySelector('#gl-canvas').toDataURL('image/png')};},scene);await writeFile(`${root}/assets/${scene.id}.png`,Buffer.from(value.png.split(',')[1],'base64'));}
-const download=await Promise.all([p.waitForEvent('download'),p.locator('#btn-export-poster').click()]);await download[0].saveAs(root+'/assets/studio-export-test.png');
-await writeFile(root+'/v7-baseline.json',JSON.stringify({...info,errors,pngExport:download[0].suggestedFilename()},null,2));
-await p.goto('http://127.0.0.1:4334/');await p.waitForTimeout(1000);await p.screenshot({path:root+'/renders/repo-before-desktop.png'});await p.setViewportSize({width:390,height:844});await p.screenshot({path:root+'/renders/repo-before-mobile.png'});await b.close();console.log({errors,info});
