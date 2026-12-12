@@ -49,6 +49,7 @@ export function mountChapterClock(
     const stopAuto = () => {
       if (!autoRaf) return;
       cancelAnimationFrame(autoRaf); autoRaf = 0;
+      autoBtn.classList.remove('is-playing');
       removeEventListener('pointermove', onMove);
       removeEventListener('wheel', stopAuto);
       removeEventListener('touchstart', stopAuto);
@@ -80,6 +81,7 @@ export function mountChapterClock(
     autoBtn.addEventListener('click', e => {
       if (autoRaf) { stopAuto(); return; }
       startX = (e as MouseEvent).clientX; startY = (e as MouseEvent).clientY;
+      autoBtn.classList.add('is-playing');
       autoLast = performance.now();
       addEventListener('pointermove', onMove, { passive: true });
       addEventListener('wheel', stopAuto, { passive: true });

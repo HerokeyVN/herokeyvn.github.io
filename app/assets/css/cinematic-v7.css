@@ -562,3 +562,4 @@ a.quiet-link:is(:hover,:focus-visible),.repo-list a:is(:hover,:focus-visible),.i
 .chapter-hud .auto-scroll{font-size:11px;padding:4px 2px;margin-right:18px}
 @media(max-width:700px){.auto-scroll{font-size:12px}.chapter-hud .auto-scroll{font-size:10px;margin-right:10px}}
 .precision-cursor.is-tip span{font-size:13px;opacity:.95;color:#f5f5f5}
+.auto-scroll.is-playing .auto-tri{width:10px;height:12px;border:0;background:linear-gradient(90deg,#f5f5f5 0 3px,transparent 3px 7px,#f5f5f5 7px 10px)}
