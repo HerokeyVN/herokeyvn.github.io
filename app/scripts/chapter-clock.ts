@@ -41,10 +41,18 @@ export function mountChapterClock(
 ) {
   gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
   mountRollHover();
-  // Cursor repulsion: ASCII characters dodge the pointer.
+  // Cursor repulsion on the Contact chapter only: characters fling
+  // away from the pointer in a small circle.
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let repelActive = false;
     addEventListener('pointermove', e => {
-      stage?.pointer(e.clientX / innerWidth, e.clientY / innerHeight);
+      if (currentIndex === 8) {
+        repelActive = true;
+        stage?.pointer(e.clientX / innerWidth, e.clientY / innerHeight);
+      } else if (repelActive) {
+        repelActive = false;
+        stage?.pointer(-10, -10);
+      }
     }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => stage?.pointer(-10, -10));
   }

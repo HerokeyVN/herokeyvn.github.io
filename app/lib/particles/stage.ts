@@ -61,8 +61,8 @@ void main(){
  }
  vec2 pd=q.xy-pointer;pd.x*=1.7778;
  float pdist=length(pd);
- float repel=smoothstep(0.42,0.0,pdist);
- q.xy+=normalize(pd+vec2(0.0001))*repel*repel*0.14;
+ float repel=smoothstep(0.19,0.0,pdist);
+ q.xy+=normalize(pd+vec2(0.0001))*repel*repel*0.12;
  signal=clamp(mix(tone,destinationTone,e)+0.18*arc,0.0,1.0);
  gl_Position=vec4(q,1.);
  glyphCenter=(q.xy+1.)*.5*resolution;

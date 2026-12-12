@@ -105,8 +105,8 @@ export function createSourceEngine(onLost) {
         float getLum(vec2 uv) {
            vec2 pd = uv - uPointer;
            pd.x *= 1.7778;
-           float repel = smoothstep(0.42, 0.0, length(pd));
-           uv -= normalize(pd + vec2(0.0001)) * repel * repel * 0.07;
+           float repel = smoothstep(0.19, 0.0, length(pd));
+           uv -= normalize(pd + vec2(0.0001)) * repel * repel * 0.06;
            vec3 c = texture2D(tDiffuse, clamp(uv, 0.0, 1.0)).rgb;
           return dot(c, vec3(0.299, 0.587, 0.114));
         }
