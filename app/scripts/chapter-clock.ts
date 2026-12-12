@@ -93,7 +93,7 @@ export function mountChapterClock(
         if (img) readTl.fromTo(img, { scale: 1.14 }, { scale: 1, duration: 0.9 }, 0);
       }
       if (i === 0) {
-        const heroType = chapter.querySelectorAll('.hero-type,.hero-type-frame');
+        const heroType = chapter.querySelectorAll('.hero-type');
         const heroParts = chapter.querySelectorAll('.hero-identity, .hero-bottom');
         readTl.fromTo(heroType, { y: 0, scale: 1, opacity: 1 }, { y: -90, scale: 0.94, opacity: 0, duration: 0.55 }, 0.05);
         readTl.fromTo(heroParts, { y: 0, opacity: 1 }, { y: -36, opacity: 0, duration: 0.4 }, 0.05);
