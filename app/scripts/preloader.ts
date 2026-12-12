@@ -55,8 +55,8 @@ export function createPreloader(opts: {
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-    setTimeout(() => { loaded = total; }, 1100);
-    setTimeout(reveal, 1700);
+    setTimeout(() => { loaded = total; }, 1900);
+    setTimeout(reveal, 2600);
     el.addEventListener('click', reveal, { signal });
     window.addEventListener('keydown', e => { if (e.key === 'Escape') reveal(); }, { signal });
     window.addEventListener('wheel', reveal, { passive: true, once: true, signal });
