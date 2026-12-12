@@ -63,7 +63,7 @@ export function mountChapterClock(
   let hudScramble: gsap.core.Tween | undefined;
   let stageReady = false;
   let currentIndex = 0, currentLocal = 0;
-  let idleRaf = 0, idlePhase = 0, lastIdle = 0;
+  let idleRaf = 0, idlePhase = 0, outroPhase = 0, lastIdle = 0;
 
   const chapters = [...root.querySelectorAll<HTMLElement>('[data-chapter]')];
   const workPanel = root.querySelector<HTMLElement>('#work');
@@ -452,11 +452,16 @@ export function mountChapterClock(
   // takes over (local >= 0.14 hands control back to the film clock).
   function idleTick(now: number) {
     idleRaf = requestAnimationFrame(idleTick);
-    if (!stage || !media.matches || document.hidden || replaying || currentIndex !== 0 || currentLocal >= 0.14) { lastIdle = now; return; }
+    if (!stage || !media.matches || document.hidden || replaying) { lastIdle = now; return; }
     const dt = Math.min(50, now - (lastIdle || now));
     lastIdle = now;
-    idlePhase = (idlePhase + dt / 10000) % 1;
-    stage.renderScene(0, idlePhase);
+    if (currentIndex === 0 && currentLocal < 0.14) {
+      idlePhase = (idlePhase + dt / 10000) % 1;
+      stage.renderScene(0, idlePhase);
+    } else if (currentIndex === 8 && currentLocal >= 0.14) {
+      outroPhase = (outroPhase + dt / 7000) % 1;
+      stage.renderOutroLoop(outroPhase);
+    }
   }
 
   async function setup() {

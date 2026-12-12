@@ -537,3 +537,8 @@ a.quiet-link:is(:hover,:focus-visible),.repo-list a:is(:hover,:focus-visible),.i
 .chapter-copy summary::before{content:"";flex:none;border-left:9px solid #bbb;border-top:6px solid transparent;border-bottom:6px solid transparent;transition:transform .35s var(--ease-editorial)}
 .career-details[open] summary::before{transform:rotate(90deg)}
 .chapter-copy summary .roll-clip{display:block}
+
+/* Outro: particle text is the heading; DOM heading stays for a11y/SEO. */
+[data-motion-mode=film] .contact-chapter h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[data-motion-mode=film] .contact-chapter .chapter-copy{align-self:end;padding-bottom:30px}
+@media(max-width:700px){[data-motion-mode=film] .contact-chapter .chapter-copy{align-self:auto}}

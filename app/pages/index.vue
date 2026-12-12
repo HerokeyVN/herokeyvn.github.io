@@ -192,7 +192,6 @@ onBeforeUnmount(() => { cleanup(); clearTimeout(copyTimer); });
           </div>
           <p role="status" class="small copy-status">{{ copied }}</p>
         </div>
-        <div class="chapter-window" aria-hidden="true"><img src="/media/cinematic/posters/09_outro_shield.png" alt="" width="1920" height="1080"></div>
       </div></div>
     </section>
     <button type="button" class="artwork-retry" @click="retryArtwork">Retry artwork</button>

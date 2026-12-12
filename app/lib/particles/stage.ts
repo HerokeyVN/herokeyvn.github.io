@@ -137,7 +137,40 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
  const endPhase=(i:number)=>i===8?.60:((i===5?4.5:5)-1.18)/(i===5?4.5:5);
  const startPhase=(i:number)=>i===8?.48:0;
  const phaseAt=(i:number,local:number)=>i===8?.48+Math.min(.12,Math.max(0,local)*.24):startPhase(i)+(Math.min(local,.56)/.56)*(endPhase(i)-startPhase(i));
+ // Outro model: the words themselves, sampled from rendered type so the
+ // particles form "Let's build something useful." at screen center.
+ let outroText:Surface|undefined;
+ function textSurface():Surface{
+  if(outroText)return outroText;
+  const c=document.createElement('canvas');c.width=WIDTH;c.height=HEIGHT;
+  const g=c.getContext('2d')!;
+  g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+  g.font='500 208px Display, Arial, sans-serif';
+  const lines=["Let's build",'something','useful.'];
+  lines.forEach((line,idx)=>g.fillText(line,WIDTH/2,HEIGHT*0.46+(idx-1)*214));
+  const data=g.getImageData(0,0,WIDTH,HEIGHT).data;
+  const pts:number[]=[];
+  for(let y=0;y<HEIGHT;y+=3)for(let x=0;x<WIDTH;x+=3){
+   const alpha=data[(y*WIDTH+x)*4+3]!;
+   if(alpha>110)pts.push(x,y,alpha);
+  }
+  const visible=pts.length/3,pos=new Float32Array(COUNT*3),tone=new Float32Array(COUNT);
+  // Deterministic shuffle so morph slots spread across every letter.
+  const order=Array.from({length:visible},(_,i)=>i);
+  let seed=1234567;
+  for(let i=visible-1;i>0;i--){seed=(seed*1103515245+12345)%2147483648;const j=seed%(i+1);const t=order[i]!;order[i]=order[j]!;order[j]=t;}
+  for(let n=0;n<COUNT;n++){
+   const src=order[Math.floor(n*visible/COUNT)]!*3;
+   pos[n*3]=(pts[src]!/WIDTH)*2-1;
+   pos[n*3+1]=1-(pts[src+1]!/HEIGHT)*2;
+   pos[n*3+2]=0;
+   tone[n]=0.55+0.45*(pts[src+2]!/255);
+  }
+  outroText={pos:new THREE.BufferAttribute(pos,3),tone:new THREE.BufferAttribute(tone,1),visible};
+  return outroText;
+ }
  function surface(i:number,norm:number){
+  if(i===8)return textSurface();
   const key=`${i}:${norm}`;let result=cache.get(key);if(result)return result;
   const raw=source.sample(i,norm),visible=raw.length/4,pos=new Float32Array(COUNT*3),tone=new Float32Array(COUNT);
   for(let n=0;n<COUNT;n++){const j=Math.floor(n*visible/COUNT)*4;pos.set(raw.subarray(j,j+3),n*3);tone[n]=raw[j+3]!;}
@@ -171,14 +204,21 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
  function renderChapter(index:number,local:number){
   const t=Math.max(0,Math.min(1,local));
   // Restore the authored procedural motion before its outgoing handoff.
-  if(index===8){renderScene(index,phaseAt(index,t));return;}
+  if(index===8){renderAt(8,0,8,.48,.48,textSurface());return;}
   // Film clock: procedural scene motion until local .56, then the particle
   // bridge to the next scene completes exactly at the chapter boundary.
   if(t<.56)renderScene(index,phaseAt(index,t));else renderAt(index,(t-.56)/.44);
  }
  const lost=(e:Event)=>{e.preventDefault();onLost();};renderer.domElement.addEventListener('webglcontextlost',lost);
  function dispose(){if(disposed)return;disposed=true;if(warmTimer)clearTimeout(warmTimer);renderer.domElement.removeEventListener('webglcontextlost',lost);source.dispose();geometry.dispose();material.dispose();renderer.dispose();renderer.forceContextLoss();cache.clear();canvas.removeAttribute('data-pair');}
- return{renderAt,renderScene,renderChapter,dispose,beginReplay(){
+ return{renderAt,renderScene,renderChapter,
+ renderOutroLoop(cycle:number){
+  // Breathing loop: letters swirl apart and reform, exact text at both
+  // ends of the cycle so the loop never snaps.
+  const progress=0.5-0.5*Math.cos(cycle*Math.PI*2);
+  renderAt(8,progress,8,.48,.48,textSurface());
+ },
+ dispose,beginReplay(){
   replayPhase=phase;replaySurface=undefined;
   // Mid-morph click: snapshot the exact displaced particle cloud so the
   // jump morph starts from what is on screen instead of snapping back
