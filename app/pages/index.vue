@@ -61,6 +61,7 @@ onBeforeUnmount(() => { cleanup(); clearTimeout(copyTimer); });
       <div class="chapter-pin">
         <div class="chapter-frame hero-frame">
           <p class="hero-identity eyebrow">HerokeyVN</p>
+          <div class="hero-type-frame" aria-hidden="true"><i class="f-t" /><i class="f-r" /><i class="f-b" /><i class="f-l" /></div>
           <h1 id="hero-name" tabindex="-1" aria-label="HerokeyVN - Backend Developer" class="hero-type type-back"><span>Backend</span><span>Developer.</span></h1>
           <div class="hero-type type-front" aria-hidden="true"><span>Backend</span><span>Developer.</span></div>
           <div class="hero-bottom">
