@@ -59,10 +59,11 @@ void main(){
   float ang=atan(ay,ax+0.0001)-arc*1.25;
   q.xy=mix(q.xy,vec2(cos(ang),sin(ang))*r,arc*0.42);
  }
- vec2 pd=q.xy-pointer;pd.x*=1.7778;
+ vec2 pd=vec2((q.x-pointer.x)*1.7778,q.y-pointer.y);
  float pdist=length(pd);
  float repel=smoothstep(0.19,0.0,pdist);
- q.xy+=normalize(pd+vec2(0.0001))*repel*repel*0.12;
+ vec2 pdir=pd/max(pdist,0.0001);
+ q.xy+=vec2(pdir.x/1.7778,pdir.y)*repel*repel*0.12;
  signal=clamp(mix(tone,destinationTone,e)+0.18*arc,0.0,1.0);
  gl_Position=vec4(q,1.);
  glyphCenter=(q.xy+1.)*.5*resolution;
