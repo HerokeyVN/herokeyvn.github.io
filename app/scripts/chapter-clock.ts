@@ -341,7 +341,7 @@ export function mountChapterClock(
         duration: 2.3,
         ease: 'power2.inOut',
         onUpdate: () => {
-          stage?.replay(clock.p, from, target);
+          stage?.replay(clock.p, from, target, local);
           syncStageFrame(switched ? target : from, clock.p, switched ? local : fromLocal);
           if (!switched && clock.p >= 0.55) {
             switched = true;

@@ -133,9 +133,10 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
  const points=new THREE.Points(geometry,material);points.frustumCulled=false;scene.add(points);
  type Surface={pos:THREE.BufferAttribute;tone:THREE.BufferAttribute;visible:number};
  const cache=new Map<string,Surface>();
- let pair=0,next=1,p=0,phase=0,replayPhase=.60,disposed=false,mode='scene',a:Surface|undefined,b:Surface|undefined,warmTimer:ReturnType<typeof setTimeout>|undefined;
+ let pair=0,next=1,p=0,phase=0,destPhase=0,replayPhase=.60,disposed=false,mode='scene',a:Surface|undefined,b:Surface|undefined,warmTimer:ReturnType<typeof setTimeout>|undefined;
  const endPhase=(i:number)=>i===8?.60:((i===5?4.5:5)-1.18)/(i===5?4.5:5);
  const startPhase=(i:number)=>i===8?.48:0;
+ const phaseAt=(i:number,local:number)=>i===8?.48+Math.min(.12,Math.max(0,local)*.24):startPhase(i)+(Math.min(local,.56)/.56)*(endPhase(i)-startPhase(i));
  function surface(i:number,norm:number){
   const key=`${i}:${norm}`;let result=cache.get(key);if(result)return result;
   const raw=source.sample(i,norm),visible=raw.length/4,pos=new Float32Array(COUNT*3),tone=new Float32Array(COUNT);
@@ -144,7 +145,7 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
  }
  // Incrementally pre-warm boundary surfaces after initial paint so scroll handoffs never hitch on readPixels.
  const warmQueue:[number,number][]=[];
- for(let i=0;i<9;i++){warmQueue.push([i,endPhase(i)],[i,startPhase(i)]);}
+ for(let i=0;i<9;i++){warmQueue.push([i,endPhase(i)],[i,startPhase(i)],[i,phaseAt(i,.46)]);}
  function scheduleWarm(){
   if(disposed||signal.aborted||!warmQueue.length)return;
   warmTimer=setTimeout(()=>{
@@ -160,9 +161,9 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
   const frame=source.render(index,norm);if(frame)ctx.drawImage(frame,0,0);
   canvas.dataset.scene=IDS[index];canvas.dataset.phase=norm.toFixed(5);canvas.dataset.progress='0';
  }
- function renderAt(index:number,progress:number,to=(index+1)%9,fromPhase=endPhase(index)){
+ function renderAt(index:number,progress:number,to=(index+1)%9,fromPhase=endPhase(index),toPhase=startPhase(to)){
   if(disposed)return;pair=Math.max(0,Math.min(8,index));next=to;p=Math.max(0,Math.min(1,progress));mode='morph';
-  phase=fromPhase;a=surface(pair,fromPhase);b=surface(next,startPhase(next));
+  phase=fromPhase;destPhase=toPhase;a=surface(pair,fromPhase);b=surface(next,toPhase);
   geometry.setAttribute('position',a.pos);geometry.setAttribute('destination',b.pos);geometry.setAttribute('tone',a.tone);geometry.setAttribute('destinationTone',b.tone);
   material.uniforms.progress!.value=p;material.uniforms.pairIndex!.value=pair;renderer.render(scene,camera);ctx.drawImage(renderer.domElement,0,0);
   canvas.dataset.pair=`${pair}-${next}`;canvas.dataset.progress=p.toFixed(5);
@@ -170,14 +171,14 @@ export async function createParticleStage(canvas:HTMLCanvasElement,signal:AbortS
  function renderChapter(index:number,local:number){
   const t=Math.max(0,Math.min(1,local));
   // Restore the authored procedural motion before its outgoing handoff.
-  if(index===8){renderScene(index,.48+Math.min(.12,Math.max(0,t)*.24));return;}
+  if(index===8){renderScene(index,phaseAt(index,t));return;}
   // Film clock: procedural scene motion until local .56, then the particle
   // bridge to the next scene completes exactly at the chapter boundary.
-  if(t<.56)renderScene(index,startPhase(index)+(t/.56)*(endPhase(index)-startPhase(index)));else renderAt(index,(t-.56)/.44);
+  if(t<.56)renderScene(index,phaseAt(index,t));else renderAt(index,(t-.56)/.44);
  }
  const lost=(e:Event)=>{e.preventDefault();onLost();};renderer.domElement.addEventListener('webglcontextlost',lost);
  function dispose(){if(disposed)return;disposed=true;if(warmTimer)clearTimeout(warmTimer);renderer.domElement.removeEventListener('webglcontextlost',lost);source.dispose();geometry.dispose();material.dispose();renderer.dispose();renderer.forceContextLoss();cache.clear();canvas.removeAttribute('data-pair');}
- return{renderAt,renderScene,renderChapter,dispose,beginReplay(){replayPhase=phase;},replay(progress:number,from=8,to=0){renderAt(from,progress,to,replayPhase);},pointer(_x:number,_y:number){},
- audit(){return{...source.audit(),mode,count:COUNT,ids:'index:0..'+(COUNT-1),pair,next,progress:p,phase,destinationPhase:0,grid:'ASCII',pitch:6.5,rim:2.5,opacity:1,
+ return{renderAt,renderScene,renderChapter,dispose,beginReplay(){replayPhase=phase;},replay(progress:number,from=8,to=0,toLocal=0){renderAt(from,progress,to,replayPhase,phaseAt(to,toLocal));},pointer(_x:number,_y:number){},
+ audit(){return{...source.audit(),mode,count:COUNT,ids:'index:0..'+(COUNT-1),pair,next,progress:p,phase,destinationPhase:destPhase,grid:'ASCII',pitch:6.5,rim:2.5,opacity:1,
  visible:[a?.visible,b?.visible],samples:a&&b?[0,Math.floor(COUNT/2),COUNT-1].map(i=>({id:i,xyz:sampleDisplacedXYZ(a!.pos.array[i*3]!,a!.pos.array[i*3+1]!,a!.pos.array[i*3+2]!,b!.pos.array[i*3]!,b!.pos.array[i*3+1]!,b!.pos.array[i*3+2]!,p,pair)})):[],renderer:renderer.info.render};},lose(){source.lose();}};
 }
