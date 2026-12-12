@@ -41,7 +41,8 @@ onBeforeUnmount(() => { cleanup(); clearTimeout(copyTimer); });
 </script>
 <template>
   <main ref="root" id="main-content" tabindex="-1" data-page="home" class="cinematic-home">
-    <div class="film-preloader" data-preloader aria-hidden="true">
+    <noscript><style>.film-preloader{display:none!important}</style></noscript>
+    <div class="film-preloader is-active" data-preloader aria-hidden="true">
       <div class="preloader-inner">
         <p class="preloader-brand">HerokeyVN</p>
         <p class="preloader-count"><span data-preloader-pct>00</span><small>%</small></p>
