@@ -521,3 +521,12 @@ a.quiet-link:is(:hover,:focus-visible),.repo-list a:is(:hover,:focus-visible),.i
  [data-motion-mode=film][data-chapter="1"] .particle-stage{top:calc(var(--header) + 63dvh);height:18dvh}
  [data-motion-mode=film][data-chapter="0"]:is([data-film-phase="outgoing"],[data-film-phase="bridge"]) .particle-stage{top:calc(var(--header) + 63dvh);height:18dvh}
 }
+
+/* Career progression: hover reveals a floating timeline panel. */
+.career-details{position:relative}
+.timeline-panel{position:absolute;left:0;top:calc(100% + 4px);width:min(440px,82vw);background:rgba(5,5,5,.94);border:1px solid #3a3a3a;padding:20px 22px 20px 34px;z-index:6;backdrop-filter:blur(6px)}
+.timeline-panel::before{content:"";position:absolute;left:21px;top:26px;bottom:26px;width:1px;background:#3a3a3a}
+.timeline-panel p{position:relative;margin:0;padding:7px 0;font-size:14.5px;line-height:1.55;color:#d8d8d8}
+.timeline-panel p::before{content:"";position:absolute;left:-17px;top:15px;width:7px;height:7px;border-radius:50%;background:#000;border:1px solid #bbb}
+.career-details[open] .timeline-panel{animation:timeline-in .45s var(--ease-editorial)}
+@keyframes timeline-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}

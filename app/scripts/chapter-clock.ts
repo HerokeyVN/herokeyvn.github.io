@@ -41,6 +41,14 @@ export function mountChapterClock(
 ) {
   gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
   mountRollHover();
+  // Career progression opens on hover (pointer devices); click still
+  // toggles it for touch and keyboard users.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    root.querySelectorAll<HTMLDetailsElement>('.career-details').forEach(d => {
+      d.addEventListener('pointerenter', () => { d.open = true; });
+      d.addEventListener('pointerleave', () => { d.open = false; });
+    });
+  }
   const abort = new AbortController();
   const media = matchMedia('(prefers-reduced-motion: no-preference)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');

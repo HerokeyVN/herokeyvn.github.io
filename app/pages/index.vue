@@ -98,7 +98,7 @@ onBeforeUnmount(() => { cleanup(); clearTimeout(copyTimer); });
           <p>{{ experience.role }}</p>
           <p class="meta">{{ experience.duration }}</p>
           <ul><li v-for="item in experience.responsibilities" :key="item">{{ item }}</li></ul>
-          <details><summary>Career progression</summary><p v-for="item in experience.progression" :key="item">{{ item }}</p></details>
+          <details class="career-details"><summary>Career progression</summary><div class="timeline-panel"><p v-for="item in experience.progression" :key="item">{{ item }}</p></div></details>
         </div>
         <div class="chapter-window" aria-hidden="true"><img src="/media/cinematic/posters/02_fidt_auth.png" alt="" width="1920" height="1080"></div>
         <div class="identity-flow stage-layer demo-reveal">
