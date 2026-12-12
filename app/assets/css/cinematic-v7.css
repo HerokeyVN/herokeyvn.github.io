@@ -573,3 +573,4 @@ a.quiet-link:is(:hover,:focus-visible),.repo-list a:is(:hover,:focus-visible),.i
  [data-motion-mode=film] .contact-chapter .chapter-copy{margin-top:60dvh}
  [data-motion-mode=film] .particle-stage{transition:top .45s cubic-bezier(.16,1,.3,1),height .45s cubic-bezier(.16,1,.3,1)}
 }
+@media(max-width:700px){[data-motion-mode=film] .chapter-copy{transition:margin-top .5s cubic-bezier(.16,1,.3,1)}[data-motion-mode=film] .chapter-frame{align-content:start}}
