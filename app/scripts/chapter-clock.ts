@@ -44,7 +44,7 @@ export function mountChapterClock(
   // Auto scroll: slow cinematic scroll to the end; any mouse move,
   // wheel, touch, or key press stops it.
   const autoBtn = root.querySelector<HTMLButtonElement>('.auto-scroll');
-  if (autoBtn && matchMedia((prefers-reduced-motion: no-preference)).matches) {
+  if (autoBtn && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     let autoRaf = 0, autoLast = 0, startX = 0, startY = 0;
     const stopAuto = () => {
       if (!autoRaf) return;
